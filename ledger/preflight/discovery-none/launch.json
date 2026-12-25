@@ -1,0 +1,39 @@
+{
+  "command": [
+    "<user-profile>\\AppData\\Local\\Microsoft\\WinGet\\Packages\\GitHub.Copilot_Microsoft.Winget.Source_8wekyb3d8bbwe\\copilot.exe",
+    "--no-auto-update",
+    "instruction",
+    "list",
+    "--json"
+  ],
+  "environment_keys": [
+    "ALLUSERSPROFILE",
+    "APPDATA",
+    "COMSPEC",
+    "COPILOT_AUTO_UPDATE",
+    "COPILOT_CACHE_HOME",
+    "COPILOT_CLI_DIST_DIR",
+    "COPILOT_HOME",
+    "COPILOT_PLUGIN_DIR_ONLY",
+    "COPILOT_TELEMETRY_DISABLED",
+    "HOME",
+    "LOCALAPPDATA",
+    "NUMBER_OF_PROCESSORS",
+    "OS",
+    "PATH",
+    "PATHEXT",
+    "PROCESSOR_ARCHITECTURE",
+    "PROGRAMDATA",
+    "PROGRAMFILES",
+    "PROGRAMFILES(X86)",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD",
+    "PYTHONDONTWRITEBYTECODE",
+    "SYSTEMDRIVE",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "USE_TGREP",
+    "WINDIR"
+  ]
+}

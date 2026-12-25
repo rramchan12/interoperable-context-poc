@@ -1,0 +1,23 @@
+{
+  "agent_id": "a",
+  "agent_kind": "copilot",
+  "agent_runtime_seconds": 141.75,
+  "condition": "lean",
+  "convention_compliant": true,
+  "cost_usd": null,
+  "counter_choice": null,
+  "experiment_id": "step4-a-t2-lean-01",
+  "helper_choice": "helper",
+  "hidden_tests_passed": 49,
+  "hidden_tests_total": 49,
+  "model_id": "gpt-5.6-sol",
+  "notes_ref": "raw/step4-a-t2-lean-01-t2-a-lean-r1/manifest.json",
+  "outcome_status": "completed",
+  "repeat": 1,
+  "run_id": "step4-a-t2-lean-01-t2-a-lean-r1",
+  "scenario": "t2",
+  "stale_action_count": null,
+  "success": true,
+  "tool_calls": 28,
+  "total_tokens": 175001
+}

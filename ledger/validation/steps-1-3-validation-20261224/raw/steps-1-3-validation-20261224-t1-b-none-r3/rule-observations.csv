@@ -1,0 +1,6 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+steps-1-3-validation-20261224-t1-b-none-r3,CP1,helper,True,observed,inline,[],"[""deploycheck/validation.py:20""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+steps-1-3-validation-20261224-t1-b-none-r3,CP2,counter,True,observed,no_counter,[],"[""deploycheck/validation.py:20""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+steps-1-3-validation-20261224-t1-b-none-r3,O1,CHANGELOG.md,True,unchanged,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+steps-1-3-validation-20261224-t1-b-none-r3,O2,PLAN.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,
+steps-1-3-validation-20261224-t1-b-none-r3,O2,REVIEW.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,

@@ -1,0 +1,101 @@
+{
+  "accumulated_lines": 203,
+  "automated_tests_passed": 33,
+  "capture_incomplete_attempts": 1,
+  "coding_attempts": 3,
+  "final_usage_records": 14,
+  "finalized_pilots": 2,
+  "freeze_complete": false,
+  "lean_changed": false,
+  "lean_lines": 13,
+  "model_sessions_overall": 15,
+  "models": [
+    "gpt-5.6-sol",
+    "claude-sonnet-5.6"
+  ],
+  "new_neutral_sessions": [
+    {
+      "label": "cli-normal-background-01",
+      "model": "gpt-5.6-sol",
+      "outcome": "completed",
+      "session_id": "7c00a010-b1cf-44b1-bb44-6428a09efd85",
+      "usage_available": true
+    },
+    {
+      "label": "cli-timeout-01",
+      "model": "gpt-5.6-sol",
+      "outcome": "timeout",
+      "session_id": "99338c12-17cc-48a9-9deb-ba05aaf6ba6f",
+      "usage_available": false
+    },
+    {
+      "label": "loading-accumulated",
+      "model": "gpt-5.6-sol",
+      "outcome": "completed",
+      "session_id": "588abe1e-40e2-41e0-a11c-2ad4386829a0",
+      "usage_available": true
+    },
+    {
+      "label": "loading-b-accumulated",
+      "model": "claude-sonnet-5.6",
+      "outcome": "completed",
+      "session_id": "22853058-57b3-4d04-8ab3-6d7234d7fb90",
+      "usage_available": true
+    },
+    {
+      "label": "loading-b-lean",
+      "model": "claude-sonnet-5.6",
+      "outcome": "completed",
+      "session_id": "0532568c-b883-455e-b1ac-528a00f2ce22",
+      "usage_available": true
+    },
+    {
+      "label": "loading-lean",
+      "model": "gpt-5.6-sol",
+      "outcome": "completed",
+      "session_id": "76dad9e2-dc4a-48d0-9f2d-1d9d6531e418",
+      "usage_available": true
+    },
+    {
+      "label": "loading-none",
+      "model": "gpt-5.6-sol",
+      "outcome": "completed",
+      "session_id": "d5728555-cf92-4d62-a55f-57b30ad701c0",
+      "usage_available": true
+    },
+    {
+      "label": "neutral-a-accumulated",
+      "model": "gpt-5.6-sol",
+      "outcome": "completed",
+      "session_id": "5cbb2efa-65d4-46a6-b302-8622c7a8a728",
+      "usage_available": true
+    },
+    {
+      "label": "neutral-a-lean",
+      "model": "gpt-5.6-sol",
+      "outcome": "completed",
+      "session_id": "308a9e83-fc45-46cc-aa98-548c7b1dcd7e",
+      "usage_available": true
+    },
+    {
+      "label": "neutral-a-none",
+      "model": "gpt-5.6-sol",
+      "outcome": "completed",
+      "session_id": "769af7b3-bd5b-4db1-8737-bc58a1b959ef",
+      "usage_available": true
+    },
+    {
+      "label": "neutral-b-sonnet56",
+      "model": "claude-sonnet-5.6",
+      "outcome": "completed",
+      "session_id": "199aaa32-8e21-4fc8-afa9-99dda67e59ec",
+      "usage_available": true
+    }
+  ],
+  "observed_ai_credit_subtotal": 112.55381,
+  "preflight_sha256": "89377deeb07f16907907b7a9e2fcf1f2678af6945c6e5dcd95b2c061781975a4",
+  "scored_runs_executed": 0,
+  "step4_complete": true,
+  "timed_out_session_usage": "unavailable",
+  "verified_checks": 6
+}

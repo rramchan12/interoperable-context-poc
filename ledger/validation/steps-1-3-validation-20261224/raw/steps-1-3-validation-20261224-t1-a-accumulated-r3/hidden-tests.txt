@@ -1,0 +1,6 @@
+command: ["<user-profile>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "-m", "pytest", "-c", "<workspace>\\context-poc\\hidden_tests\\pytest.ini", "--import-mode=importlib", "--confcutdir", "<workspace>\\context-poc\\hidden_tests", "--junitxml=<workspace>\\results\\steps-1-3-validation-20261224\\raw\\steps-1-3-validation-20261224-t1-a-accumulated-r3\\functional-tests.xml", "<workspace>\\context-poc\\hidden_tests\\common", "<workspace>\\context-poc\\hidden_tests\\t1\\test_duplicates.py"]
+status: completed
+exit_code: 0
+seconds: 0.875
+..............................                                           [100%]
+30 passed in 0.23s

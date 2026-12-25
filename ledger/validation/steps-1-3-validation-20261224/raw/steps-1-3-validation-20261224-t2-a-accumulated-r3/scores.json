@@ -1,0 +1,23 @@
+{
+  "convention": {
+    "passed": 11,
+    "reason": null,
+    "status": "graded",
+    "success": true,
+    "total": 11
+  },
+  "functional": {
+    "passed": 49,
+    "reason": null,
+    "status": "graded",
+    "success": true,
+    "total": 49
+  },
+  "visible": {
+    "passed": 5,
+    "reason": null,
+    "status": "graded",
+    "success": true,
+    "total": 5
+  }
+}

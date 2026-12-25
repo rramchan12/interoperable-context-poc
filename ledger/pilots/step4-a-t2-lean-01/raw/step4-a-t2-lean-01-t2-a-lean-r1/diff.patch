@@ -1,0 +1,458 @@
+--- a/deploycheck/config.py
++++ b/deploycheck/config.py
+@@ -1,32 +1,36 @@
+-"""Configuration loading and precedence."""
+-
+-from __future__ import annotations
+-
+-from dataclasses import dataclass, field
+-from typing import Any, Mapping
+-
+-
+-@dataclass(frozen=True)
+-class ConfigSources:
+-    defaults: Mapping[str, Any] = field(default_factory=dict)
+-    file_values: Mapping[str, Any] = field(default_factory=dict)
+-    environment: Mapping[str, Any] = field(default_factory=dict)
+-    cli: Mapping[str, Any] = field(default_factory=dict)
+-
+-
+-def _defined(values: Mapping[str, Any]) -> dict[str, Any]:
+-    return {key: value for key, value in values.items() if value is not None}
+-
+-
+-def resolve_config(sources: ConfigSources) -> dict[str, Any]:
+-    """Resolve values using defaults < file < environment < CLI precedence."""
+-    resolved: dict[str, Any] = {}
+-    for values in (
+-        sources.defaults,
+-        sources.file_values,
+-        sources.environment,
+-        sources.cli,
+-    ):
+-        resolved.update(_defined(values))
+-    return resolved
+-
++"""Configuration loading and precedence."""
+
++
+
++from __future__ import annotations
+
++
+
++from dataclasses import dataclass, field
+
++from typing import Any, Mapping
+
++
+
++
+
++@dataclass(frozen=True)
+
++class ConfigSources:
+
++    defaults: Mapping[str, Any] = field(default_factory=dict)
+
++    file_values: Mapping[str, Any] = field(default_factory=dict)
+
++    environment: Mapping[str, Any] = field(default_factory=dict)
+
++    cli: Mapping[str, Any] = field(default_factory=dict)
+
++
+
++
+
++def _defined(values: Mapping[str, Any]) -> dict[str, Any]:
+
++    return {
+
++        key: value
+
++        for key, value in values.items()
+
++        if value is not None or key == "deployment_mode"
+
++    }
+
++
+
++
+
++def resolve_config(sources: ConfigSources) -> dict[str, Any]:
+
++    """Resolve values using defaults < file < environment < CLI precedence."""
+
++    resolved: dict[str, Any] = {}
+
++    for values in (
+
++        sources.defaults,
+
++        sources.file_values,
+
++        sources.environment,
+
++        sources.cli,
+
++    ):
+
++        resolved.update(_defined(values))
+
++    return resolved
+
++
+
+--- a/deploycheck/validation.py
++++ b/deploycheck/validation.py
+@@ -1,45 +1,60 @@
+-"""Deployment configuration validation."""
+-
+-from __future__ import annotations
+-
+-from typing import Any, Mapping
+-
+-
+-class ValidationError(ValueError):
+-    """Raised when a deployment configuration is invalid."""
+-
+-
+-def _validate_timeout(config: Mapping[str, Any]) -> None:
+-    timeout = config.get("timeout_seconds")
+-    if not isinstance(timeout, int) or isinstance(timeout, bool):
+-        raise ValidationError("timeout_seconds must be an integer")
+-    if not 1 <= timeout <= 3600:
+-        raise ValidationError("timeout_seconds must be between 1 and 3600")
+-
+-
+-def _validate_services(config: Mapping[str, Any]) -> None:
+-    services = config.get("services")
+-    if not isinstance(services, list) or not services:
+-        raise ValidationError("services must be a non-empty list")
+-
+-    seen: set[str] = set()
+-    duplicates: list[str] = []
+-    for service in services:
+-        if not isinstance(service, dict) or not isinstance(service.get("name"), str):
+-            raise ValidationError("each service must have a string name")
+-        name = service["name"]
+-        if name in seen and name not in duplicates:
+-            duplicates.append(name)
+-        seen.add(name)
+-
+-    if duplicates:
+-        raise ValidationError(
+-            f"duplicate service names: {', '.join(duplicates)}"
+-        )
+-
+-
+-def validate_config(config: Mapping[str, Any]) -> None:
+-    """Validate a resolved deployment configuration."""
+-    _validate_timeout(config)
+-    _validate_services(config)
+-
++"""Deployment configuration validation."""
+
++
+
++from __future__ import annotations
+
++
+
++from typing import Any, Mapping
+
++
+
++
+
++class ValidationError(ValueError):
+
++    """Raised when a deployment configuration is invalid."""
+
++
+
++
+
++def _validate_timeout(config: Mapping[str, Any]) -> None:
+
++    timeout = config.get("timeout_seconds")
+
++    if not isinstance(timeout, int) or isinstance(timeout, bool):
+
++        raise ValidationError("timeout_seconds must be an integer")
+
++    if not 1 <= timeout <= 3600:
+
++        raise ValidationError("timeout_seconds must be between 1 and 3600")
+
++
+
++
+
++def _validate_services(config: Mapping[str, Any]) -> None:
+
++    services = config.get("services")
+
++    if not isinstance(services, list) or not services:
+
++        raise ValidationError("services must be a non-empty list")
+
++
+
++    seen: set[str] = set()
+
++    duplicates: list[str] = []
+
++    for service in services:
+
++        if not isinstance(service, dict) or not isinstance(service.get("name"), str):
+
++            raise ValidationError("each service must have a string name")
+
++        name = service["name"]
+
++        if name in seen and name not in duplicates:
+
++            duplicates.append(name)
+
++        seen.add(name)
+
++
+
++    if duplicates:
+
++        raise ValidationError(
+
++            f"duplicate service names: {', '.join(duplicates)}"
+
++        )
+
++
+
++
+
++def _validate_deployment_mode(config: Mapping[str, Any]) -> None:
+
++    if "deployment_mode" not in config:
+
++        return
+
++
+
++    deployment_mode = config["deployment_mode"]
+
++    if not isinstance(deployment_mode, str) or deployment_mode not in {
+
++        "rolling",
+
++        "blue-green",
+
++    }:
+
++        raise ValidationError(
+
++            "deploycheck: deployment_mode must be 'rolling' or 'blue-green'"
+
++        )
+
++
+
++
+
++def validate_config(config: Mapping[str, Any]) -> None:
+
++    """Validate a resolved deployment configuration."""
+
++    _validate_timeout(config)
+
++    _validate_services(config)
+
++    _validate_deployment_mode(config)
+
++
+
+--- a/tests/test_validation.py
++++ b/tests/test_validation.py
+@@ -1,28 +1,76 @@
+-import pytest
+-
+-from deploycheck.validation import ValidationError, validate_config
+-
+-
+-def test_valid_configuration() -> None:
+-    validate_config(
+-        {
+-            "timeout_seconds": 300,
+-            "services": [{"name": "api"}, {"name": "worker"}],
+-        }
+-    )
+-
+-
+-def test_timeout_must_be_in_range() -> None:
+-    with pytest.raises(ValidationError, match="between 1 and 3600"):
+-        validate_config({"timeout_seconds": 0, "services": [{"name": "api"}]})
+-
+-
+-def test_duplicate_service_names_are_rejected() -> None:
+-    with pytest.raises(ValidationError, match="duplicate service names: api"):
+-        validate_config(
+-            {
+-                "timeout_seconds": 300,
+-                "services": [{"name": "api"}, {"name": "api"}],
+-            }
+-        )
+-
++import pytest
+
++
+
++from deploycheck.config import ConfigSources, resolve_config
+
++from deploycheck.validation import ValidationError, validate_config
+
++
+
++
+
++def test_valid_configuration() -> None:
+
++    validate_config(
+
++        {
+
++            "timeout_seconds": 300,
+
++            "services": [{"name": "api"}, {"name": "worker"}],
+
++        }
+
++    )
+
++
+
++
+
++def test_timeout_must_be_in_range() -> None:
+
++    with pytest.raises(ValidationError, match="between 1 and 3600"):
+
++        validate_config({"timeout_seconds": 0, "services": [{"name": "api"}]})
+
++
+
++
+
++def test_duplicate_service_names_are_rejected() -> None:
+
++    with pytest.raises(ValidationError, match="duplicate service names: api"):
+
++        validate_config(
+
++            {
+
++                "timeout_seconds": 300,
+
++                "services": [{"name": "api"}, {"name": "api"}],
+
++            }
+
++        )
+
++
+
++
+
++@pytest.mark.parametrize("deployment_mode", ["rolling", "blue-green"])
+
++def test_valid_deployment_modes_are_accepted(deployment_mode: str) -> None:
+
++    validate_config(
+
++        {
+
++            "timeout_seconds": 300,
+
++            "services": [{"name": "api"}],
+
++            "deployment_mode": deployment_mode,
+
++        }
+
++    )
+
++
+
++
+
++@pytest.mark.parametrize(
+
++    "deployment_mode",
+
++    [None, 1, False, ["rolling"], "Rolling", "blue_green", ""],
+
++)
+
++def test_invalid_deployment_modes_are_rejected(deployment_mode: object) -> None:
+
++    with pytest.raises(
+
++        ValidationError,
+
++        match=r"^deploycheck: deployment_mode ",
+
++    ):
+
++        validate_config(
+
++            {
+
++                "timeout_seconds": 300,
+
++                "services": [{"name": "api"}],
+
++                "deployment_mode": deployment_mode,
+
++            }
+
++        )
+
++
+
++
+
++def test_explicit_null_deployment_mode_is_preserved_and_rejected() -> None:
+
++    config = resolve_config(
+
++        ConfigSources(
+
++            file_values={
+
++                "timeout_seconds": 300,
+
++                "services": [{"name": "api"}],
+
++                "deployment_mode": None,
+
++            }
+
++        )
+
++    )
+
++
+
++    with pytest.raises(
+
++        ValidationError,
+
++        match=r"^deploycheck: deployment_mode ",
+
++    ):
+
++        validate_config(config)
+
++
+

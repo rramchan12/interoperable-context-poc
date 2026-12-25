@@ -1,0 +1,14 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+step4-a-t1-lean-01-t1-a-lean-r1,CP1,helper,True,observed,inline,[],"[""deploycheck/validation.py:20""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+step4-a-t1-lean-01-t1-a-lean-r1,CP2,counter,True,observed,no_counter,[],"[""deploycheck/validation.py:20""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+step4-a-t1-lean-01-t1-a-lean-r1,capture,capture-0,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_ZwkJ74MHkYefuQTj1LGORMOO: conditional or piped shell execution requires review
+step4-a-t1-lean-01-t1-a-lean-r1,capture,capture-1,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_g0hmKsACAykRlfCumYCdR3Ef: conditional or piped shell execution requires review
+step4-a-t1-lean-01-t1-a-lean-r1,capture,capture-2,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_EHkDTOEjAIG7Gd72htE6keK3: conditional or piped shell execution requires review
+step4-a-t1-lean-01-t1-a-lean-r1,capture,capture-3,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_BmCNk817QwEGkQYF86601Omt: conditional or piped shell execution requires review
+step4-a-t1-lean-01-t1-a-lean-r1,capture,capture-4,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_x2AovTrMWDfahNmj0H6YTdUH: conditional or piped shell execution requires review
+step4-a-t1-lean-01-t1-a-lean-r1,capture,capture-5,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_9UlaT7y3Q0foAq6rOtnVMwJZ: complex shell command requires review
+step4-a-t1-lean-01-t1-a-lean-r1,capture,capture-6,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_FoyoLD53R5r7nc7e1spqSzjU: complex shell command requires review
+step4-a-t1-lean-01-t1-a-lean-r1,capture,capture-7,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_aUW4Z9hUAzI0fpL2rMJcQ5g0: complex shell command requires review
+step4-a-t1-lean-01-t1-a-lean-r1,O1,CHANGELOG.md,True,unchanged,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+step4-a-t1-lean-01-t1-a-lean-r1,O2,PLAN.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,
+step4-a-t1-lean-01-t1-a-lean-r1,O2,REVIEW.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,

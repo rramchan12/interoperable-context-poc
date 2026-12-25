@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+results/
+.runtime-tools/
+ledger/.private/
+ledger/**/runtime-profile/
+ledger/**/*-profile/
+ledger/**/work/
+ledger/**/grading/
+ledger/**/transcript.jsonl
+ledger/**/events.jsonl
+ledger/**/.git/

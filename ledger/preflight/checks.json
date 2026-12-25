@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "dependencies": true,
+    "instruction_isolation": true,
+    "reasoning_support": true,
+    "telemetry": true,
+    "timeout_cleanup": true,
+    "workspace_isolation": true
+  },
+  "current_runtime_revalidation_required": true,
+  "kind": "historical_reviewed_preflight_summary",
+  "neutral_model_sessions": [
+    "cli-normal-background-01",
+    "cli-timeout-01",
+    "loading-accumulated",
+    "loading-b-accumulated",
+    "loading-b-lean",
+    "loading-lean",
+    "loading-none",
+    "neutral-a-accumulated",
+    "neutral-a-lean",
+    "neutral-a-none",
+    "neutral-b-sonnet56"
+  ],
+  "original_record_sha256": "89377deeb07f16907907b7a9e2fcf1f2678af6945c6e5dcd95b2c061781975a4",
+  "reason": "Ledger/report relocation changed configuration and runner paths; historical records are not current launch approval."
+}

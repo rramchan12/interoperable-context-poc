@@ -1,0 +1,33 @@
+{
+  "actions": {
+    "actions": [],
+    "issues": [
+      "call_ZwkJ74MHkYefuQTj1LGORMOO: conditional or piped shell execution requires review",
+      "call_g0hmKsACAykRlfCumYCdR3Ef: conditional or piped shell execution requires review",
+      "call_EHkDTOEjAIG7Gd72htE6keK3: conditional or piped shell execution requires review",
+      "call_BmCNk817QwEGkQYF86601Omt: conditional or piped shell execution requires review",
+      "call_x2AovTrMWDfahNmj0H6YTdUH: conditional or piped shell execution requires review",
+      "call_9UlaT7y3Q0foAq6rOtnVMwJZ: complex shell command requires review",
+      "call_FoyoLD53R5r7nc7e1spqSzjU: complex shell command requires review",
+      "call_aUW4Z9hUAzI0fpL2rMJcQ5g0: complex shell command requires review"
+    ],
+    "stale_action_count": null,
+    "tool_calls": 22
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": "no_counter",
+    "evidence": [
+      "deploycheck/validation.py:20"
+    ],
+    "helper_choice": "inline",
+    "reason": "static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+  },
+  "usage": {
+    "cost_usd": null,
+    "model_mismatch": false,
+    "reason": "no verified USD conversion",
+    "selected_model": "gpt-5.6-sol",
+    "total_tokens": 123592
+  }
+}

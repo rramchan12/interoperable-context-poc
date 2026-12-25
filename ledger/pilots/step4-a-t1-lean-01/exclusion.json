@@ -1,0 +1,9 @@
+{
+  "scope": "excluded source-only pilot; never a scored run",
+  "classification": "capture_incomplete",
+  "reason": "The model completed and grading passed, but final evidence inventory rejected pytest-created current links in private temporary directories.",
+  "agent_or_task_failure": false,
+  "original_records_preserved": true,
+  "followup": "step4-a-t1-lean-02",
+  "machinery_fix": "Remove only the validated private per-suite pytest temp tree after containment exits; retain evidence link rejection. The retention-policy option alone did not remove links under an explicit basetemp."
+}

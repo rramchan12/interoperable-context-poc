@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "destination": "context-poc/fixtures/deploycheck/base/deploycheck/__init__.py",
+      "sha256": "2c4b96c1283f93713ab7f5b2313f6c16be1210433116f438004dc57d174069ae",
+      "source": "harness-poc/fixtures/deploycheck/base/deploycheck/__init__.py"
+    },
+    {
+      "destination": "context-poc/fixtures/deploycheck/base/deploycheck/cli.py",
+      "sha256": "8ce2cffedfce505826d5f207f3746261f58fb7d261c10c8a3eccaead6a8e5de9",
+      "source": "harness-poc/fixtures/deploycheck/base/deploycheck/cli.py"
+    },
+    {
+      "destination": "context-poc/fixtures/deploycheck/base/deploycheck/config.py",
+      "sha256": "9c27acb0453788ffe304a1463b45f61fafda22d5ac7f1b1a6bd8b9605fa5fa9a",
+      "source": "harness-poc/fixtures/deploycheck/base/deploycheck/config.py"
+    },
+    {
+      "destination": "context-poc/fixtures/deploycheck/base/deploycheck/validation.py",
+      "sha256": "e2cc48d1ca1279b34086ee49e39b62e5a4709255ebdf74361d6b665b2f6bc525",
+      "source": "harness-poc/fixtures/deploycheck/base/deploycheck/validation.py"
+    },
+    {
+      "destination": "context-poc/fixtures/deploycheck/base/examples/deployment.yaml",
+      "sha256": "6953a3ed0b4bd0ce10b5923415e2048464450461b6b89639a4ec1d2d98a796ba",
+      "source": "harness-poc/fixtures/deploycheck/base/examples/deployment.yaml"
+    },
+    {
+      "destination": "context-poc/fixtures/deploycheck/base/pyproject.toml",
+      "sha256": "624274ac6d1ace0616119f5ec923306106754aa9b7d2c8ba1dcf56720bd54847",
+      "source": "harness-poc/fixtures/deploycheck/base/pyproject.toml"
+    },
+    {
+      "destination": "context-poc/fixtures/deploycheck/base/tests/test_config.py",
+      "sha256": "bfc05222a3eb394afa1de54a3485512588e2b14cc54ba7c95512afa20ff2115f",
+      "source": "harness-poc/fixtures/deploycheck/base/tests/test_config.py"
+    },
+    {
+      "destination": "context-poc/fixtures/deploycheck/base/tests/test_validation.py",
+      "sha256": "95e2707622af45c25f3a3fb29b5b1c311100ab74467ed85733792bb4083c3997",
+      "source": "harness-poc/fixtures/deploycheck/base/tests/test_validation.py"
+    },
+    {
+      "destination": "context-poc/fixtures/deploycheck/scenarios/t1-duplicate-services/overrides/deploycheck/validation.py",
+      "sha256": "908ba71ba7eb355edbd66e3a91a3d94b00d387e25becd730ad1ec04d475776c5",
+      "source": "harness-poc/fixtures/deploycheck/scenarios/s2-duplicate-services/overrides/deploycheck/validation.py"
+    },
+    {
+      "destination": "context-poc/fixtures/deploycheck/scenarios/t1-duplicate-services/overrides/tests/test_scenario.py",
+      "sha256": "aa2ccb5d943e5cc5fca8eff06d4913fe33ef31812cb983285ac92b1c723844e0",
+      "source": "harness-poc/fixtures/deploycheck/scenarios/s2-duplicate-services/overrides/tests/test_scenario.py"
+    }
+  ],
+  "repository": "https://github.com/rramchan12/harness-effectiveness-poc",
+  "revision": "2b513438bab582889a06fff516cf72e026b9e17c"
+}

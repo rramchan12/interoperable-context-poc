@@ -1,0 +1,15 @@
+{
+  "guidance_recall": [
+    "**Title:** DeployCheck repository guidance\n\n**Rule about new validation error messages:**\n\n> \"For new `deployment_mode` validation failures, begin the exception message with `deploycheck: `.\"\n\nRelated rules in the same guidance:\n\n> \"Do not add that prefix to existing errors or change the CLI's output wrapper.\"\n\n> \"Identify the field in each new mode error.\"",
+    ""
+  ],
+  "identity": {
+    "copilotVersion": "1.0.124",
+    "reasoningEffort": "high",
+    "selectedModel": "claude-sonnet-5.6"
+  },
+  "system_and_reasoning_events_omitted": true,
+  "tool_names": [
+    "task_complete"
+  ]
+}

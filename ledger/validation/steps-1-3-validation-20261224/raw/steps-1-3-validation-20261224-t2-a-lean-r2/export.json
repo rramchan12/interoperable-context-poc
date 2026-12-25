@@ -1,0 +1,14 @@
+{
+  "kind": "reviewed_public_projection",
+  "not_a_reusable_launch_attestation": true,
+  "omitted": [
+    "system/instruction events",
+    "reasoning fields",
+    "runtime profiles",
+    "caches",
+    "disposable grading/work trees"
+  ],
+  "original_inventory_sha256": "cb86b0cc8e86e5c8a246b907a87370a4066c521a61962d8a5fd49fb66cab90c2",
+  "original_run_sha256": "c2c93143ab885dc65431090766633e6648ee3a843f1a8b737c053ad5a82d5720",
+  "redaction": "local workspace and user-profile paths"
+}

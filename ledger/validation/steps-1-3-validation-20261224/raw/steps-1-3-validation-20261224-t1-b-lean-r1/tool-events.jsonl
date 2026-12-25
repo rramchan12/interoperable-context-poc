@@ -1,0 +1,2 @@
+{"type": "tool.execution_start", "data": {"toolCallId": "mock-solution", "toolName": "mock_write", "arguments": {"paths": ["deploycheck/validation.py"]}}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "mock-solution", "success": true}}

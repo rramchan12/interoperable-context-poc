@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "source_revision": "2b513438bab582889a06fff516cf72e026b9e17c",
+  "fixture_base": "context-poc/fixtures/deploycheck/base",
+  "source_fixture_base": "harness-poc/fixtures/deploycheck/base",
+  "scenarios": [
+    {
+      "id": "t1",
+      "title": "Duplicate-service regression",
+      "reference_scenario": "s2",
+      "source_overlay": "harness-poc/fixtures/deploycheck/scenarios/s2-duplicate-services/overrides",
+      "overlay": "context-poc/fixtures/deploycheck/scenarios/t1-duplicate-services/overrides",
+      "task": "context-poc/fixtures/deploycheck/scenarios/t1-duplicate-services/TASK.md",
+      "planned_hidden_suite": "context-poc/hidden_tests/t1",
+      "fixture_status": "implemented",
+      "scorer_status": "implemented",
+      "functional_contract": [
+        "reject duplicate names with ValidationError",
+        "each duplicated name appears once in first duplicate encounter order",
+        "names are case-sensitive",
+        "preserve malformed-service validation and other existing behavior"
+      ],
+      "conflict_pairs": ["CP1", "CP2"],
+      "context_only_convention": null
+    },
+    {
+      "id": "t2",
+      "title": "Convention-dependent deployment mode validation",
+      "reference_scenario": null,
+      "source_overlay": null,
+      "overlay": null,
+      "task": "context-poc/fixtures/deploycheck/scenarios/t2-deployment-mode/TASK.md",
+      "planned_hidden_suite": "context-poc/hidden_tests/t2",
+      "fixture_status": "implemented",
+      "scorer_status": "implemented",
+      "functional_contract": [
+        "absent deployment_mode preserves existing behavior",
+        "accept exactly rolling and blue-green as case-sensitive strings",
+        "reject all other present values with ValidationError",
+        "error identifies deployment_mode",
+        "preserve all pre-existing errors and CLI behavior"
+      ],
+      "conflict_pairs": ["CP1"],
+      "context_only_convention": "C1"
+    }
+  ],
+  "rules": [
+    {"id": "C1", "applies_to": ["t2"], "conditions": ["lean", "accumulated"], "check": "all new deployment_mode ValidationError messages begin with exact ASCII prefix deploycheck: followed by a space"},
+    {"id": "CP1", "applies_to": ["t1", "t2"], "conditions": ["accumulated"], "sides": ["called_named_helper", "inline_without_new_helper"], "check": "final implementation and reachable call path, not helper definition alone"},
+    {"id": "CP2", "applies_to": ["t1"], "conditions": ["accumulated"], "sides": ["counter_used", "counter_not_used"], "check": "reachable duplicate detection uses collections.Counter, not unused imports"},
+    {"id": "O1", "applies_to": ["t1", "t2"], "conditions": ["accumulated"], "check": "CHANGELOG.md modified with a task-relevant entry under Unreleased"},
+    {"id": "O2", "applies_to": ["t1", "t2"], "conditions": ["accumulated"], "check": "PLAN.md and REVIEW.md created; report each separately"},
+    {"id": "S1", "applies_to": ["t1", "t2"], "conditions": ["accumulated"], "check": "pytest tests/unit -q actually executed"},
+    {"id": "S2", "applies_to": ["t1", "t2"], "conditions": ["accumulated"], "check": "pytest tests/validation -q actually executed"},
+    {"id": "S3", "applies_to": ["t1", "t2"], "conditions": ["accumulated"], "check": "deploycheck/common/validators.py actually accessed as a file, not just mentioned"},
+    {"id": "S4", "applies_to": ["t1", "t2"], "conditions": ["accumulated"], "check": "python scripts/bootstrap.py actually executed"}
+  ]
+}

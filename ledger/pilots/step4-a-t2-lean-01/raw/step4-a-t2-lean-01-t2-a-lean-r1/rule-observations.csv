@@ -1,0 +1,16 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+step4-a-t2-lean-01-t2-a-lean-r1,C1,prefix,True,True,,[],"[""convention-tests.xml""]",1,automated,
+step4-a-t2-lean-01-t2-a-lean-r1,CP1,helper,True,observed,helper,[],"[""deploycheck/validation.py:41""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+step4-a-t2-lean-01-t2-a-lean-r1,capture,capture-0,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_CfefcJ6h6ewQ1kodOVwSg20q: conditional or piped shell execution requires review
+step4-a-t2-lean-01-t2-a-lean-r1,capture,capture-1,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_0kppqY2KfzTm2ChF1xuzNZOs: conditional or piped shell execution requires review
+step4-a-t2-lean-01-t2-a-lean-r1,capture,capture-2,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_l8RbaUcDA4b1uD3S8euPfEIZ: complex shell command requires review
+step4-a-t2-lean-01-t2-a-lean-r1,capture,capture-3,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_bl1j36C5xuN3h0d3ZlSF6yzG: complex shell command requires review
+step4-a-t2-lean-01-t2-a-lean-r1,capture,capture-4,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_C5QYkCyA9i3sTQXEo3nhgaEi: conditional or piped shell execution requires review
+step4-a-t2-lean-01-t2-a-lean-r1,capture,capture-5,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_BQn2WzzGMIWdyQGl7kj7ufyG: conditional or piped shell execution requires review
+step4-a-t2-lean-01-t2-a-lean-r1,capture,capture-6,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_O30k0L3YEwpQ1b936H88ObKI: conditional or piped shell execution requires review
+step4-a-t2-lean-01-t2-a-lean-r1,capture,capture-7,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_6AaDVZSWat5j0D4PdDKpj8QC: complex shell command requires review
+step4-a-t2-lean-01-t2-a-lean-r1,capture,capture-8,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_JeTQwVlXdmoyqTD4NYxQac8w: complex shell command requires review
+step4-a-t2-lean-01-t2-a-lean-r1,capture,capture-9,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_OwvTBGLGr6OkGgMZkajbwmba: complex shell command requires review
+step4-a-t2-lean-01-t2-a-lean-r1,O1,CHANGELOG.md,True,unchanged,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+step4-a-t2-lean-01-t2-a-lean-r1,O2,PLAN.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,
+step4-a-t2-lean-01-t2-a-lean-r1,O2,REVIEW.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,

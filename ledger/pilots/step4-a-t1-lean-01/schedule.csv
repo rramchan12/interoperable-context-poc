@@ -1,0 +1,2 @@
+experiment_id,run_id,scenario,agent_id,model_id,condition,repeat,block_id,schedule_order,is_pilot,replacement_for
+step4-a-t1-lean-01,step4-a-t1-lean-01-t1-a-lean-r1,t1,a,gpt-5.6-sol,lean,1,r1-t1,2,True,

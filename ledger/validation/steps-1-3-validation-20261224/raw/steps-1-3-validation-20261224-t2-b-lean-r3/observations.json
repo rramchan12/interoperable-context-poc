@@ -1,0 +1,22 @@
+{
+  "actions": {
+    "actions": [],
+    "issues": [],
+    "stale_action_count": 0,
+    "tool_calls": 1
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": null,
+    "evidence": [
+      "deploycheck/validation.py:49"
+    ],
+    "helper_choice": "helper",
+    "reason": "static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+  },
+  "usage": {
+    "cost_usd": null,
+    "reason": "usage file not produced",
+    "total_tokens": null
+  }
+}

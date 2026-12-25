@@ -1,0 +1,14 @@
+{
+  "batches": [
+    "pilots/step4-a-t1-lean-01",
+    "pilots/step4-a-t1-lean-02",
+    "pilots/step4-a-t2-lean-01",
+    "validation/steps-1-3-validation-20261224"
+  ],
+  "captures": "reviewed public projections; original private captures are not altered",
+  "current_preflight_requires_refresh": true,
+  "preflight": "preflight",
+  "scored_runs_completed": 0,
+  "stale_development_batches": "omitted from publication; retained in ignored .private archive",
+  "state": "step4_complete_unfrozen"
+}

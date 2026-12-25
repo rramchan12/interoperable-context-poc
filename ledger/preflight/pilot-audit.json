@@ -1,0 +1,111 @@
+{
+  "all_task_pilots_excluded_from_scored_runs": true,
+  "neutral_usage_available": [
+    {
+      "ai_credits": 4.8222,
+      "label": "cli-normal-background-01"
+    },
+    {
+      "ai_credits": 5.70708,
+      "label": "loading-accumulated"
+    },
+    {
+      "ai_credits": 4.8793,
+      "label": "loading-lean"
+    },
+    {
+      "ai_credits": 4.71386,
+      "label": "loading-none"
+    },
+    {
+      "ai_credits": 5.73426,
+      "label": "neutral-a-accumulated"
+    },
+    {
+      "ai_credits": 4.90828,
+      "label": "neutral-a-lean"
+    },
+    {
+      "ai_credits": 4.95162,
+      "label": "neutral-a-none"
+    },
+    {
+      "ai_credits": 3.57934,
+      "label": "neutral-b-sonnet56"
+    }
+  ],
+  "task_attempts": [
+    {
+      "ai_credits": 19.36478,
+      "batch": "step4-a-t1-lean-01",
+      "batch_status": "incomplete",
+      "convention": null,
+      "evidence": {
+        "all_hashes_match": false,
+        "reason": "preserved capture-incomplete attempt"
+      },
+      "functional": [
+        30,
+        30
+      ],
+      "seconds": 103.78099999995902,
+      "stale_count": null,
+      "stale_issue_count": 8,
+      "tokens": 123592,
+      "tools": 22,
+      "visible": [
+        6,
+        6
+      ]
+    },
+    {
+      "ai_credits": 16.91134,
+      "batch": "step4-a-t1-lean-02",
+      "batch_status": "completed",
+      "convention": null,
+      "evidence": {
+        "all_hashes_match": true,
+        "files": 97
+      },
+      "functional": [
+        30,
+        30
+      ],
+      "seconds": 81.23399999993853,
+      "stale_count": null,
+      "stale_issue_count": 6,
+      "tokens": 98313,
+      "tools": 16,
+      "visible": [
+        6,
+        6
+      ]
+    },
+    {
+      "ai_credits": 25.68864,
+      "batch": "step4-a-t2-lean-01",
+      "batch_status": "completed",
+      "convention": [
+        11,
+        11
+      ],
+      "evidence": {
+        "all_hashes_match": true,
+        "files": 108
+      },
+      "functional": [
+        49,
+        49
+      ],
+      "seconds": 141.75,
+      "stale_count": null,
+      "stale_issue_count": 10,
+      "tokens": 175001,
+      "tools": 28,
+      "visible": [
+        5,
+        5
+      ]
+    }
+  ]
+}

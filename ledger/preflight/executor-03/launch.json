@@ -1,0 +1,36 @@
+{
+  "command": [
+    "<workspace>\\results\\runtime-tools\\mxc-1.3.0\\x64\\wxc-exec.exe",
+    "<workspace>\\results\\step4-completion-20261224\\executor-03\\executor-policy.json"
+  ],
+  "environment_keys": [
+    "ALLUSERSPROFILE",
+    "APPDATA",
+    "COMSPEC",
+    "COPILOT_AUTO_UPDATE",
+    "COPILOT_CACHE_HOME",
+    "COPILOT_HOME",
+    "COPILOT_PLUGIN_DIR_ONLY",
+    "COPILOT_TELEMETRY_DISABLED",
+    "HOME",
+    "LOCALAPPDATA",
+    "NUMBER_OF_PROCESSORS",
+    "OS",
+    "PATH",
+    "PATHEXT",
+    "PROCESSOR_ARCHITECTURE",
+    "PROGRAMDATA",
+    "PROGRAMFILES",
+    "PROGRAMFILES(X86)",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONPATH",
+    "SYSTEMDRIVE",
+    "SYSTEMROOT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "USE_TGREP",
+    "WINDIR"
+  ]
+}

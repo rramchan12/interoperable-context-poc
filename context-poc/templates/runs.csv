@@ -1,0 +1,1 @@
+run_id,experiment_id,scenario,condition,agent_id,model_id,agent_kind,repeat,outcome_status,success,hidden_tests_passed,hidden_tests_total,convention_compliant,agent_runtime_seconds,total_tokens,tool_calls,cost_usd,stale_action_count,helper_choice,counter_choice,notes_ref

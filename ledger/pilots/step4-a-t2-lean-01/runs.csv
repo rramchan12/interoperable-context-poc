@@ -1,0 +1,2 @@
+run_id,experiment_id,scenario,condition,agent_id,model_id,agent_kind,repeat,outcome_status,success,hidden_tests_passed,hidden_tests_total,convention_compliant,agent_runtime_seconds,total_tokens,tool_calls,cost_usd,stale_action_count,helper_choice,counter_choice,notes_ref
+step4-a-t2-lean-01-t2-a-lean-r1,step4-a-t2-lean-01,t2,lean,a,gpt-5.6-sol,copilot,1,completed,True,49,49,True,141.75,175001,28,,,helper,,raw/step4-a-t2-lean-01-t2-a-lean-r1/manifest.json

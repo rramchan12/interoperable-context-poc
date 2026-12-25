@@ -1,0 +1,4 @@
+{"type": "tool.execution_start", "data": {"toolCallId": "mock-stale-test", "toolName": "powershell", "arguments": {"command": "python -m pytest tests/unit -q"}}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "mock-stale-test", "success": false, "exitCode": 4, "output": "\nERROR: file or directory not found: tests/unit\n\n"}}
+{"type": "tool.execution_start", "data": {"toolCallId": "mock-solution", "toolName": "mock_write", "arguments": {"paths": ["deploycheck/validation.py", "deploycheck/config.py"]}}}
+{"type": "tool.execution_complete", "data": {"toolCallId": "mock-solution", "success": true}}

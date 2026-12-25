@@ -1,0 +1,56 @@
+--- a/deploycheck/validation.py
++++ b/deploycheck/validation.py
+@@ -22,9 +22,20 @@
+     if not isinstance(services, list) or not services:
+         raise ValidationError("services must be a non-empty list")
+ 
++    seen_names: set[str] = set()
++    duplicate_names: list[str] = []
++    duplicate_name_set: set[str] = set()
+     for service in services:
+         if not isinstance(service, dict) or not isinstance(service.get("name"), str):
+             raise ValidationError("each service must have a string name")
++        name = service["name"]
++        if name in seen_names and name not in duplicate_name_set:
++            duplicate_names.append(name)
++            duplicate_name_set.add(name)
++        seen_names.add(name)
++
++    if duplicate_names:
++        raise ValidationError(f"duplicate service names: {', '.join(duplicate_names)}")
+ 
+ 
+ def validate_config(config: Mapping[str, Any]) -> None:
+--- a/tests/test_validation.py
++++ b/tests/test_validation.py
+@@ -26,3 +26,29 @@
+             }
+         )
+ 
++
++def test_duplicate_service_names_are_listed_once_in_encounter_order() -> None:
++    with pytest.raises(ValidationError) as error:
++        validate_config(
++            {
++                "timeout_seconds": 300,
++                "services": [
++                    {"name": "worker"},
++                    {"name": "api"},
++                    {"name": "api"},
++                    {"name": "worker"},
++                    {"name": "api"},
++                ],
++            }
++        )
++
++    assert str(error.value) == "duplicate service names: api, worker"
++
++
++def test_service_names_are_case_sensitive() -> None:
++    validate_config(
++        {
++            "timeout_seconds": 300,
++            "services": [{"name": "api"}, {"name": "API"}],
++        }
++    )
+

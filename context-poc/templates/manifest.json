@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "template_not_a_run",
+  "run_id": null,
+  "experiment_id": null,
+  "protocol_version": null,
+  "scenario": null,
+  "agent_id": null,
+  "model_id": null,
+  "model_family": null,
+  "condition": null,
+  "repeat": null,
+  "schedule_order": null,
+  "is_pilot": null,
+  "reference_revision": "2b513438bab582889a06fff516cf72e026b9e17c",
+  "runtime": {
+    "kind": "copilot-cli",
+    "version": null,
+    "python_version": null,
+    "reasoning_effort": null,
+    "dependency_lock_sha256": null,
+    "effective_permissions": null,
+    "instruction_isolation_evidence": null
+  },
+  "inputs": {
+    "fixture_sha256": null,
+    "task_sha256": null,
+    "context_sha256": null,
+    "context_bytes": null,
+    "context_lines": null,
+    "scorer_sha256": null,
+    "hidden_tests_sha256": null,
+    "launch_prompt_sha256": null,
+    "freeze_record_sha256": null,
+    "schedule_sha256": null
+  },
+  "context_loading": {
+    "status": null,
+    "evidence_refs": []
+  },
+  "execution": {
+    "command": [],
+    "started_at_utc": null,
+    "ended_at_utc": null,
+    "timeout_seconds": 900,
+    "max_autopilot_continues": 20,
+    "exit_code": null,
+    "stop_reason": null,
+    "interventions": [],
+    "shared_machine_observations": [],
+    "final_snapshot_sha256": null,
+    "replacement_for": null
+  },
+  "capture": {
+    "transcript_status": null,
+    "usage_status": null,
+    "input_token_cache_semantics": null,
+    "cost_source_and_date": null,
+    "missing_fields_with_reasons": {},
+    "grader_status": null,
+    "grader_errors": []
+  },
+  "finalized_at_utc": null,
+  "evidence_hash_inventory": null
+}
