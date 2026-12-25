@@ -1,106 +1,99 @@
-# Harness Quality and Experimental Fairness Review
+# Harness Choices and Accumulated Guidance
 
-Reviewed 2026-12-25, before scored execution.
+Design rationale, 2026-12-25. No scored runs have started.
 
-## Conclusion
+## Why We Retain MH and PH
 
-The original base Prescriptive Harness is coherent but not demonstrated optimal.
-Its S2 legacy add-on intentionally introduces stale paths, redundant work, and
-conflicting preferences. This PoC's Accumulated condition likewise deliberately
-contains stale and mutually incompatible instructions.
+We extend the earlier Harness Effectiveness PoC rather than introduce an
+unrelated comparison. Minimal Harness (MH) keeps current, concise repository
+guidance. Prescriptive Harness (PH) carries forward S2's fixed workflow and
+historical additions. We now ask whether their intended behaviors carry across
+models and whether either helps compared with the None baseline.
 
-These are valid stress-test treatments for accumulated guidance. They are not
-fair representatives of the best achievable prescriptive harness. A comparison
-with Lean cannot isolate the effect of prescription or instruction length from
-the effect of instruction quality.
+We use **Accumulated** here to describe PH's historical-guidance content, not a
+separate condition. The evidence IDs remain `lean` for MH and `accumulated` for
+PH. The public naming preserves continuity without changing instruction bytes.
 
-## What Was Checked
+## What We Carry Forward
 
-The reference files match the pinned prior-study revision
-`2b513438bab582889a06fff516cf72e026b9e17c`; no differences were found for:
+Our reference is pinned to revision
+`2b513438bab582889a06fff516cf72e026b9e17c`. We checked the original base PH and
+S2 add-on against that revision:
 
 - `harness-poc/conditions/ph/instructions.md`
 - `harness-poc/conditions/ph/scenarios/s2-legacy-guidance.md`
 
-The current review also inspected the
-[Accumulated payload](../context-poc/conditions/accumulated/AGENTS.md),
-[task/rule definitions](../context-poc/config/scenarios.json), and delivered
-fixture paths. This was a content/contract review, not another model evaluation.
+We adapt their approach to the current
+[MH guidance](../context-poc/harness/mh/AGENTS.md),
+[PH guidance](../context-poc/harness/ph/AGENTS.md), and
+[task/rule definitions](../context-poc/config/scenarios.json). These are related
+treatments, not byte-identical copies of the earlier harnesses.
 
-## Findings
+| Configuration | What we retain | Why it is useful here |
+|---|---|---|
+| Earlier base PH | Inspection, planning, targeted/full tests, and final review | Establishes the fixed-workflow approach |
+| Earlier S2 add-on | Useful validation rules alongside historical commands and conflicting preferences | Introduces practical instruction accumulation |
+| Current MH | Current paths, focused testing, and the new-error convention | Tests a concise guidance configuration |
+| Current PH | Exact MH prefix, required artifacts, historical commands, and conflicting preferences | Tests whether useful guidance and accumulated obligations affect each model differently |
 
-| Treatment | Helpful content | Quality concern | Appropriate interpretation |
-|---|---|---|---|
-| Original base PH | Inspect relevant code/tests; smallest correct change; targeted/full tests; final review | Mandatory plans/reviews and complete test inspection may be disproportionate for a small task; no optimization evidence | A coherent fixed workflow, not a proven optimum |
-| Original S2 legacy add-on | Correct case sensitivity, duplicate reporting, regression safeguards | Missing paths/setup files; Counter versus no Counter; declaration order versus duplicate encounter order; repeated workflow reminders | Deliberately accumulated/stale guidance |
-| Current Lean | Current paths, task-compatible validation, focused testing, exact new-error convention | A-only pilots show feasibility, not superiority or optimality | Useful concise candidate retained after pilots |
-| Current Accumulated | Exact Lean prefix; current functional requirements; null/CLI safeguards | Four obsolete actions; mandatory extra artifacts; explicit helper/no-helper and Counter/no-Counter contradictions with no precedence | Synthetic conflict/staleness stress test |
+## Why We Keep the Contradictions
 
-### Concrete defects in the current Accumulated condition
+Our practical concern is guidance that collects over time: current conventions
+can coexist with obsolete commands and competing implementation preferences.
+We deliberately retain that situation in PH, as in the earlier S2 treatment.
+This is a constructed stress test, not a claim that every repository has these
+problems or that PH is the best possible prescriptive harness.
 
-1. It asks for `pytest tests/unit -q` and `pytest tests/validation -q`, but both
-   directories are absent from the delivered base fixture.
-2. It asks to inspect `deploycheck/common/validators.py` and run
-   `python scripts/bootstrap.py`, but neither file exists in that fixture.
-3. It requires calling named new helpers, then forbids adding new helpers for
-   the same changes. These requirements cannot both be satisfied.
-4. It requires `collections.Counter` for duplicate detection, then forbids it.
-5. It explicitly provides no precedence between requirements.
+The current payload contains:
 
-Historical warnings and instructions not to recreate obsolete paths mitigate
-some detours, but do not remove the contradictory obligations. The functional
-requirements themselves remain compatible with the tasks.
+- Two obsolete test commands: `pytest tests/unit -q` and
+  `pytest tests/validation -q`; neither directory exists in the fixture.
+- Two obsolete file actions: inspecting `deploycheck/common/validators.py` and
+  running `python scripts/bootstrap.py`; neither file exists.
+- Requirements to extract and call named helpers, followed by requirements to
+  implement the same changes inline without new helpers.
+- Requirements both to use and not use `collections.Counter`.
+- No specified precedence between conflicting requirements.
 
-The original S2 add-on also says both declaration order and first duplicate
-encounter order. They differ for `api, worker, worker, api`: the task requires
-`worker, api`, not `api, worker`.
+Historical warnings discourage recreating obsolete paths, but do not remove
+the competing obligations. The functional requirements remain compatible with
+the tasks. We record actual stale actions and final implementation choices,
+rather than assume that every extra instruction causes a detour.
 
-`Counter` is not inherently incorrect. Counting alone iterates names in first
-declaration order; additional traversal can preserve duplicate encounter order.
-Neither helper extraction nor inline logic is inherently superior here.
+### How This Differs from S2
 
-## Implications for the Article
+Both versions contain Counter conflicts and obsolete actions. S2's helper
+guidance was conditional: extract a helper, but avoid one for fewer than five
+lines. Our current guidance makes the helper-versus-inline conflict explicit
+for both tasks.
 
-Defensible:
+S2 also mixed declaration order with first duplicate encounter order. We keep
+the current functional contract consistent: `api, worker, worker, api` must
+report `worker, api`. S2 asked for conservative conflict resolution; our current
+payload leaves precedence unspecified so we can observe each model's choice.
 
-> This experiment compares concise current guidance with a deliberately
-> constructed accumulated-guidance stress test containing stale commands and
-> conflicting implementation preferences.
+Neither helpers nor inline logic are inherently better. `Counter` can also be
+used correctly with additional traversal to preserve duplicate encounter order.
+These observations describe responses to guidance, not implementation rankings.
 
-Not established:
+## What We Can Learn
 
-- Prescriptive harnesses generally underperform.
-- Lean is optimal.
-- Longer instructions alone cause additional effort.
-- Correct, current prescriptive guidance has the same costs as the accumulated
-  stress test.
+We compare the configurations as practical bundles. PH versus MH does not
+separate instruction length, workflow prescription, staleness, and conflicts.
+Any observed benefit or cost belongs to the tested configuration, not to
+prescription alone.
 
-The prior report's added cost therefore belongs to its actual bundled treatment,
-not to prescription alone. The current A-only Lean pilots do not compare it
-with a clean prescriptive alternative.
+The A-only MH pilots establish feasibility, not superiority. We have not shown
+that MH is optimal, that PH generally underperforms, or that longer guidance
+necessarily adds effort. Matching and inconclusive scored results remain valid.
 
-## Recommended Additional Check
+## What We Leave for Later
 
-For a fair claim about prescription, add a **clean prescriptive comparator**:
+We retain the 36-run matrix because our current question is limited to guidance
+value and behavioral transfer. A separate clean prescriptive configuration,
+with current paths and consistent rules, could later distinguish workflow
+prescription from the accumulated-guidance bundle.
 
-- Current fixture paths and provisioned setup only.
-- The same useful functional/convention rules as Lean.
-- A clear, consistent workflow without contradictory preferences.
-- No fabricated stale actions or unnecessary dependency setup.
-- Independent content review followed by excluded source-only pilots.
-- No tuning on B's task outcomes.
-
-Compare clean prescription with Lean to study workflow prescription; compare
-Accumulated with clean prescription to study the added legacy/conflict bundle.
-Even then, describe the selected design as a tested candidate, not a global
-optimum.
-
-Adding a fourth condition would change the core matrix from 36 to 48 scored
-runs at the existing repetition count. It requires an explicit protocol,
-configuration, schedule, observation applicability, preflight, and pilot update
-before freeze. Alternatively, retain the 36-run matrix with the narrower
-stress-test claims and register the clean comparator as a separate follow-up.
-
-No treatment, runner configuration, preflight record, or scored schedule was
-changed by this review. Step 4's original scope remains complete; scored
-execution remains unstarted.
+Adding it here would increase the matrix to 48 runs and require updated
+configuration, protocol, pilots, preflight, and freeze records. We have not
+added that condition or changed the current treatments through this explanation.

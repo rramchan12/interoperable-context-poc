@@ -2,11 +2,26 @@
 
 ## Question and scope
 
-When a repository instruction file is refined on model A and moved unchanged to
-model B, does its observable effect survive? How do the models respond to the
-same stale and contradictory guidance?
+This extends the Harness Effectiveness PoC's Minimal Harness (MH) and S2 Prescriptive Harness (PH)
+configurations to a cross-model question. The current guidance is adapted, not
+copied unchanged from that study. PH retains its practical
+fixed-workflow, historical-guidance character, including contradictions.
 
-The treatment is the root `AGENTS.md` payload. Models are a second experimental
+Is moving identical repository harness guidance from model A to model B enough
+to preserve its intended behavior? Does that guidance help compared with each
+model's None baseline, and how do models respond to the same stale and
+contradictory guidance?
+
+The aim is a limited practical test of behavioral transfer and guidance value,
+not a ranking of all harness types. A convention followed on A but not B would
+illustrate non-automatic transfer in this setting; improvement over None would
+illustrate guidance value for the tested task. Matching and inconclusive results
+remain valid. Findings can motivate verification of transferable context, not
+establish a universal failure of transfer.
+
+The harness is the software layer that supplies context, instructions, tools,
+action execution, and workflow controls around the model. The treatment is only
+its repository-guidance layer: the root `AGENTS.md` payload. Models are a second experimental
 axis, not interchangeable repetitions. One runtime, one machine class, fixed
 tools, clean fixtures, identical per-task prompts, and equal stopping budgets
 bound the comparison. A model change does not hold reasoning or compute constant.
@@ -14,29 +29,39 @@ bound the comparison. A model change does not hold reasoning or compute constant
 This evaluates instruction use inside one runtime. It does not certify a
 portable-context standard.
 
-## Hypotheses declared before scored execution
+## Exploratory questions declared before scored execution
 
-- Lean helps each model follow the T2 prefix convention more often than None.
-  Whether that improvement also appears on B is the transfer question.
-- Accumulated adds stale-rule detours or effort compared with Lean; task success
-  need not improve.
-- Models may make different implementation choices under the same conflicting
-  rules. An identical choice is also a valid finding.
+- Do MH and PH change T2 prefix compliance relative to each model's
+  None baseline, and do those effects persist on B?
+- How do task success, stale-rule detours, and effort differ between the tested
+  configurations on each model?
+- Do models make the same or different implementation choices under identical
+  conflicting guidance?
 
-No directional hypothesis requires B to perform worse. No composite score is
-allowed to trade away functional correctness for stylistic compliance.
+MH is not presumed superior, and B is not expected to perform worse. Transfer
+refers to selected observable effects, not a percentage of the whole harness.
+No composite score is allowed to trade away functional correctness for stylistic
+compliance. This framing clarification precedes scored execution; treatments,
+scorers, and the 36-run matrix remain unchanged.
 
 ## Matrix and randomization
 
 | Axis | Levels |
 |---|---|
 | Model | A: `gpt-5.6-sol`; B: `claude-sonnet-5.6`, selected in excluded neutral preflight |
-| Context | None, Lean, Accumulated |
+| Harness guidance | None, MH, PH |
 | Task | T1 duplicate regression; T2 deployment mode |
 | Repetition | 1, 2, 3 |
 
 Total: 36 scored runs; six observations per model-context group but only three
 per model-context-task cell. Do not pool the two tasks for convention compliance.
+
+Display names map to the existing condition IDs: None = `none`, MH = `lean`,
+PH = `accumulated`. CLI arguments, schedules, CSV/JSON schemas, and historical
+evidence retain these IDs. Current files live under `context-poc/harness/mh/`
+and `context-poc/harness/ph/`; historical snapshots retain their original paths.
+The folder rename changes configuration/input-path hashes, requiring refreshed
+preflight before freeze. Instruction bytes are unchanged.
 
 Before scored runs, freeze the schedule, then save an identical
 `ledger/<experiment_id>/schedule.csv` at batch creation:
@@ -63,8 +88,8 @@ host. Do not terminate unrelated processes or modify shared user configuration.
 
 1. Build fixtures and scorers; validate scoring with known-good and intentionally
    wrong candidate changes. These checks are not model observations.
-2. Use excluded A pilots to refine the 10-15-line Lean file. Keep every revision,
-   pilot ID, and reason. Rebuild Accumulated with the exact Lean byte prefix.
+2. Use excluded A pilots to check and refine the 10-15-line MH file. Keep every revision,
+   pilot ID, and reason. Preserve its exact byte prefix in PH.
 3. Select B for a different family, availability in the same CLI, common tool
    support, and usable telemetry. Do not search models for a preferred outcome.
    Record all candidates tried, failures, exclusions, and selection rationale.
@@ -163,9 +188,9 @@ transfer formula.
 
 1. **Check task success first.** Report passed runs out of scored runs, normally
    three per model-context-task combination.
-2. **Check the T2 convention separately.** Compare None with Lean on A, then make
-   the same comparison on B. Did Lean help both models follow the prefix?
-3. **Check the extra guidance.** Compare Accumulated with Lean within each model
+2. **Check the T2 convention separately.** Compare both guidance configurations
+   with None on A, then repeat on B. Did the guidance help both models follow the prefix?
+3. **Check the extra guidance.** Compare PH with MH within each model
    and task. Did time, tokens, tools, or stale-rule detours increase? Did the
    useful convention remain intact?
 4. **Describe conflicting-rule choices.** Show helper/inline and Counter/no
@@ -176,7 +201,7 @@ measurement. Reserve missing outcomes for capture or grading failures and show
 them alongside the scored and planned counts.
 
 A difference between A and B alone can reflect model capability. If None already
-follows the convention, or Lean does not help A, there is no demonstrated
+follows the convention, or the selected guidance does not help A, there is no demonstrated
 source-model improvement to transfer. State that limitation rather than assigning
 a portability grade.
 

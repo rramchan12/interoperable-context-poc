@@ -17,7 +17,7 @@ from .runner import execute_experiment, freeze_experiment
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate context transfer between two models")
+    parser = argparse.ArgumentParser(description="Evaluate harness guidance transfer between two models")
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("prepare", "matrix", "pilot", "run", "grade", "report", "freeze"):
         command = sub.add_parser(name)
@@ -32,7 +32,10 @@ def main() -> None:
         if name == "pilot":
             command.add_argument("--agent", choices=["a", "b"])
             command.add_argument("--scenario", choices=["t1", "t2"])
-            command.add_argument("--condition", choices=["none", "lean", "accumulated"])
+            command.add_argument(
+                "--condition", choices=["none", "lean", "accumulated"],
+                help="Harness guidance ID: none = None, lean = Minimal Harness (MH), accumulated = Prescriptive Harness (PH)",
+            )
         if name == "grade":
             command.add_argument("--scenario", choices=["t1", "t2"], required=True)
             command.add_argument("--candidate", type=Path, required=True)

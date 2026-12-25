@@ -10,9 +10,21 @@ being prerequisites for understanding the experiment.
 ## Continuity with the evaluation series
 
 The prior question was **how much scaffolding does one model need?**
-The next question is **does useful guidance retain its effect on another model?**
-DeployCheck and the duplicate-name task provide continuity without pretending
-that PH/MH and None/Lean/Accumulated are the same treatments.
+The next question is **does moving the same guidance preserve its intended
+behavior on another model, and does harness guidance help over a task-only
+baseline?**
+Here, `AGENTS.md` is the repository-guidance layer of the harness, not its full
+runtime, tool, and workflow machinery. MH is not the presumed winner.
+The limited experiment can illustrate why transferable context needs behavioral
+checks: portable instruction bytes alone do not establish portable behavior.
+Non-automatic transfer or guidance value must be observed, not written into the
+conclusion before the scored runs.
+This is an extension of the prior Minimal Harness (MH) and Prescriptive Harness (PH) comparison:
+MH keeps current concise guidance; PH carries
+forward S2's fixed workflow and historical additions. DeployCheck and T1 provide
+continuity, while T2 adds a context-only convention and both models receive the
+same adapted payloads. None supplies a baseline. The prior and current treatments
+are related, not identical.
 
 Possible transition, grounded in the completed prior study:
 
@@ -32,8 +44,9 @@ supplied. Do not guess its URL or claim it was verified here.
 
 > I designed a 36-run experiment using two model families inside the same
 > GitHub Copilot CLI runtime. Each model receives two DeployCheck tasks under
-> three conditions: no AGENTS.md, a lean file to be refined only on the source model,
-> and that same file with accumulated guidance. Each combination is repeated
+> three conditions: None, Minimal Harness (MH) guidance checked only on the source model,
+> and Prescriptive Harness (PH) guidance extending the earlier S2 treatment.
+> Each combination is repeated
 > three times in a randomized order. One task repeats the earlier duplicate-name
 > change; the other introduces a new validation rule whose error-prefix convention
 > exists only in AGENTS.md. I record whether the task passes, whether the convention
@@ -57,7 +70,7 @@ separate set of article metrics:
 
 Report task and convention counts out of scored runs, normally three per
 combination. Use median time, tokens, and tools for effort. Keep conflict choices
-descriptive. Compare None with Lean within each model before discussing model
+descriptive. Compare both guidance configurations with None within each model before discussing model
 differences; there is no combined portability score.
 
 ## Fit to the supplied outline
@@ -83,7 +96,7 @@ differences; there is no combined portability score.
   not an experimental finding.
 - **Conflict handling:** observable implementation differences can motivate
   explicit precedence; this study does not implement a conflict-detecting standard.
-- **Lean context:** Accumulated versus Lean measures the whole added bundle.
+- **Guidance configuration:** PH versus MH measures the whole added bundle.
   It cannot show that line count alone caused any overhead.
 - **Rule ownership, reasons, expiry:** useful governance proposals, not tested
   treatments in this matrix.
@@ -96,7 +109,7 @@ differences; there is no combined portability score.
 
 The [harness quality review](harness-quality-review.md) distinguishes the
 coherent base Prescriptive Harness from its deliberately stale/conflicting S2
-add-on and the current Accumulated stress test. Neither study establishes an
+add-on and the adapted PH treatment. Neither study establishes an
 optimal harness or that prescription itself causes overhead. A clean
 prescriptive comparator would be needed for that narrower causal comparison.
 

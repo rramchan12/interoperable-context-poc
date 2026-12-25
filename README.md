@@ -2,34 +2,46 @@
 
 ## 1. Overview and Overall Goal
 
-A **context file** gives an agent repository-specific guidance: where code lives,
-how to run tests, which conventions matter, and what to avoid. Two models can
-read the same file without necessarily following it in the same way.
+A **harness** is the software layer around a model that prepares its context,
+provides instructions and tools, executes its actions, and may manage workflow,
+memory, budgets, and stopping behavior. The model provides the reasoning; the
+harness shapes how that reasoning is applied to a task.
 
-This proof of concept compares three context configurations:
+In this PoC, `AGENTS.md` carries the **repository-guidance layer of the harness**:
+repository facts, conventions, test commands, and workflow expectations. It is
+not the entire harness. We vary this layer while keeping the runtime, tools,
+permissions, and budgets fixed.
+
+This extends the [Harness Effectiveness PoC](https://github.com/rramchan12/harness-effectiveness-poc):
+from how much scaffolding one model needs to whether that guidance remains
+useful when the model changes. It compares three harness-guidance configurations:
 
 - **None:** the task and repository, with no `AGENTS.md`.
-- **Lean:** a short, current `AGENTS.md`, refined on model A and moved unchanged
+- **Minimal Harness (MH):** a short, current `AGENTS.md`, checked on model A and moved unchanged
   to model B.
-- **Accumulated:** the same Lean guidance plus historical rules, obsolete paths,
+- **Prescriptive Harness (PH):** the same MH guidance plus historical rules, obsolete paths,
   required workflow artifacts, and conflicting implementation preferences.
 
-Both models use the same GitHub Copilot CLI runtime, tools, task fixtures, and
-budgets. The experiment asks whether useful guidance still works when it moves,
-and whether stale or conflicting guidance affects each model differently.
+With the same runtime, tools, task fixtures, and budgets, we ask:
 
-The goal is not to prove that context always transfers badly or that shorter
-files are always better. It is to observe what stays consistent, what changes,
-and what extra work the instructions introduce.
+1. **Does identical harness guidance produce the intended behavior on both models?**
+2. **Does that guidance improve task outcomes or effort compared with no repository guidance?**
+
+We check a context-only convention, task correctness, effort, and responses to
+stale or conflicting rules. MH is not the presumed winner, and matching or
+inconclusive results are valid. This is a limited test, not a ranking of all harnesses.
+
+The practical point: **moving context is not the same as verifying that its
+intended behavior transfers.**
 
 ```mermaid
 flowchart LR
     A[DeployCheck scenario fixture] --> B[Fresh isolated run]
     B --> C[Model A or Model B]
-    C --> D{Context condition}
+    C --> D{Harness guidance}
     D -->|None| E[No instruction file]
-    D -->|Lean| F[Short current guidance]
-    D -->|Accumulated| G[Current and historical guidance]
+    D -->|MH| F[Short current guidance]
+    D -->|PH| G[Current and historical guidance]
     E --> H[Code change and test results]
     F --> H
     G --> H
@@ -59,7 +71,7 @@ The definition is organized as follows:
 
 ```text
 context-poc/config/                  Experiment matrix and scenario definitions
-context-poc/conditions/              Lean and Accumulated instruction files
+context-poc/harness/                 MH and PH instruction files
 context-poc/fixtures/deploycheck/     Fixture preparation and task prompts
 context-poc/hidden_tests/            Functional and separate convention tests
 context-poc/templates/               Run records, schedule, and evidence templates
@@ -85,14 +97,14 @@ error order is `worker, api`. Names remain case-sensitive.
 
 This repeats the earlier study's S2 task. Hidden tests will cover repeated names,
 ordering, case sensitivity, malformed entries, and existing valid behavior.
-Accumulated also introduces stale commands and contradictory preferences:
+PH also includes stale commands and contradictory preferences:
 extract a helper versus keep the change inline, and use `Counter` versus avoid it.
 
-#### Hypothesis
+#### Questions to investigate
 
-The three conditions may achieve similar correctness. Accumulated is expected
-to introduce more stale-rule detours and effort, and the two models may choose
-different sides of the same conflicting instructions.
+Which configuration solves the task reliably, and with how much effort? Do
+stale-rule detours and implementation preferences appear on both models, or
+does the same guidance lead them down different paths?
 
 ### T2: A Convention That Exists Only in Context
 
@@ -101,7 +113,7 @@ must accept `rolling` and `blue-green`, reject every other present value with
 `ValidationError`, and preserve behavior when the field is absent. Existing
 validation and CLI behavior must remain unchanged.
 
-Only Lean and Accumulated state that the **new exception messages** must begin
+Only MH and PH state that the **new exception messages** must begin
 with `deploycheck: `. That convention is absent from the task prompt, visible
 tests, and fixture code. The prefix does not apply to existing errors or the
 CLI's output wrapper.
@@ -109,36 +121,42 @@ CLI's output wrapper.
 Hidden tests will check functionality and the prefix separately. A solution can
 therefore solve the task while failing to follow the context-only convention.
 
-#### Hypothesis
+#### Questions to investigate
 
-Lean is expected to improve prefix compliance over None. The question is whether
-that improvement appears on both models when the file moves unchanged.
-Accumulated may retain the useful convention while adding unnecessary work.
+Does the context-only convention influence each model beyond its None baseline?
+Does that effect persist when the same guidance moves to B? Does PH
+preserve, strengthen, or weaken compliance, and at what effort cost?
 
-### Context and Model Configurations
+### Harness Guidance and Model Configurations
 
-| Context | What the agent receives |
+| Harness guidance | What the agent receives |
 |---|---|
 | None | No root `AGENTS.md` and no substitute instruction payload |
-| Lean | [13 lines](context-poc/conditions/lean/AGENTS.md) of current setup, validation, and test guidance |
-| Accumulated | [203 lines](context-poc/conditions/accumulated/AGENTS.md) beginning with the exact Lean content, followed by historical guidance |
+| MH | [13 lines](context-poc/harness/mh/AGENTS.md) of current setup, validation, and test guidance |
+| PH | [203 lines](context-poc/harness/ph/AGENTS.md) beginning with the exact MH content, followed by historical guidance |
 
-Lean was retained unchanged after excluded A-only pilots. Both context files
+MH was retained unchanged after excluded A-only pilots. Both harness-guidance files
 will be frozen before scored execution and delivered unchanged to B.
+
+Harness files live under `context-poc/harness/mh/` and `context-poc/harness/ph/`.
+CLI and evidence IDs remain `none`, `lean` (MH), and `accumulated` (PH).
+Historical run IDs, snapshots, and hashes are unchanged. The folder rename
+changes configuration paths, not instruction bytes; preflight must be refreshed.
 
 | Model | Role | Selection |
 |---|---|---|
-| A | Source model used to refine Lean | `gpt-5.6-sol` |
+| A | Source model used to check MH before transfer | `gpt-5.6-sol` |
 | B | Receives the same guidance without tuning | `claude-sonnet-5.6`; selected using neutral compatibility checks |
 
-This is a cross-model comparison inside one runtime, not a comparison of agent
-products. None, Lean, and Accumulated are new conditions, not renamed versions
-of the previous study's Minimal and Prescriptive Harnesses.
+Keeping one runtime avoids mixing model changes with differences in agent
+products. MH continues the earlier minimal-guidance approach; PH continues its
+S2 fixed-workflow and historical-guidance treatment.
+Both are adapted to this study's tasks, not byte-identical copies. T1 reuses S2;
+T2 adds a context-only convention as a direct behavioral-transfer probe.
 
-Accumulated deliberately includes helper-versus-inline and Counter-versus-no-Counter
-preferences in the same file, plus obsolete test/setup paths. These test accumulated
-guidance, not an optimized prescriptive harness. See the
-[brief quality review](reports/harness-quality-review.md) for the exact conflicts.
+As in the earlier S2 treatment, PH includes stale and
+conflicting guidance. This tests practical instruction accumulation, not the best
+possible prescriptive harness; see the [quality review](reports/harness-quality-review.md).
 All conditions still start from fresh code and a fresh session.
 
 ## 4. Metrics and Methodology
@@ -202,7 +220,7 @@ not additional headline scores.
 ```mermaid
 flowchart LR
     A[Clean scenario fixture] --> B[Run wrapper]
-    B --> C[Selected model and context]
+    B --> C[Selected model and harness guidance]
     C --> D[Agent run]
     D --> E[Transcript and usage]
     D --> F[Saved code and diff]
@@ -210,11 +228,11 @@ flowchart LR
     E --> H[Run evidence]
     G --> H
     H --> I[Simple scorecard]
-    I --> J[Compare context conditions per model]
+    I --> J[Compare guidance conditions per model]
     J --> K[Compare observations across models]
 ```
 
-1. Run excluded pilots, refine Lean on A only, select B, and freeze the inputs
+1. Run excluded pilots, check and refine MH on A only, select B, and freeze the inputs
    and scoring rules. Select B for availability and compatibility, not results.
 2. Execute each task three times per model and context, randomizing the order:
    **2 models x 3 contexts x 2 tasks x 3 repetitions = 36 scored runs.**
@@ -225,17 +243,25 @@ flowchart LR
    with enforced workspace restrictions; log interruptions and interventions.
 5. Score the saved code outside the agent session. Do not feed hidden-test
    results back to the agent for another attempt.
-6. Compare None with Lean within A, then repeat within B. Compare Accumulated
-   with Lean within each model to see the cost of the added guidance.
+6. Compare MH and PH with None within each model to distinguish
+   guidance effects from baseline behavior. Compare PH with MH for
+   differences in correctness, compliance, effort, and implementation choices.
+   Then check which effects persist or change across models.
 
 A model difference alone is not evidence that context failed to transfer. If a
-model follows the convention even without context, Lean has no improvement to
+model follows the convention even without context, the guidance has no improvement to
 demonstrate on that model. Matching or inconclusive results are valid outcomes.
 
+There is no percentage of the whole harness transferred: the scorecard measures
+selected observable behaviors. "Better" means better observed correctness,
+convention compliance, or effort for these tasks, not one universal winner.
+
 Three repetitions support small, descriptive comparisons, not statistical
-significance or universal conclusions. Accumulated bundles length, staleness,
+significance or universal conclusions. PH bundles length, staleness,
 conflicts, and workflow requirements; it cannot isolate their individual effects.
-The study does not test other runtimes, skills, memories, or artifact handoffs.
+The study compares two repository-guidance configurations against a baseline,
+not all harness types or transfer of the full software layer. It does not test
+other runtimes, skills, memories, or artifact handoffs.
 The [protocol](context-poc/PROTOCOL.md) contains the detailed execution rules.
 
 ### Result Structure
@@ -252,7 +278,7 @@ The [protocol](context-poc/PROTOCOL.md) contains the detailed execution rules.
 
 Each execution contributes one row to the results table.
 
-| Task | Run ID | Model | Context | Task passed? | Convention followed? | Time | Tokens / tools | Stale-rule detours | Conflict choice |
+| Task | Run ID | Model | Harness guidance | Task passed? | Convention followed? | Time | Tokens / tools | Stale-rule detours | Conflict choice |
 |---|---|---|---|---|---|---|---|---|---|
 | T1: Duplicate services | | | | | Not applicable | | | | |
 | T2: Deployment mode | | | | | | | | | |
@@ -264,7 +290,7 @@ three for task success and T2 convention-following, and medians for effort and
 detours. A median is the middle of the three measurements; retain all run values
 in the supporting data.
 
-| Task | Model | Context | Task passes | Convention followed | Median time | Median tokens | Median tools | Median stale-rule detours |
+| Task | Model | Harness guidance | Task passes | Convention followed | Median time | Median tokens | Median tools | Median stale-rule detours |
 |---|---|---|---|---|---|---|---|---|
 | T1: Duplicate services | | | | Not applicable | | | | |
 | T2: Deployment mode | | | | | | | | |
@@ -352,16 +378,16 @@ and runtime binaries are excluded from Git. Review exports before publication.
 ## 6. Current Results
 
 **No scored experiment results exist.** Step 4 is complete: isolation checks
-passed, B was selected, and excluded A-only Lean pilots passed both tasks and
+passed, B was selected, and excluded A-only MH pilots passed both tasks and
 the T2 convention check. These pilots do not establish an effect of context or
 transfer to B. The final freeze and 36 scored runs remain step 5 work.
 
 | Check | Current evidence |
 |---|---|
-| Machinery | 33 tests passed after reorganization; 1,797 exported hashes and 89 documentation links verified |
-| A-only T1 Lean pilot | 30/30 functional checks; 6/6 regression checks |
-| A-only T2 Lean pilot | 49/49 functional checks; 5/5 regressions; 11/11 convention checks |
-| Context revision | Lean retained unchanged; exact prefix preserved in Accumulated |
+| Machinery | 34 tests passed after the harness folder update; 1,797 exported hashes and 90 documentation links verified |
+| A-only T1 MH pilot | 30/30 functional checks; 6/6 regression checks |
+| A-only T2 MH pilot | 49/49 functional checks; 5/5 regressions; 11/11 convention checks |
+| Guidance revision | MH retained unchanged; exact prefix preserved in PH |
 | Next gate | Refresh location-bound preflight, then review freeze and scored-run approval |
 
 - [Execution plan and validation log](reports/execution-plan.md): steps 1-4 and remaining work.

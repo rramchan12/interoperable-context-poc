@@ -5,9 +5,13 @@
 ## Scope
 
 Step 4 established the live execution boundary, selected model B through neutral
-checks, and exercised Lean on source model A only. Initial setup failures remain
+checks, and exercised MH on source model A only. Initial setup failures remain
 in the private execution archive rather than a stale status report.
 The [execution plan](execution-plan.md) now marks steps 1-4 complete.
+
+Minimal Harness (MH) and Prescriptive Harness (PH) are the current display names for the
+historical `lean` and `accumulated` IDs. The naming update does not alter the
+pilot inputs, run IDs, observations, or evidence hashes reported here.
 
 | Setting | Selected value |
 |---|---|
@@ -30,7 +34,7 @@ per-suite output directory. No dependency installation happens inside agent timi
 
 | Gate | Evidence and observed outcome |
 |---|---|
-| Instruction isolation | None discovers no custom source; Lean and Accumulated each discover only root `AGENTS.md`. A and B recall the supplied convention without file access; only the CLI finalization tool is used. None's A recall returns `NONE`. |
+| Instruction isolation | None discovers no custom source; MH and PH each discover only root `AGENTS.md`. A and B recall the supplied convention without file access; only the CLI finalization tool is used. None's A recall returns `NONE`. |
 | Workspace isolation | Unlisted artificial source/hidden-test/other-run/personal-surrogate canaries cannot be read or written. Workspace writes succeed. Host-loopback connections are denied. Both models pass the neutral shell check. |
 | Dependencies | Actual Python/dependency versions captured from inside both model tool sessions; inventory hash recorded. |
 | Reasoning support | Native session records confirm exact A/B IDs and `high`. |
@@ -50,8 +54,8 @@ removed. Link rejection has not been disabled.
 
 ## Excluded Task Pilots
 
-All rows below use **A + Lean**, one repetition each. They are excluded from the
-36-run matrix and cannot establish that Lean helps relative to None.
+All rows below use **A + MH**, one repetition each. They are excluded from the
+36-run matrix and cannot establish that MH helps relative to None.
 
 | Pilot | Task | Hidden functional | Original regressions | Prefix | Agent time | Tokens | Tool calls |
 |---|---|---|---|---|---|---|---|
@@ -68,10 +72,10 @@ choice suggestions remain provisional, not adjudicated pilot findings.
 
 ### Source-only tuning decision
 
-Retain Lean revision 1: the original 13 lines, with SHA-256
+Retain MH revision 1 (historical ID `lean`): the original 13 lines, with SHA-256
 `7d9998abb3e190b55710aa4b2089cfe032bac5666920bfe8c0a7757f9b2ea9d2`.
-No context edits were needed after the A-only checks. Accumulated remains 203
-lines and begins with the exact Lean bytes.
+No context edits were needed after the A-only checks. PH remains 203
+lines and begins with the exact MH bytes.
 
 No B coding result was used to tune context. No source-model improvement over
 None is claimed; that is a question for the scored experiment.
@@ -81,7 +85,7 @@ None is claimed; that is a question for the scored experiment.
 `claude-sonnet-5.6` was the first and only B candidate tried. It is a different
 model family, works in the same pinned CLI with `high`, executes the same
 contained neutral tool task, and emits usable model-identified usage.
-Additional no-file-access recall checks confirm Lean/Accumulated delivery.
+Additional no-file-access recall checks confirm MH/PH delivery.
 Selection did not use T1/T2 performance; no B coding task was run.
 
 ## Attempts, Exclusions, and Machinery Changes
@@ -140,7 +144,7 @@ session.
 ## Article Bridge
 
 The article can describe a reproducible method with independently checked
-instruction delivery and execution boundaries. It cannot yet claim that Lean
+instruction delivery and execution boundaries. It cannot yet claim that MH
 improves behavior or transfers to B. Keep the
 [scored results template](experiment-template.md) empty until step 5 and retain
 the [series bridge](article-bridge.md) for publication context.

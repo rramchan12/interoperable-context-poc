@@ -54,8 +54,8 @@
   ],
   "conditions": [
     {"id": "none", "instructions": null},
-    {"id": "lean", "instructions": "context-poc/conditions/lean/AGENTS.md"},
-    {"id": "accumulated", "instructions": "context-poc/conditions/accumulated/AGENTS.md"}
+    {"id": "lean", "instructions": "context-poc/harness/mh/AGENTS.md"},
+    {"id": "accumulated", "instructions": "context-poc/harness/ph/AGENTS.md"}
   ],
   "freeze": {
     "complete": false,

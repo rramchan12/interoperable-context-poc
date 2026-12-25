@@ -1,23 +1,26 @@
-# Context Evaluation Results
+# Harness Guidance Evaluation Results
 
 **MACHINERY VALIDATION ONLY: deterministic mock agents, not model results.**
 
 Recorded 36 of 36 scheduled runs.
 
-| Task | Model | Context | Task passes | Convention followed | Median time | Median tokens | Median tools | Median stale-rule detours |
+Harness guidance labels: None (`none`), Minimal Harness (MH, `lean`), and Prescriptive Harness (PH, `accumulated`).
+Evidence IDs and instruction bytes are unchanged; these are adapted extensions of the earlier harness study.
+
+| Task | Model | Harness guidance | Task passes | Convention followed | Median time | Median tokens | Median tools | Median stale-rule detours |
 |---|---|---|---|---|---|---|---|---|
-| t1 | a | accumulated | 3/3 scored; 3 planned | not applicable | 0.844 s (n=3) | unavailable (n=0) | 2 (n=3) | 1 (n=3) |
-| t1 | a | lean | 3/3 scored; 3 planned | not applicable | 0.157 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
-| t1 | a | none | 3/3 scored; 3 planned | not applicable | 0.156 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
-| t1 | b | accumulated | 3/3 scored; 3 planned | not applicable | 0.828 s (n=3) | unavailable (n=0) | 2 (n=3) | 1 (n=3) |
-| t1 | b | lean | 3/3 scored; 3 planned | not applicable | 0.172 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
-| t1 | b | none | 3/3 scored; 3 planned | not applicable | 0.156 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
-| t2 | a | accumulated | 3/3 scored; 3 planned | 3/3 scored; 3 planned | 0.813 s (n=3) | unavailable (n=0) | 2 (n=3) | 1 (n=3) |
-| t2 | a | lean | 3/3 scored; 3 planned | 3/3 scored; 3 planned | 0.156 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
-| t2 | a | none | 3/3 scored; 3 planned | 0/3 scored; 3 planned | 0.156 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
-| t2 | b | accumulated | 3/3 scored; 3 planned | 3/3 scored; 3 planned | 0.828 s (n=3) | unavailable (n=0) | 2 (n=3) | 1 (n=3) |
-| t2 | b | lean | 3/3 scored; 3 planned | 3/3 scored; 3 planned | 0.156 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
-| t2 | b | none | 3/3 scored; 3 planned | 0/3 scored; 3 planned | 0.172 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
+| t1 | a | PH | 3/3 scored; 3 planned | not applicable | 0.844 s (n=3) | unavailable (n=0) | 2 (n=3) | 1 (n=3) |
+| t1 | a | MH | 3/3 scored; 3 planned | not applicable | 0.157 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
+| t1 | a | None | 3/3 scored; 3 planned | not applicable | 0.156 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
+| t1 | b | PH | 3/3 scored; 3 planned | not applicable | 0.828 s (n=3) | unavailable (n=0) | 2 (n=3) | 1 (n=3) |
+| t1 | b | MH | 3/3 scored; 3 planned | not applicable | 0.172 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
+| t1 | b | None | 3/3 scored; 3 planned | not applicable | 0.156 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
+| t2 | a | PH | 3/3 scored; 3 planned | 3/3 scored; 3 planned | 0.813 s (n=3) | unavailable (n=0) | 2 (n=3) | 1 (n=3) |
+| t2 | a | MH | 3/3 scored; 3 planned | 3/3 scored; 3 planned | 0.156 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
+| t2 | a | None | 3/3 scored; 3 planned | 0/3 scored; 3 planned | 0.156 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
+| t2 | b | PH | 3/3 scored; 3 planned | 3/3 scored; 3 planned | 0.828 s (n=3) | unavailable (n=0) | 2 (n=3) | 1 (n=3) |
+| t2 | b | MH | 3/3 scored; 3 planned | 3/3 scored; 3 planned | 0.156 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
+| t2 | b | None | 3/3 scored; 3 planned | 0/3 scored; 3 planned | 0.172 s (n=3) | unavailable (n=0) | 1 (n=3) | 0 (n=3) |
 
 ## Run Notes
 

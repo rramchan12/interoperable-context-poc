@@ -14,26 +14,34 @@ from context_poc.config import build_matrix, load_config
 from context_poc.runner import _check_real_run, execute_experiment, freeze_experiment
 
 
-def test_mock_run_preserves_evidence_and_cannot_overwrite(config, tmp_path):
+@pytest.mark.parametrize(
+    ("condition", "label", "stale_actions"),
+    [("lean", "MH", 0), ("accumulated", "PH", 1)],
+)
+def test_mock_run_preserves_evidence_and_cannot_overwrite(config, tmp_path, condition, label, stale_actions):
     original_root = config.root
     shutil.copytree(original_root / "context-poc", tmp_path / "context-poc")
     shutil.copytree(original_root / "src", tmp_path / "src")
     shutil.copyfile(original_root / "pyproject.toml", tmp_path / "pyproject.toml")
     config = load_config(tmp_path / "context-poc" / "config" / "experiment.json")
     batch = execute_experiment(
-        config, "smoke", agent="a", scenario="t2", condition="lean",
+        config, "smoke", agent="a", scenario="t2", condition=condition,
     )
     run_dir = next((batch / "raw").iterdir())
     record = json.loads((run_dir / "run.json").read_text())
     assert record["success"] is True and record["convention_compliant"] is True
     assert record["model_id"] == "mock-a" and record["agent_kind"] == "mock"
     assert record["total_tokens"] is None and record["cost_usd"] is None
-    assert record["stale_action_count"] == 0
+    assert record["stale_action_count"] == stale_actions
+    assert record["condition"] == condition
     assert record["outcome_status"] == "completed"
     scores = json.loads((run_dir / "scores.json").read_text())
     assert record["hidden_tests_passed"] == scores["functional"]["passed"]
     assert record["hidden_tests_total"] == scores["functional"]["total"]
-    assert "MACHINERY VALIDATION ONLY" in (tmp_path / "reports" / "smoke.md").read_text()
+    report = (tmp_path / "reports" / "smoke.md").read_text()
+    assert "MACHINERY VALIDATION ONLY" in report
+    assert f"| t2 | a | {label} |" in report
+    assert "[manifest](../ledger/smoke/raw/" in report
     assert not (batch / "report.md").exists()
     manifest = json.loads((run_dir / "manifest.json").read_text())
     assert manifest["is_pilot"] is True
@@ -45,8 +53,9 @@ def test_mock_run_preserves_evidence_and_cannot_overwrite(config, tmp_path):
     with (batch / "runs.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
     assert len(rows) == 1 and rows[0]["total_tokens"] == ""
+    assert rows[0]["condition"] == condition
     with pytest.raises(FileExistsError):
-        execute_experiment(config, "smoke", agent="a", scenario="t2", condition="lean")
+        execute_experiment(config, "smoke", agent="a", scenario="t2", condition=condition)
 
 
 def test_real_calls_are_blocked_before_creating_a_workspace(config, tmp_path):

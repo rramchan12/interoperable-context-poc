@@ -53,7 +53,7 @@ in the task, visible tests, comments, examples, or loading preflight.
 
 ## Integrity and scorer checks
 
-- None, Lean, and Accumulated must have identical per-task fixture hashes except
+- None, MH (`lean`), and PH (`accumulated`) must have identical per-task fixture hashes except
   the presence/bytes of the root `AGENTS.md`.
 - T1 should initially fail required duplicate acceptance cases; a known-good
   solution must pass.

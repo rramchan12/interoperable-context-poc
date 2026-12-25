@@ -3,8 +3,15 @@
 ## Current State
 
 Steps 1-4 are complete. No scored model runs have started, the matrix remains
-36 runs, and `freeze.complete` is false. Lean is unchanged after source-only
+36 runs, and `freeze.complete` is false. MH is unchanged after source-only
 pilots. Model A is `gpt-5.6-sol`; B is `claude-sonnet-5.6`.
+
+This extends the earlier Minimal Harness (MH)/Prescriptive Harness (PH) study to two models.
+Display names are None, MH, and PH; evidence IDs remain `none`, `lean`, and
+`accumulated`. Current guidance lives under `context-poc/harness/mh/` and
+`context-poc/harness/ph/`. The 2026-12-25 naming/framing and folder update
+preserves guidance bytes, fixtures, graders, and historical evidence. It changes
+configuration/input-path hashes, so preflight must be refreshed before freeze.
 
 The ledger/report reorganization changes runner and configuration paths.
 Historical preflight remains evidence of step 4, not authorization for the
@@ -26,13 +33,13 @@ configuration-bound preflight before freeze or further model calls.
 - Shell-only tool profile and independently contained candidate grading.
 - Six preflight checks passed; actual timeout/background cleanup tested.
 - B selected through neutral checks, never T1/T2 performance.
-- [T1 A-only Lean pilot](../ledger/pilots/step4-a-t1-lean-02/): 30/30 hidden
+- [T1 A-only MH pilot](../ledger/pilots/step4-a-t1-lean-02/): 30/30 hidden
   functional checks and 6/6 original regressions.
-- [T2 A-only Lean pilot](../ledger/pilots/step4-a-t2-lean-01/): 49/49 hidden
+- [T2 A-only MH pilot](../ledger/pilots/step4-a-t2-lean-01/): 49/49 hidden
   functional checks, 5/5 regressions, and 11/11 prefix checks.
 - [First T1 capture incident](../ledger/pilots/step4-a-t1-lean-01/exclusion.json)
   preserved separately; never substituted silently.
-- Lean retained at 13 lines; Accumulated retains its exact prefix and 203 lines.
+- MH retained at 13 lines; PH retains its exact prefix and 203 lines.
 - [Contradictions documented](harness-quality-review.md); no additional condition
   or altered treatment has been approved.
 
@@ -52,9 +59,10 @@ the original record/inventory digest where available.
 
 ## Validation and Next Steps
 
-All 33 machinery tests passed after the reorganization, including ledger paths
-and reports-only Markdown output. Publication checks verified 1,797 exported
-hashes, 374 JSON files, and 89 documentation links. No obsolete `results/`
+All 34 machinery tests passed after the harness folder update, including report display
+labels, unchanged evidence IDs, ledger paths, and reports-only Markdown output.
+Integrity checks verified 1,797 exported
+hashes, 374 JSON files, and 90 documentation links. No obsolete `results/`
 directory remains; private captures and runtime binaries are excluded from Git.
 The retained mock matrix is machinery validation, not model evaluation.
 

@@ -5,6 +5,10 @@
 Use the same five questions as the main README. Keep each answer separate;
 there is no overall grade or calculated portability score.
 
+Reports use None, Minimal Harness (MH), and Prescriptive Harness (PH). Evidence and CLI
+arguments retain the IDs `none`, `lean`, and `accumulated`, respectively.
+These are adapted extensions of the earlier harness configurations.
+
 | Question | Per-run answer | Summary across repetitions |
 |---|---|---|
 | Did it solve the task? | Pass or fail | Successful runs out of scored runs |
@@ -84,7 +88,7 @@ general Python data flow. Review each choice before interpreting model behavior.
   `no_counter` when it does not. An unused import is not usage, and absent
   duplicate detection is `unclear`. T2 is not applicable.
 
-Store these as `helper_choice` and `counter_choice`. For None and Lean they
+Store these as `helper_choice` and `counter_choice`. For None and MH they
 describe background implementation choices, not responses to a conflict.
 Mixed choices do not mean contradictory requirements were both satisfied.
 

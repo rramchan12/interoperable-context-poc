@@ -5,6 +5,10 @@ A-only task pilots. See the [completion report](../reports/step-4-completion.md)
 The [execution plan](../reports/execution-plan.md) keeps step 5's freeze and
 36 scored runs separate; neither is authorized by completing step 4.
 
+The harness-guidance display names are None, Minimal Harness (MH), and Prescriptive
+Harness (PH); their CLI/evidence IDs remain `none`, `lean`, and `accumulated`.
+The naming update preserves instruction bytes and historical captures.
+
 Execution artifacts now live under `ledger/`, with generated Markdown reports
 under `reports/`. Published exports are historical evidence, not reusable launch
 attestations. Because the layout and configuration changed, `preflight_file`
@@ -42,7 +46,7 @@ context-poc run --backend mock --experiment-id local-matrix
 The pilot covers 12 combinations; the mock run covers 36. Neither uses models,
 credits, personal memory, or connectors. Both mock roles use the same local test
 implementation; controlled prefix and stale-action outcomes validate grading,
-not the experiment hypotheses.
+not the experiment's transfer questions.
 
 To grade a candidate independently:
 
@@ -65,10 +69,10 @@ pilots still filter out B.
 
 Use an isolated runtime, not modifications to shared user configuration. Verify:
 
-1. **Instruction isolation:** None has no inherited instructions; Lean and
-   Accumulated load their root file without other user/ancestor rules, personal skills,
+1. **Instruction isolation:** None has no inherited repository instructions; MH and
+   PH load their root file without other user/ancestor rules, personal skills,
    plugins, memory, or connector instructions. Do not use
-   `--no-custom-instructions` to make Lean appear clean: that disables the
+   `--no-custom-instructions` to make MH appear clean: that disables the
    treatment too.
    The pinned CLI's three stock skill descriptions remain a fixed runtime
    baseline, not an additional experimental context condition.

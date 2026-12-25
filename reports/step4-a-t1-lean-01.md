@@ -1,12 +1,15 @@
-# Context Evaluation Results
+# Harness Guidance Evaluation Results
 
 **Excluded pilot runs.**
 
 Recorded 1 of 1 scheduled runs.
 
-| Task | Model | Context | Task passes | Convention followed | Median time | Median tokens | Median tools | Median stale-rule detours |
+Harness guidance labels: None (`none`), Minimal Harness (MH, `lean`), and Prescriptive Harness (PH, `accumulated`).
+Evidence IDs and instruction bytes are unchanged; these are adapted extensions of the earlier harness study.
+
+| Task | Model | Harness guidance | Task passes | Convention followed | Median time | Median tokens | Median tools | Median stale-rule detours |
 |---|---|---|---|---|---|---|---|---|
-| t1 | a | lean | 1/1 scored; 1 planned | not applicable | 103.781 s (n=1) | 123592 (n=1) | 22 (n=1) | unavailable (n=0) |
+| t1 | a | MH | 1/1 scored; 1 planned | not applicable | 103.781 s (n=1) | 123592 (n=1) | 22 (n=1) | unavailable (n=0) |
 
 ## Run Notes
 

@@ -12,6 +12,13 @@ from typing import Any
 from .evidence import write_csv
 
 
+CONDITION_LABELS = {
+    "none": "None",
+    "lean": "MH",
+    "accumulated": "PH",
+}
+
+
 def generate_report(batch: Path, template: Path, reports: Path) -> list[dict[str, Any]]:
     schedule_path = batch / "schedule.csv"
     with schedule_path.open(newline="", encoding="utf-8") as stream:
@@ -27,11 +34,13 @@ def generate_report(batch: Path, template: Path, reports: Path) -> list[dict[str
     batch_manifest = json.loads((batch / "batch.json").read_text(encoding="utf-8"))
     mock = batch_manifest["agent_kind"] == "mock"
     lines = [
-        "# Context Evaluation Results", "",
+        "# Harness Guidance Evaluation Results", "",
         "**MACHINERY VALIDATION ONLY: deterministic mock agents, not model results.**"
         if mock else "**Excluded pilot runs.**" if batch_manifest["is_pilot"] else "**Scored experiment.**",
         "", f"Recorded {len(records)} of {len(schedule)} scheduled runs.", "",
-        "| Task | Model | Context | Task passes | Convention followed | Median time | Median tokens | Median tools | Median stale-rule detours |",
+        "Harness guidance labels: None (`none`), Minimal Harness (MH, `lean`), and Prescriptive Harness (PH, `accumulated`).",
+        "Evidence IDs and instruction bytes are unchanged; these are adapted extensions of the earlier harness study.", "",
+        "| Task | Model | Harness guidance | Task passes | Convention followed | Median time | Median tokens | Median tools | Median stale-rule detours |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
     keys = sorted({(r["scenario"], r["agent_id"], r["condition"]) for r in schedule})
@@ -49,7 +58,7 @@ def generate_report(batch: Path, template: Path, reports: Path) -> list[dict[str
 
         convention = passes("convention_compliant") if scenario == "t2" else "not applicable"
         lines.append(
-            f"| {scenario} | {agent} | {condition} | {passes('success')} | {convention} | "
+            f"| {scenario} | {agent} | {CONDITION_LABELS[condition]} | {passes('success')} | {convention} | "
             f"{median('agent_runtime_seconds', ' s')} | {median('total_tokens')} | "
             f"{median('tool_calls')} | {median('stale_action_count')} |"
         )

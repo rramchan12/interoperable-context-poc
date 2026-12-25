@@ -89,17 +89,17 @@ def load_config(path: Path) -> Config:
     if [a.id for a in agents] != ["a", "b"]:
         raise ValueError("expected agent order a, b")
     if [c.id for c in conditions] != ["none", "lean", "accumulated"]:
-        raise ValueError("expected context order none, lean, accumulated")
+        raise ValueError("expected harness-guidance ID order none, lean, accumulated")
     if [s.id for s in tasks] != ["t1", "t2"]:
         raise ValueError("expected task order t1, t2")
     if conditions[0].instructions is not None:
         raise ValueError("None must not have an instruction file")
     lean_path, accumulated_path = conditions[1].instructions, conditions[2].instructions
     if lean_path is None or accumulated_path is None:
-        raise ValueError("Lean and Accumulated require instruction files")
+        raise ValueError("Minimal Harness (MH) and Prescriptive Harness (PH) require instruction files")
     lean, accumulated = lean_path.read_bytes(), accumulated_path.read_bytes()
     if not accumulated.startswith(lean) or not 10 <= len(lean.splitlines()) <= 15:
-        raise ValueError("Accumulated must begin with the exact 10-15-line Lean payload")
+        raise ValueError("PH must begin with the exact 10-15-line MH payload")
     repeats = positive_int(raw["experiment"]["repeats"], "repeats")
     if len(agents) * len(conditions) * len(tasks) * repeats != raw["experiment"]["scored_runs"]:
         raise ValueError("scored_runs does not match the matrix")

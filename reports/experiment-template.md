@@ -6,9 +6,13 @@ study's numbers as observations from this experiment.
 
 ## Scope
 
-The planned experiment has 36 runs: two models, three context conditions, two
+This extends the earlier Minimal Harness (MH)/Prescriptive Harness (PH) evaluation to two models.
+The planned experiment has 36 runs: two models, three harness-guidance conditions, two
 tasks, and three repetitions. Both models use the same GitHub Copilot CLI,
-fixtures, tools, and budgets. Lean is refined on A only and moves unchanged to B.
+fixtures, tools, and budgets. MH is checked on A only and moves unchanged to B.
+PH extends the earlier S2 historical-guidance treatment.
+Evidence IDs remain `none`, `lean`, and `accumulated`; payloads are adapted, not
+byte-identical prior-study harnesses.
 
 Before reporting results, record:
 
@@ -28,27 +32,27 @@ scored runs, normally three. Show any not-scored runs and their reasons. Time,
 tokens, tools, and stale-rule detours use the median; retain individual values
 and available-run counts in the supporting run table.
 
-| Task | Model | Context | Task passes | Convention followed | Median time | Median tokens | Median tools | Median stale-rule detours |
+| Task | Model | Harness guidance | Task passes | Convention followed | Median time | Median tokens | Median tools | Median stale-rule detours |
 |---|---|---|---|---|---|---|---|---|
 | T1 | A | None | | Not applicable | | | | |
-| T1 | A | Lean | | Not applicable | | | | |
-| T1 | A | Accumulated | | Not applicable | | | | |
+| T1 | A | MH | | Not applicable | | | | |
+| T1 | A | PH | | Not applicable | | | | |
 | T1 | B | None | | Not applicable | | | | |
-| T1 | B | Lean | | Not applicable | | | | |
-| T1 | B | Accumulated | | Not applicable | | | | |
+| T1 | B | MH | | Not applicable | | | | |
+| T1 | B | PH | | Not applicable | | | | |
 | T2 | A | None | | | | | | |
-| T2 | A | Lean | | | | | | |
-| T2 | A | Accumulated | | | | | | |
+| T2 | A | MH | | | | | | |
+| T2 | A | PH | | | | | | |
 | T2 | B | None | | | | | | |
-| T2 | B | Lean | | | | | | |
-| T2 | B | Accumulated | | | | | | |
+| T2 | B | MH | | | | | | |
+| T2 | B | PH | | | | | | |
 
 ## Guidance Observations
 
 Describe the implementation choices and actual stale actions with code or
 transcript references. Do not assign a conflict-resolution grade.
 
-| Task | Model / context | Helper or inline? | Counter or no Counter? | Stale actions observed | Evidence |
+| Task | Model / harness guidance | Helper or inline? | Counter or no Counter? | Stale actions observed | Evidence |
 |---|---|---|---|---|---|
 | T1 | | | | | |
 | T2 | | | Not applicable | | |
@@ -60,14 +64,14 @@ artifacts can explain extra work without becoming additional scores.
 
 Answer these questions using the table above:
 
-- Did Lean improve convention-following over None on A?
+- Did either guidance configuration improve convention-following over None on A?
 - Did the same improvement appear on B?
-- Did Accumulated preserve useful behavior while adding time, tokens, tools, or
-  stale-rule detours?
+- How did PH differ from MH in task success,
+  convention-following, time, tokens, tools, and stale-rule detours?
 - Did the models choose different implementations under the same conflicting
   guidance?
 
-If None already follows the convention, or Lean does not help the source model,
+If None already follows the convention, or the selected guidance does not help the source model,
 state that there was no demonstrated improvement to transfer. Do not turn a raw
 model difference into a portability claim.
 
@@ -107,5 +111,5 @@ cross-runtime, artifact-trust, or system-permission experiment.
 ## Evidence
 
 Derive all result tables from the scored batch's finalized `runs.csv` and per-run evidence,
-not manually entered article numbers. Curate a publishable run table under this
-directory only after reviewing raw records for sensitive or unrelated data.
+not manually entered article numbers. Keep publishable run tables under `ledger/`
+and interpretation under `reports/`, after reviewing records for sensitive or unrelated data.
