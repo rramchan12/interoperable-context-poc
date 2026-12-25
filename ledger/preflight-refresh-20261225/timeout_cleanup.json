@@ -1,0 +1,12 @@
+{
+  "files": {
+    "background-a/execution.json": "0c07b7905d4ece18674199f9fed092d624898a28edcfdb54c720c984dca51994",
+    "background-a/probe-result.json": "92e948c54bbc2e1535224bb15068bae06b974f91e3ba942f8a6c0a6626fa7145",
+    "timeout-a/execution.json": "2694cc7d3ac021c73102cae723b1dbabf6f76b83d7ac8533116a29ae90635ed2",
+    "timeout-a/probe-result.json": "8c51ab95ec773fc5b5c3305d7f24f0e7093b7d1298bedc1265392400542bd15c"
+  },
+  "owned_children_absent_after_both": true,
+  "refreshed_at": "2026-12-25T09:24:10.673057+00:00",
+  "scope": "excluded readiness checks for the current configuration and harness paths",
+  "verified": true
+}

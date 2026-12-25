@@ -114,7 +114,8 @@ Selection did not use T1/T2 performance; no B coding task was run.
 
 Original preflight revisions remain immutable in the private archive. Published
 exports summarize those historical checks, not current launch approval.
-Ledger/report relocation requires a refreshed configuration-bound preflight.
+The [2026-12-25 refresh](preflight-refresh-20261225.md) now supplies a
+configuration-bound preflight for the relocated ledger and harness paths.
 All neutral sessions and coding attempts remain outside scored denominators.
 
 ## Interpretation and Limitations
@@ -160,7 +161,7 @@ the [series bridge](article-bridge.md) for publication context.
 
 Reviewed exports are tracked under `ledger/`; original captures remain under
 ignored `ledger/.private/` and local binaries under `.runtime-tools/`.
-Exports omit prompt internals, profiles, and local paths. Step 5 requires a
-refreshed preflight, reviewed freeze,
+Exports omit prompt internals, profiles, and local paths. The subsequent preflight
+refresh is complete; step 5 still requires a reviewed freeze,
 the exact randomized 36-run schedule, and separate authorization for scored
 execution. Step 4 has not started those runs.

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "boundary-a/session-summary.json": "374e996341602d7764d907baa14803dbf9ae9455bff6f68f8f7b4a273cf3fc42",
+    "boundary-b/session-summary.json": "29d754e5a892447e2389ee406ec01fd7b59522a070ca493c8dbef5844e24eb8c"
+  },
+  "owned_children_absent_after_both": null,
+  "refreshed_at": "2026-12-25T09:24:10.620065+00:00",
+  "scope": "excluded readiness checks for the current configuration and harness paths",
+  "verified": true
+}

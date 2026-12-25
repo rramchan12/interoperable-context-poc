@@ -8,6 +8,7 @@ results/
 .runtime-tools/
 ledger/.private/
 ledger/**/runtime-profile/
+ledger/**/version-check/
 ledger/**/*-profile/
 ledger/**/work/
 ledger/**/grading/

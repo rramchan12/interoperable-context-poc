@@ -1,0 +1,18 @@
+{
+  "builtin_skills": [
+    "customize-cloud-agent",
+    "github-pr-media",
+    "pr-stack"
+  ],
+  "enabled_connectors": 0,
+  "guidance_recall": [],
+  "identity": {
+    "copilotVersion": "1.0.124",
+    "reasoningEffort": "high",
+    "selectedModel": "gpt-5.6-sol"
+  },
+  "system_and_reasoning_events_omitted": true,
+  "tool_names": [
+    "powershell"
+  ]
+}

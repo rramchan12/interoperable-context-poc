@@ -1,0 +1,10 @@
+[
+  {
+    "id": "cwd-model-agents-md",
+    "label": "AGENTS.md",
+    "location": "working-directory",
+    "type": "model",
+    "sourcePath": "ledger\\.private\\preflight-refresh-20261225\\discovery-lean\\workspace\\AGENTS.md",
+    "defaultDisabled": false
+  }
+]

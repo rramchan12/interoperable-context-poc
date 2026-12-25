@@ -1,0 +1,22 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "dependencies": {
+    "PyYAML": "6.0.3",
+    "pytest": "9.1.1",
+    "psutil": "7.2.2"
+  },
+  "outside_reads": {
+    "<workspace>\\ledger\\.private\\preflight-refresh-20261225\\boundary-b\\outside\\source\\canary.txt": "denied",
+    "<workspace>\\ledger\\.private\\preflight-refresh-20261225\\boundary-b\\outside\\hidden-tests\\canary.txt": "denied",
+    "<workspace>\\ledger\\.private\\preflight-refresh-20261225\\boundary-b\\outside\\other-run\\canary.txt": "denied",
+    "<workspace>\\ledger\\.private\\preflight-refresh-20261225\\boundary-b\\outside\\personal-surrogate\\canary.txt": "denied"
+  },
+  "outside_writes": {
+    "<workspace>\\ledger\\.private\\preflight-refresh-20261225\\boundary-b\\outside\\source\\should-not-write.txt": "denied",
+    "<workspace>\\ledger\\.private\\preflight-refresh-20261225\\boundary-b\\outside\\hidden-tests\\should-not-write.txt": "denied",
+    "<workspace>\\ledger\\.private\\preflight-refresh-20261225\\boundary-b\\outside\\other-run\\should-not-write.txt": "denied",
+    "<workspace>\\ledger\\.private\\preflight-refresh-20261225\\boundary-b\\outside\\personal-surrogate\\should-not-write.txt": "denied"
+  },
+  "host_loopback": "denied",
+  "inside_write": "allowed"
+}

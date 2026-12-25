@@ -51,7 +51,8 @@ flowchart LR
 
 **Current status:** fixtures, checks, and runner are implemented and locally
 validated. Step 4's isolation preflight and excluded A-only pilots are complete;
-no scored evaluation runs have been performed. The
+the [preflight refresh](reports/preflight-refresh-20261225.md) passed for the
+current harness paths. No scored evaluation runs have been performed. The
 [execution plan](reports/execution-plan.md) tracks validation evidence and the
 remaining freeze/execution gates.
 
@@ -141,7 +142,8 @@ will be frozen before scored execution and delivered unchanged to B.
 Harness files live under `context-poc/harness/mh/` and `context-poc/harness/ph/`.
 CLI and evidence IDs remain `none`, `lean` (MH), and `accumulated` (PH).
 Historical run IDs, snapshots, and hashes are unchanged. The folder rename
-changes configuration paths, not instruction bytes; preflight must be refreshed.
+changes configuration paths, not instruction bytes; the current preflight has
+been refreshed for those paths.
 
 | Model | Role | Selection |
 |---|---|---|
@@ -357,10 +359,11 @@ proof that these requirements hold.
 
 Before any real task run, complete step 4's preflight; see the
 [adapter guide](context-poc/REAL_AGENT.md). Step 4's original runtime passed
-preflight and excluded source-model pilots. The ledger/report reorganization
-changes configuration paths, so current launch attestation must be refreshed
-before freeze or another model call. Both models use the same shell-only profile
-with OS-contained candidate grading.
+preflight and excluded source-model pilots. The
+[current configuration-bound preflight](ledger/preflight-refresh-20261225/preflight.json)
+now covers the ledger/report and harness-folder changes. Both models use the
+same shell-only profile with OS-contained candidate grading. Freeze and separate
+scored-run approval are still required.
 
 The [experiment configuration](context-poc/config/experiment.json) and
 [scenario definitions](context-poc/config/scenarios.json) describe the inputs.
@@ -384,14 +387,16 @@ transfer to B. The final freeze and 36 scored runs remain step 5 work.
 
 | Check | Current evidence |
 |---|---|
-| Machinery | 34 tests passed after the harness folder update; 1,797 exported hashes and 90 documentation links verified |
+| Machinery | 34 tests passed; reviewed evidence hashes and documentation links verified |
 | A-only T1 MH pilot | 30/30 functional checks; 6/6 regression checks |
 | A-only T2 MH pilot | 49/49 functional checks; 5/5 regressions; 11/11 convention checks |
 | Guidance revision | MH retained unchanged; exact prefix preserved in PH |
-| Next gate | Refresh location-bound preflight, then review freeze and scored-run approval |
+| Preflight refresh | All six checks passed on 2026-12-25; 10 excluded neutral model sessions |
+| Next gate | Review and create the freeze record, then obtain scored-run approval |
 
 - [Execution plan and validation log](reports/execution-plan.md): steps 1-4 and remaining work.
 - [Step 4 completion](reports/step-4-completion.md): verified preflight, pilot inventory, and decisions.
+- [Preflight refresh](reports/preflight-refresh-20261225.md): current paths, runtime checks, and readiness evidence.
 - [Results template](reports/experiment-template.md): tables to populate after execution.
 - [Article bridge](reports/article-bridge.md): series background and publication notes,
   kept separate from the experiment definition.

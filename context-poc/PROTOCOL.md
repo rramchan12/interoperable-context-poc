@@ -60,8 +60,10 @@ Display names map to the existing condition IDs: None = `none`, MH = `lean`,
 PH = `accumulated`. CLI arguments, schedules, CSV/JSON schemas, and historical
 evidence retain these IDs. Current files live under `context-poc/harness/mh/`
 and `context-poc/harness/ph/`; historical snapshots retain their original paths.
-The folder rename changes configuration/input-path hashes, requiring refreshed
-preflight before freeze. Instruction bytes are unchanged.
+The folder rename changes configuration/input-path hashes. The
+[2026-12-25 preflight refresh](../reports/preflight-refresh-20261225.md) covers
+the current paths; instruction bytes are unchanged. Any later configuration
+change requires a matching preflight before freeze.
 
 Before scored runs, freeze the schedule, then save an identical
 `ledger/<experiment_id>/schedule.csv` at batch creation:

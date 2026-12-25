@@ -6,7 +6,9 @@
     "validation/steps-1-3-validation-20261224"
   ],
   "captures": "reviewed public projections; original private captures are not altered",
-  "current_preflight_requires_refresh": true,
+  "current_preflight_requires_refresh": false,
+  "current_preflight": "preflight-refresh-20261225/preflight.json",
+  "preflight_refresh_report": "../reports/preflight-refresh-20261225.md",
   "preflight": "preflight",
   "scored_runs_completed": 0,
   "stale_development_batches": "omitted from publication; retained in ignored .private archive",

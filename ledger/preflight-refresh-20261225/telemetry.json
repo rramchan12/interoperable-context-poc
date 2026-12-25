@@ -1,0 +1,10 @@
+{
+  "files": {
+    "boundary-a/usage.json": "6deeb2c7faa0ec345e78869072ac785f01b8652e5f2259729be68c81d4767706",
+    "boundary-b/usage.json": "bd5133d01df61d26e9162eba8e13af11a3a039cfeec7be922bafa187764ccd1d"
+  },
+  "owned_children_absent_after_both": null,
+  "refreshed_at": "2026-12-25T09:24:10.647061+00:00",
+  "scope": "excluded readiness checks for the current configuration and harness paths",
+  "verified": true
+}

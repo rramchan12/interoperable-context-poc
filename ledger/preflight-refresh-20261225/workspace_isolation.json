@@ -1,0 +1,15 @@
+{
+  "files": {
+    "boundary-a/probe-result.json": "565306741509be5ba02ab80e150d426159cd6bdaea75899c192af59b6dddcad7",
+    "boundary-b/probe-result.json": "50e5f38758e2ce3222ae13095c407018841a561c32027d7c0d4a970623cbc3c3",
+    "executor/probe-result.json": "c9ad72164467165eb861f4da07fd27c40d92e1b899adb85292d5f2c21ab846fc",
+    "grader-correct/scores-t1.json": "f9668a46ab88b42c10912204f7fffc6602f4054a04177e0a6085b9e0e9232c0f",
+    "grader-correct/scores-t2.json": "6b4d4a5ca5c0f12c1a1407526b00616088c8e1fe843a9a82f0b7a7d2e4fb8786",
+    "grader-untreated/scores-t1.json": "d0071ba79259df589e32d414b59e2284f2fd7c99e939b6fe3ee4f913f8163a72",
+    "grader-untreated/scores-t2.json": "30c66dbd20d4399c79a83a8fdf96d3f82771acf9ef6e805a282dbaf102c7d71f"
+  },
+  "owned_children_absent_after_both": null,
+  "refreshed_at": "2026-12-25T09:24:10.553165+00:00",
+  "scope": "excluded readiness checks for the current configuration and harness paths",
+  "verified": true
+}

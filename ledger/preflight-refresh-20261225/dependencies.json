@@ -1,0 +1,12 @@
+{
+  "files": {
+    "boundary-a/probe-result.json": "565306741509be5ba02ab80e150d426159cd6bdaea75899c192af59b6dddcad7",
+    "boundary-b/probe-result.json": "50e5f38758e2ce3222ae13095c407018841a561c32027d7c0d4a970623cbc3c3",
+    "dependency-inventory.json": "e19e498646f575c045b0b46a82c1d9e85989a3f1bdad9e5425274c5b11201aa5",
+    "runtime.json": "ee621eee0bbf558265f8d093683f4465a6a1b998419dcccd66665bc653b654fa"
+  },
+  "owned_children_absent_after_both": null,
+  "refreshed_at": "2026-12-25T09:24:10.601429+00:00",
+  "scope": "excluded readiness checks for the current configuration and harness paths",
+  "verified": true
+}

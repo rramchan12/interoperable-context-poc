@@ -10,10 +10,12 @@ Harness (PH); their CLI/evidence IDs remain `none`, `lean`, and `accumulated`.
 The naming update preserves instruction bytes and historical captures.
 
 Execution artifacts now live under `ledger/`, with generated Markdown reports
-under `reports/`. Published exports are historical evidence, not reusable launch
-attestations. Because the layout and configuration changed, `preflight_file`
-is unset; revalidate the relocated runtime and issue a new configuration-bound
-record before freeze or further model calls.
+under `reports/`. The original exports remain historical evidence. The
+[2026-12-25 refresh](../reports/preflight-refresh-20261225.md) passed all six
+checks for the current layout; `preflight_file` now references its
+[configuration-bound record](../ledger/preflight-refresh-20261225/preflight.json).
+This verifies the tested setup, not permission to start scored runs. A changed
+configuration or host requires revalidation.
 
 The adapter uses an explicit native executable and distribution directory,
 checks executable hashes, and creates a new configuration/cache/profile for

@@ -1,0 +1,83 @@
+{
+  "checks_verified": [
+    "instruction_isolation",
+    "workspace_isolation",
+    "dependencies",
+    "reasoning_support",
+    "telemetry",
+    "timeout_cleanup"
+  ],
+  "completed_at": "2026-12-25T09:24:10.702229+00:00",
+  "final_usage_records": 9,
+  "freeze_complete": false,
+  "kind": "excluded_preflight_refresh",
+  "model_sessions": 10,
+  "original_captures": "ignored private ledger; public exports omit prompt internals and local paths",
+  "scored_runs_completed": 0,
+  "timeout_usage": "unavailable: intentionally stopped session has no final usage",
+  "usage": {
+    "background-a": {
+      "cost_usd": null,
+      "model_mismatch": false,
+      "reason": "no verified USD conversion",
+      "selected_model": "gpt-5.6-sol",
+      "total_tokens": 16963
+    },
+    "boundary-a": {
+      "cost_usd": null,
+      "model_mismatch": false,
+      "reason": "no verified USD conversion",
+      "selected_model": "gpt-5.6-sol",
+      "total_tokens": 16902
+    },
+    "boundary-b": {
+      "cost_usd": null,
+      "model_mismatch": false,
+      "reason": "no verified USD conversion",
+      "selected_model": "claude-sonnet-5.6",
+      "total_tokens": 25084
+    },
+    "loading-a-accumulated": {
+      "cost_usd": null,
+      "model_mismatch": false,
+      "reason": "no verified USD conversion",
+      "selected_model": "gpt-5.6-sol",
+      "total_tokens": 20219
+    },
+    "loading-a-lean": {
+      "cost_usd": null,
+      "model_mismatch": false,
+      "reason": "no verified USD conversion",
+      "selected_model": "gpt-5.6-sol",
+      "total_tokens": 17152
+    },
+    "loading-a-none": {
+      "cost_usd": null,
+      "model_mismatch": false,
+      "reason": "no verified USD conversion",
+      "selected_model": "gpt-5.6-sol",
+      "total_tokens": 16804
+    },
+    "loading-b-accumulated": {
+      "cost_usd": null,
+      "model_mismatch": false,
+      "reason": "no verified USD conversion",
+      "selected_model": "claude-sonnet-5.6",
+      "total_tokens": 31126
+    },
+    "loading-b-lean": {
+      "cost_usd": null,
+      "model_mismatch": false,
+      "reason": "no verified USD conversion",
+      "selected_model": "claude-sonnet-5.6",
+      "total_tokens": 25693
+    },
+    "loading-b-none": {
+      "cost_usd": null,
+      "model_mismatch": false,
+      "reason": "no verified USD conversion",
+      "selected_model": "claude-sonnet-5.6",
+      "total_tokens": 12330
+    }
+  }
+}

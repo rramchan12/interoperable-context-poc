@@ -11,12 +11,13 @@ Display names are None, MH, and PH; evidence IDs remain `none`, `lean`, and
 `accumulated`. Current guidance lives under `context-poc/harness/mh/` and
 `context-poc/harness/ph/`. The 2026-12-25 naming/framing and folder update
 preserves guidance bytes, fixtures, graders, and historical evidence. It changes
-configuration/input-path hashes, so preflight must be refreshed before freeze.
+configuration/input-path hashes; the [preflight refresh](preflight-refresh-20261225.md)
+now verifies the current layout.
 
-The ledger/report reorganization changes runner and configuration paths.
-Historical preflight remains evidence of step 4, not authorization for the
-current layout. Refresh the execution-location checks and issue a new
-configuration-bound preflight before freeze or further model calls.
+Historical preflight remains evidence of step 4. The
+[current record](../ledger/preflight-refresh-20261225/preflight.json) passed all
+six checks with 10 excluded neutral model sessions. Freeze remains incomplete
+and scored-run approval has not been granted.
 
 | Step | Work | Status | Evidence |
 |---|---|---|---|
@@ -24,7 +25,7 @@ configuration-bound preflight before freeze or further model calls.
 | 2 | Independent functional/regression/convention grading | Complete | Correct and incorrect candidate counterexamples |
 | 3 | Runner, capture, schedule, reporting | Complete | [36-combination mock validation](../ledger/validation/steps-1-3-validation-20261224/) |
 | 4 | Isolation preflight, excluded A pilots, B selection | Complete | [Completion report](step-4-completion.md) and [preflight ledger](../ledger/preflight/) |
-| 5 | Refresh preflight, freeze, execute 36 scored runs | Pending | Requires review and separate scored-run approval |
+| 5 | Freeze and execute 36 scored runs | Pending; preflight refresh complete | Requires freeze review and separate scored-run approval |
 | 6 | Curate measured findings and article | Pending | [Result template](experiment-template.md) remains empty |
 
 ## Step 4 Decisions
@@ -59,20 +60,24 @@ the original record/inventory digest where available.
 
 ## Validation and Next Steps
 
-All 34 machinery tests passed after the harness folder update, including report display
+All 34 machinery tests passed after the preflight refresh, including report display
 labels, unchanged evidence IDs, ledger paths, and reports-only Markdown output.
-Integrity checks verified 1,797 exported
-hashes, 374 JSON files, and 90 documentation links. No obsolete `results/`
+Integrity checks verified 1,872 exported
+hashes, 440 JSON files, and 103 documentation links. No obsolete `results/`
 directory remains; private captures and runtime binaries are excluded from Git.
 The retained mock matrix is machinery validation, not model evaluation.
+The refreshed runtime, instruction-loading, contained-grading, telemetry, and
+cleanup checks are recorded separately in the [refresh report](preflight-refresh-20261225.md).
+Package versions are unchanged; the current dependency inventory removes three
+historical duplicate entries and has a new recorded checksum.
 
 Before step 5:
 
-1. Revalidate the relocated runtime and grader profile; issue a new preflight.
-2. Review exact source/context/scorer/configuration hashes and the 36-run schedule.
-3. Create the freeze record under `ledger/` without model calls.
-4. Obtain separate scored-run approval and run serially.
-5. Preserve incomplete/invalid attempts and missing measurements explicitly.
+1. Review exact source/context/scorer/configuration hashes and the 36-run schedule.
+2. Create the freeze record under `ledger/` without model calls. Changing
+   configuration bytes, including `freeze.complete`, requires a matching preflight record.
+3. Obtain separate scored-run approval and run serially.
+4. Preserve incomplete/invalid attempts and missing measurements explicitly.
 
 ## Local Commands
 

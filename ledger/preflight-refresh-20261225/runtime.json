@@ -1,0 +1,29 @@
+{
+  "config_sha256_before_attestation": "4978a0e739579be8611baf9630e5dac8b8db964eb1ad32d7fe4f1633b80ae751",
+  "dependency_inventory_difference": {
+    "current_duplicate_entries": 0,
+    "current_entries": 107,
+    "explanation": "Current pip list omits three historical duplicate metadata entries; package versions are identical.",
+    "historical_duplicate_entries": 3,
+    "historical_entries": 110
+  },
+  "dependency_inventory_scope": "package names and versions; editable-install locations remain private",
+  "dependency_inventory_sha256": "e19e498646f575c045b0b46a82c1d9e85989a3f1bdad9e5425274c5b11201aa5",
+  "executable_sha256": "3a6bd0d2ec3db07d36009f732aa21afdfa0437003c59484198a794ea5a1a061d",
+  "freeze_complete": false,
+  "harness_inputs": {
+    "accumulated": {
+      "path": "context-poc/harness/ph/AGENTS.md",
+      "sha256": "2d3407dd7384fb417cda9a015518fcbb7eecedd010db130dd01b3336105275ba"
+    },
+    "lean": {
+      "path": "context-poc/harness/mh/AGENTS.md",
+      "sha256": "7d9998abb3e190b55710aa4b2089cfe032bac5666920bfe8c0a7757f9b2ea9d2"
+    }
+  },
+  "package_versions_match_historical_inventory": true,
+  "raw_dependency_inventory_sha256": "9a3fe7b140e26405dddbca3df758e54c7d9ddd5f4d4b06d28767eda301f5f04a",
+  "sandbox_sha256": "99d697f3a29b16432ed6e53b339302acb554cf7750526a9815416e4311bc1bb5",
+  "started_at": "2026-12-25T09:19:41.900707+00:00",
+  "version": "GitHub Copilot CLI 1.0.124.\nRun 'copilot update' to check for updates."
+}

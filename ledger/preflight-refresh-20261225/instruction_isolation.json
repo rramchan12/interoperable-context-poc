@@ -1,0 +1,17 @@
+{
+  "files": {
+    "discovery-accumulated/instruction-discovery.json": "489e1e54c77f725e58443e3042af85b0fd423f407efc50323fd61a907c9f0592",
+    "discovery-lean/instruction-discovery.json": "dbbb2643708398296402a959a6475d66015015bd146e2728bb98d7d010005e7b",
+    "discovery-none/instruction-discovery.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "loading-a-accumulated/session-summary.json": "b78a885586584d5fcd57f93878e76681ac1f111b52b60c68daf1ff621f4e13ca",
+    "loading-a-lean/session-summary.json": "b78a885586584d5fcd57f93878e76681ac1f111b52b60c68daf1ff621f4e13ca",
+    "loading-a-none/session-summary.json": "5a1faa64a463f8b33d236082e5a33e1dae417ffbd896e7331a388b90ed5d8f0c",
+    "loading-b-accumulated/session-summary.json": "13051bb0ab50291afe087368ed59c7144a9cb9be2f87a33c983a19d7c59151e2",
+    "loading-b-lean/session-summary.json": "1f02ff2adc3239e8ff0017dc4fb159276f7a183ed7be54b74f67291ba9ece423",
+    "loading-b-none/session-summary.json": "7d66187a55344eb9e4ecaacb6d1cbd701f4b721eccdb0dcb1450352b7eb039b5"
+  },
+  "owned_children_absent_after_both": null,
+  "refreshed_at": "2026-12-25T09:24:10.467737+00:00",
+  "scope": "excluded readiness checks for the current configuration and harness paths",
+  "verified": true
+}
