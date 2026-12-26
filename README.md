@@ -1,7 +1,6 @@
 # Interoperable Context PoC
 
-**[Result site](https://rramchan12.github.io/interoperable-context-poc/)**: detailed
-HTML comparisons, colour-coded findings, and evidence for all 36 attempts.
+**[Result site](https://rramchan12.github.io/interoperable-context-poc/)**: Has detailed results documented
 
 ## 1. Overview and Overall Goal
 
