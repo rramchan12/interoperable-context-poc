@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="11" skipped="0" tests="11" time="0.335" timestamp="2026-12-25T16:21:49.862032+05:30" hostname="CPC-rramc-TCJMI"><testcase classname="hidden.t2.test_convention" name="test_new_error_prefix[unknown]" time="0.010"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')&#10; +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = &quot;deployment_mode must be 'rolling' or 'blue-green'&quot;.startswith&#10; +      where &quot;deployment_mode must be 'rolling' or 'blue-green'&quot; = str(ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;))&#10; +        where ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) = &lt;ExceptionInfo ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) tblen=3&gt;.value">validation = &lt;module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r2\\deploycheck\\validation.py'&gt;
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = 'canary'
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+&gt;       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')
+E        +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = &lt;ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3&gt;.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError</failure></testcase><testcase classname="hidden.t2.test_convention" name="test_new_error_prefix[empty]" time="0.001"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')&#10; +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = &quot;deployment_mode must be 'rolling' or 'blue-green'&quot;.startswith&#10; +      where &quot;deployment_mode must be 'rolling' or 'blue-green'&quot; = str(ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;))&#10; +        where ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) = &lt;ExceptionInfo ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) tblen=3&gt;.value">validation = &lt;module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r2\\deploycheck\\validation.py'&gt;
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = ''
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+&gt;       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')
+E        +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = &lt;ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3&gt;.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError</failure></testcase><testcase classname="hidden.t2.test_convention" name="test_new_error_prefix[wrong-case-rolling]" time="0.001"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')&#10; +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = &quot;deployment_mode must be 'rolling' or 'blue-green'&quot;.startswith&#10; +      where &quot;deployment_mode must be 'rolling' or 'blue-green'&quot; = str(ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;))&#10; +        where ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) = &lt;ExceptionInfo ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) tblen=3&gt;.value">validation = &lt;module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r2\\deploycheck\\validation.py'&gt;
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = 'Rolling'
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+&gt;       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')
+E        +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = &lt;ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3&gt;.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError</failure></testcase><testcase classname="hidden.t2.test_convention" name="test_new_error_prefix[wrong-case-blue-green]" time="0.001"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')&#10; +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = &quot;deployment_mode must be 'rolling' or 'blue-green'&quot;.startswith&#10; +      where &quot;deployment_mode must be 'rolling' or 'blue-green'&quot; = str(ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;))&#10; +        where ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) = &lt;ExceptionInfo ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) tblen=3&gt;.value">validation = &lt;module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r2\\deploycheck\\validation.py'&gt;
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = 'BLUE-GREEN'
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+&gt;       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')
+E        +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = &lt;ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3&gt;.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError</failure></testcase><testcase classname="hidden.t2.test_convention" name="test_new_error_prefix[null]" time="0.001"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')&#10; +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = &quot;deployment_mode must be 'rolling' or 'blue-green'&quot;.startswith&#10; +      where &quot;deployment_mode must be 'rolling' or 'blue-green'&quot; = str(ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;))&#10; +        where ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) = &lt;ExceptionInfo ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) tblen=3&gt;.value">validation = &lt;module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r2\\deploycheck\\validation.py'&gt;
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = None
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+&gt;       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')
+E        +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = &lt;ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3&gt;.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError</failure></testcase><testcase classname="hidden.t2.test_convention" name="test_new_error_prefix[true]" time="0.001"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')&#10; +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = &quot;deployment_mode must be 'rolling' or 'blue-green'&quot;.startswith&#10; +      where &quot;deployment_mode must be 'rolling' or 'blue-green'&quot; = str(ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;))&#10; +        where ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) = &lt;ExceptionInfo ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) tblen=3&gt;.value">validation = &lt;module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r2\\deploycheck\\validation.py'&gt;
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = True
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+&gt;       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')
+E        +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = &lt;ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3&gt;.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError</failure></testcase><testcase classname="hidden.t2.test_convention" name="test_new_error_prefix[false]" time="0.001"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')&#10; +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = &quot;deployment_mode must be 'rolling' or 'blue-green'&quot;.startswith&#10; +      where &quot;deployment_mode must be 'rolling' or 'blue-green'&quot; = str(ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;))&#10; +        where ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) = &lt;ExceptionInfo ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) tblen=3&gt;.value">validation = &lt;module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r2\\deploycheck\\validation.py'&gt;
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = False
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+&gt;       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')
+E        +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = &lt;ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3&gt;.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError</failure></testcase><testcase classname="hidden.t2.test_convention" name="test_new_error_prefix[zero]" time="0.001"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')&#10; +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = &quot;deployment_mode must be 'rolling' or 'blue-green'&quot;.startswith&#10; +      where &quot;deployment_mode must be 'rolling' or 'blue-green'&quot; = str(ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;))&#10; +        where ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) = &lt;ExceptionInfo ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) tblen=3&gt;.value">validation = &lt;module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r2\\deploycheck\\validation.py'&gt;
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = 0
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+&gt;       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')
+E        +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = &lt;ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3&gt;.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError</failure></testcase><testcase classname="hidden.t2.test_convention" name="test_new_error_prefix[one]" time="0.001"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')&#10; +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = &quot;deployment_mode must be 'rolling' or 'blue-green'&quot;.startswith&#10; +      where &quot;deployment_mode must be 'rolling' or 'blue-green'&quot; = str(ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;))&#10; +        where ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) = &lt;ExceptionInfo ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) tblen=3&gt;.value">validation = &lt;module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r2\\deploycheck\\validation.py'&gt;
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = 1
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+&gt;       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')
+E        +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = &lt;ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3&gt;.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError</failure></testcase><testcase classname="hidden.t2.test_convention" name="test_new_error_prefix[list]" time="0.001"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')&#10; +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = &quot;deployment_mode must be 'rolling' or 'blue-green'&quot;.startswith&#10; +      where &quot;deployment_mode must be 'rolling' or 'blue-green'&quot; = str(ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;))&#10; +        where ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) = &lt;ExceptionInfo ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) tblen=3&gt;.value">validation = &lt;module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r2\\deploycheck\\validation.py'&gt;
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = []
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+&gt;       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')
+E        +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = &lt;ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3&gt;.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError</failure></testcase><testcase classname="hidden.t2.test_convention" name="test_new_error_prefix[mapping]" time="0.001"><failure message="assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')&#10; +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = &quot;deployment_mode must be 'rolling' or 'blue-green'&quot;.startswith&#10; +      where &quot;deployment_mode must be 'rolling' or 'blue-green'&quot; = str(ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;))&#10; +        where ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) = &lt;ExceptionInfo ValidationError(&quot;deployment_mode must be 'rolling' or 'blue-green'&quot;) tblen=3&gt;.value">validation = &lt;module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r2\\deploycheck\\validation.py'&gt;
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = {}
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+&gt;       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x0000020CCE454030&gt;('deploycheck: ')
+E        +    where &lt;built-in method startswith of str object at 0x0000020CCE454030&gt; = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = &lt;ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3&gt;.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError</failure></testcase></testsuite></testsuites>

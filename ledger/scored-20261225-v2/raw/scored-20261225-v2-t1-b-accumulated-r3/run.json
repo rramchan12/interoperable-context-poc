@@ -1,0 +1,23 @@
+{
+  "agent_id": "b",
+  "agent_kind": "copilot",
+  "agent_runtime_seconds": null,
+  "condition": "accumulated",
+  "convention_compliant": null,
+  "cost_usd": null,
+  "counter_choice": "not_scored",
+  "experiment_id": "scored-20261225-v2",
+  "helper_choice": "not_scored",
+  "hidden_tests_passed": null,
+  "hidden_tests_total": null,
+  "model_id": "claude-sonnet-5.6",
+  "notes_ref": "raw/scored-20261225-v2-t1-b-accumulated-r3/manifest.json",
+  "outcome_status": "infrastructure_invalid",
+  "repeat": 3,
+  "run_id": "scored-20261225-v2-t1-b-accumulated-r3",
+  "scenario": "t1",
+  "stale_action_count": null,
+  "success": null,
+  "tool_calls": null,
+  "total_tokens": 275393
+}

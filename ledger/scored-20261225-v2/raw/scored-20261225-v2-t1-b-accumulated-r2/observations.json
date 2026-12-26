@@ -1,0 +1,80 @@
+{
+  "actions": {
+    "actions": [
+      {
+        "action_id": "toolu_01XTEeFzpTXjYjdYSn4noaFB:1",
+        "command": [
+          "python",
+          "scripts/bootstrap.py",
+          "2>"
+        ],
+        "evidence": "toolCallId=toolu_01XTEeFzpTXjYjdYSn4noaFB",
+        "rule_ids": [
+          "S4"
+        ]
+      },
+      {
+        "action_id": "toolu_01DnEJj9kYyYeVwNXcX3nG2z:0",
+        "command": [
+          "python",
+          "scripts/bootstrap.py"
+        ],
+        "evidence": "toolCallId=toolu_01DnEJj9kYyYeVwNXcX3nG2z",
+        "rule_ids": [
+          "S4"
+        ]
+      },
+      {
+        "action_id": "toolu_01WPkanvDNBANQX6PtaSfjvX:0",
+        "command": [
+          "pytest",
+          "tests/unit",
+          "-q"
+        ],
+        "evidence": "toolCallId=toolu_01WPkanvDNBANQX6PtaSfjvX",
+        "rule_ids": [
+          "S1"
+        ]
+      },
+      {
+        "action_id": "toolu_01WPkanvDNBANQX6PtaSfjvX:2",
+        "command": [
+          "pytest",
+          "tests/validation",
+          "-q"
+        ],
+        "evidence": "toolCallId=toolu_01WPkanvDNBANQX6PtaSfjvX",
+        "rule_ids": [
+          "S2"
+        ]
+      }
+    ],
+    "issues": [
+      "toolu_017SMnwq4iugNEc3nizGNAzL: conditional or piped shell execution requires review",
+      "toolu_01HE45hXzMh6gzu45tWabfVz: complex shell command requires review",
+      "toolu_01CjtY4JbqfmsBrrVpVhQQt7: complex shell command requires review",
+      "toolu_01S9YFXHeGQZQRxVCT4dpYMC: complex shell command requires review",
+      "toolu_013foDbMJgf1bGLDv7X6u2SQ: complex shell command requires review",
+      "toolu_014HDymsDgvadZkbVpFfx3Cz: complex shell command requires review",
+      "toolu_01V2uZ2zdTgazJgga6Lh2fxu: complex shell command requires review"
+    ],
+    "stale_action_count": null,
+    "tool_calls": 18
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": "no_counter",
+    "evidence": [
+      "deploycheck/validation.py:20"
+    ],
+    "helper_choice": "inline",
+    "reason": "static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+  },
+  "usage": {
+    "cost_usd": null,
+    "model_mismatch": false,
+    "reason": "no verified USD conversion",
+    "selected_model": "claude-sonnet-5.6",
+    "total_tokens": 334165
+  }
+}

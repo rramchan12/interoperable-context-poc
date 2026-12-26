@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "all prior finalized inventories",
+    "all frozen inputs",
+    "exact schedule order",
+    "owned child absent",
+    "only unstarted rows"
+  ],
+  "continued_schedule_orders": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "kind": "explicit_unstarted_schedule_continuation",
+  "not_scored_run_id": "scored-20261225-v2-t1-b-accumulated-r3",
+  "original_finalized_rows": 29,
+  "reason": "Owned child PID 35612 exceeded cleanup deadline; no independent grading ran. Child was verified absent before continuation. No replacement.",
+  "replacements": 0,
+  "schedule_sha256": "e71385c78e30b534180d721db7f093808e8ae8f10bad53bb08e46d877010eb83",
+  "treatment_or_frozen_input_changes": false
+}

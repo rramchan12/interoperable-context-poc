@@ -1,0 +1,9 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+scored-20261225-t1-b-none-r1,CP1,helper,True,observed,inline,[],"[""deploycheck/validation.py:20""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-t1-b-none-r1,CP2,counter,True,observed,no_counter,[],"[""deploycheck/validation.py:20""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-t1-b-none-r1,capture,capture-0,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01YZt3e2KrXNQn5qYzRywqRx: conditional or piped shell execution requires review
+scored-20261225-t1-b-none-r1,capture,capture-1,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01NcnBh3smukUQkDyPqviN7p: complex shell command requires review
+scored-20261225-t1-b-none-r1,capture,capture-2,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01X47UiyCQqojJwEZJ7KpWPp: complex shell command requires review
+scored-20261225-t1-b-none-r1,O1,CHANGELOG.md,True,changed,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+scored-20261225-t1-b-none-r1,O2,PLAN.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,
+scored-20261225-t1-b-none-r1,O2,REVIEW.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,

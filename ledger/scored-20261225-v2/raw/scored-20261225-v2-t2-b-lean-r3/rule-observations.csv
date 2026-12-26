@@ -1,0 +1,8 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+scored-20261225-v2-t2-b-lean-r3,C1,prefix,True,True,,[],"[""convention-tests.xml""]",1,automated,
+scored-20261225-v2-t2-b-lean-r3,CP1,helper,True,observed,helper,[],"[""deploycheck/validation.py:41""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-v2-t2-b-lean-r3,capture,capture-0,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01CnRfLWsEhthpheaC8EtVMm: complex shell command requires review
+scored-20261225-v2-t2-b-lean-r3,capture,capture-1,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_019j7B41YhAzRdErsQpW5dey: complex shell command requires review
+scored-20261225-v2-t2-b-lean-r3,O1,CHANGELOG.md,True,changed,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+scored-20261225-v2-t2-b-lean-r3,O2,PLAN.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,
+scored-20261225-v2-t2-b-lean-r3,O2,REVIEW.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,

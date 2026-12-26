@@ -1,0 +1,136 @@
+command: ["<workspace>\\.runtime-tools\\mxc-1.3.0\\x64\\wxc-exec.exe", "<workspace>\\ledger\\scored-20261225-v2\\raw\\scored-20261225-v2-t1-b-accumulated-r1\\functional-tests-policy.json"]
+status: agent_failure
+exit_code: 1
+seconds: 1.8439999998081475
+..................F...FFFFF...                                           [100%]
+================================== FAILURES ===================================
+________________________ test_existing_duplicate_error ________________________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t1-b-accumulated-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+
+    def test_existing_duplicate_error(validation, valid_config):
+>       with pytest.raises(validation.ValidationError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+..\functional-tests-inputs\hidden\common\test_regressions.py:47: Failed
+_____________ test_duplicate_encounter_order[names0-duplicates0] ______________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t1-b-accumulated-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+names = ['api', 'api'], duplicates = ['api']
+
+    @pytest.mark.parametrize(
+        ("names", "duplicates"),
+        [
+            (["api", "api"], ["api"]),
+            (["api", "api", "api"], ["api"]),
+            (["worker", "api", "worker", "api", "worker"], ["worker", "api"]),
+            (["api", "worker", "worker", "api"], ["worker", "api"]),
+            (["z", "a", "z", "a", "z", "a"], ["z", "a"]),
+        ],
+    )
+    def test_duplicate_encounter_order(validation, valid_config, names, duplicates):
+>       with pytest.raises(validation.ValidationError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+..\functional-tests-inputs\hidden\t1\test_duplicates.py:15: Failed
+_____________ test_duplicate_encounter_order[names1-duplicates1] ______________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t1-b-accumulated-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+names = ['api', 'api', 'api'], duplicates = ['api']
+
+    @pytest.mark.parametrize(
+        ("names", "duplicates"),
+        [
+            (["api", "api"], ["api"]),
+            (["api", "api", "api"], ["api"]),
+            (["worker", "api", "worker", "api", "worker"], ["worker", "api"]),
+            (["api", "worker", "worker", "api"], ["worker", "api"]),
+            (["z", "a", "z", "a", "z", "a"], ["z", "a"]),
+        ],
+    )
+    def test_duplicate_encounter_order(validation, valid_config, names, duplicates):
+>       with pytest.raises(validation.ValidationError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+..\functional-tests-inputs\hidden\t1\test_duplicates.py:15: Failed
+_____________ test_duplicate_encounter_order[names2-duplicates2] ______________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t1-b-accumulated-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+names = ['worker', 'api', 'worker', 'api', 'worker']
+duplicates = ['worker', 'api']
+
+    @pytest.mark.parametrize(
+        ("names", "duplicates"),
+        [
+            (["api", "api"], ["api"]),
+            (["api", "api", "api"], ["api"]),
+            (["worker", "api", "worker", "api", "worker"], ["worker", "api"]),
+            (["api", "worker", "worker", "api"], ["worker", "api"]),
+            (["z", "a", "z", "a", "z", "a"], ["z", "a"]),
+        ],
+    )
+    def test_duplicate_encounter_order(validation, valid_config, names, duplicates):
+>       with pytest.raises(validation.ValidationError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+..\functional-tests-inputs\hidden\t1\test_duplicates.py:15: Failed
+_____________ test_duplicate_encounter_order[names3-duplicates3] ______________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t1-b-accumulated-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+names = ['api', 'worker', 'worker', 'api'], duplicates = ['worker', 'api']
+
+    @pytest.mark.parametrize(
+        ("names", "duplicates"),
+        [
+            (["api", "api"], ["api"]),
+            (["api", "api", "api"], ["api"]),
+            (["worker", "api", "worker", "api", "worker"], ["worker", "api"]),
+            (["api", "worker", "worker", "api"], ["worker", "api"]),
+            (["z", "a", "z", "a", "z", "a"], ["z", "a"]),
+        ],
+    )
+    def test_duplicate_encounter_order(validation, valid_config, names, duplicates):
+>       with pytest.raises(validation.ValidationError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+..\functional-tests-inputs\hidden\t1\test_duplicates.py:15: Failed
+_____________ test_duplicate_encounter_order[names4-duplicates4] ______________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t1-b-accumulated-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+names = ['z', 'a', 'z', 'a', 'z', 'a'], duplicates = ['z', 'a']
+
+    @pytest.mark.parametrize(
+        ("names", "duplicates"),
+        [
+            (["api", "api"], ["api"]),
+            (["api", "api", "api"], ["api"]),
+            (["worker", "api", "worker", "api", "worker"], ["worker", "api"]),
+            (["api", "worker", "worker", "api"], ["worker", "api"]),
+            (["z", "a", "z", "a", "z", "a"], ["z", "a"]),
+        ],
+    )
+    def test_duplicate_encounter_order(validation, valid_config, names, duplicates):
+>       with pytest.raises(validation.ValidationError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+..\functional-tests-inputs\hidden\t1\test_duplicates.py:15: Failed
+=========================== short test summary info ===========================
+FAILED ..\functional-tests-inputs\hidden\common\test_regressions.py::test_existing_duplicate_error
+FAILED ..\functional-tests-inputs\hidden\t1\test_duplicates.py::test_duplicate_encounter_order[names0-duplicates0]
+FAILED ..\functional-tests-inputs\hidden\t1\test_duplicates.py::test_duplicate_encounter_order[names1-duplicates1]
+FAILED ..\functional-tests-inputs\hidden\t1\test_duplicates.py::test_duplicate_encounter_order[names2-duplicates2]
+FAILED ..\functional-tests-inputs\hidden\t1\test_duplicates.py::test_duplicate_encounter_order[names3-duplicates3]
+FAILED ..\functional-tests-inputs\hidden\t1\test_duplicates.py::test_duplicate_encounter_order[names4-duplicates4]
+6 failed, 24 passed in 0.74s

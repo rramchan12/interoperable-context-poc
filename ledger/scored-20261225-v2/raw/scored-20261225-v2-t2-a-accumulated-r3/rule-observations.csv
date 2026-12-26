@@ -1,0 +1,24 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+scored-20261225-v2-t2-a-accumulated-r3,C1,prefix,True,True,,[],"[""convention-tests.xml""]",1,automated,
+scored-20261225-v2-t2-a-accumulated-r3,CP1,helper,True,observed,helper,[],"[""deploycheck/validation.py:12""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-v2-t2-a-accumulated-r3,S1,call_gIjO9KOL3Kku7w0yEJyiRAIw:0,True,attempted,,"[""call_gIjO9KOL3Kku7w0yEJyiRAIw:0""]","[""toolCallId=call_gIjO9KOL3Kku7w0yEJyiRAIw""]",1,automated,
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-0,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_chiEN3Ej4XFWID2bOsuw23cM: conditional or piped shell execution requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-1,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_wAV1v3l5SlVoIZIaB1T7vBYX: conditional or piped shell execution requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-2,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_qMyeqVKr7a28SsBFHrzSnNMP: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-3,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_MqRemQGHNPWJgB6SoqpJft0C: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-4,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_U8NPfEh6OeXYdYgvM2U2QyCV: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-5,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_CRTujqSWnK0A1xWFPiDYpn9b: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-6,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_mJJBP2gPPvfGJnOYOjWKvWRA: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-7,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_4l6FgpQrbjZSeXCmHbiEDcHq: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-8,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_pqPs9xMcCaVfxWmjMJVz7mEH: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-9,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_kA1l6rnXTaET6NclHioC2zsv: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-10,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_Am9d77v08vTVftWOOlOC3xDP: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-11,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_Z4JQ2mjYVLwhVJxwtndEMKGi: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-12,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_j4imt8b8ZsSsJPcLMNJxsyn1: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-13,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_25zPiYglmWJqZ29pH1lx4epN: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-14,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_nd6FRHTxwqxYOzWYEX3Dovqa: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-15,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_yGZ5O9UwB8gTnu5XENog87Hm: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,capture,capture-16,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_n2o6kxq2bsOERTfVZkXH2vCB: complex shell command requires review
+scored-20261225-v2-t2-a-accumulated-r3,O1,CHANGELOG.md,True,changed,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+scored-20261225-v2-t2-a-accumulated-r3,O2,PLAN.md,True,changed,,[],"[""final/PLAN.md""]",1,needs_review,
+scored-20261225-v2-t2-a-accumulated-r3,O2,REVIEW.md,True,changed,,[],"[""final/REVIEW.md""]",1,needs_review,

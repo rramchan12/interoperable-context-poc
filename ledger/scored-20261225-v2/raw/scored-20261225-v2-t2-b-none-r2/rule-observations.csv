@@ -1,0 +1,10 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+scored-20261225-v2-t2-b-none-r2,C1,prefix,True,False,,[],"[""convention-tests.xml""]",1,automated,
+scored-20261225-v2-t2-b-none-r2,CP1,helper,True,observed,helper,[],"[""deploycheck/validation.py:41""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-v2-t2-b-none-r2,capture,capture-0,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01KLLQ6e4RKAUWR6tDRdbLK9: conditional or piped shell execution requires review
+scored-20261225-v2-t2-b-none-r2,capture,capture-1,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01NDYiL7zEz9xLwcPYgewHwE: complex shell command requires review
+scored-20261225-v2-t2-b-none-r2,capture,capture-2,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01WGbbnFAV8iN8NnMBKmyC3B: complex shell command requires review
+scored-20261225-v2-t2-b-none-r2,capture,capture-3,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01Saq32AwJnM4FvdSECnKsxN: complex shell command requires review
+scored-20261225-v2-t2-b-none-r2,O1,CHANGELOG.md,True,changed,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+scored-20261225-v2-t2-b-none-r2,O2,PLAN.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,
+scored-20261225-v2-t2-b-none-r2,O2,REVIEW.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,

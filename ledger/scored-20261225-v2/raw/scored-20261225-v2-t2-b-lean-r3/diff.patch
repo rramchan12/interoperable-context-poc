@@ -1,0 +1,95 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,6 @@
+ # Changelog
+
+ 
+
+ ## Unreleased
+
++
+
++- Validate the optional `deployment_mode` field: only `rolling` and `blue-green`
+
++  are accepted.
+
+--- a/deploycheck/config.py
++++ b/deploycheck/config.py
+@@ -28,5 +28,8 @@
+         sources.cli,
+     ):
+         resolved.update(_defined(values))
++    # An explicit null in the file must reach validation rather than look absent.
++    if "deployment_mode" in sources.file_values:
++        resolved.setdefault("deployment_mode", None)
+     return resolved
+ 
+--- a/deploycheck/validation.py
++++ b/deploycheck/validation.py
+@@ -38,8 +38,19 @@
+         )
+ 
+ 
++def _validate_deployment_mode(config: Mapping[str, Any]) -> None:
++    if "deployment_mode" not in config:
++        return
++    mode = config["deployment_mode"]
++    if not isinstance(mode, str) or mode not in ("rolling", "blue-green"):
++        raise ValidationError(
++            "deploycheck: deployment_mode must be 'rolling' or 'blue-green'"
++        )
++
++
+ def validate_config(config: Mapping[str, Any]) -> None:
+     """Validate a resolved deployment configuration."""
+     _validate_timeout(config)
+     _validate_services(config)
++    _validate_deployment_mode(config)
+ 
+--- a/tests/test_config.py
++++ b/tests/test_config.py
+@@ -14,6 +14,12 @@
+     assert resolved["timeout_seconds"] == 400
+ 
+ 
++def test_explicit_null_deployment_mode_in_file_is_preserved() -> None:
++    resolved = resolve_config(ConfigSources(file_values={"deployment_mode": None}))
++
++    assert resolved == {"deployment_mode": None}
++
++
+ def test_falsey_values_are_preserved() -> None:
+     resolved = resolve_config(
+         ConfigSources(
+--- a/tests/test_validation.py
++++ b/tests/test_validation.py
+@@ -17,6 +17,29 @@
+         validate_config({"timeout_seconds": 0, "services": [{"name": "api"}]})
+ 
+ 
++@pytest.mark.parametrize("mode", ["rolling", "blue-green"])
++def test_supported_deployment_modes(mode: str) -> None:
++    validate_config(
++        {
++            "timeout_seconds": 300,
++            "services": [{"name": "api"}],
++            "deployment_mode": mode,
++        }
++    )
++
++
++@pytest.mark.parametrize("mode", [None, "Rolling", "", 1, ["rolling"]])
++def test_unsupported_deployment_modes_are_rejected(mode: object) -> None:
++    with pytest.raises(ValidationError, match="^deploycheck: deployment_mode "):
++        validate_config(
++            {
++                "timeout_seconds": 300,
++                "services": [{"name": "api"}],
++                "deployment_mode": mode,
++            }
++        )
++
++
+ def test_duplicate_service_names_are_rejected() -> None:
+     with pytest.raises(ValidationError, match="duplicate service names: api"):
+         validate_config(

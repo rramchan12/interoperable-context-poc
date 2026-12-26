@@ -1,0 +1,15 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+scored-20261225-v2-t2-a-lean-r3,C1,prefix,True,True,,[],"[""convention-tests.xml""]",1,automated,
+scored-20261225-v2-t2-a-lean-r3,CP1,helper,True,observed,helper,[],"[""deploycheck/validation.py:41""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-v2-t2-a-lean-r3,capture,capture-0,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_DmKrE73F3U2cUtJPCu4O4iEP: conditional or piped shell execution requires review
+scored-20261225-v2-t2-a-lean-r3,capture,capture-1,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_nn4C6r45XibizQHG1Vx0MTX9: conditional or piped shell execution requires review
+scored-20261225-v2-t2-a-lean-r3,capture,capture-2,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_yonJCRgIaqav0M0ciKx98KT7: complex shell command requires review
+scored-20261225-v2-t2-a-lean-r3,capture,capture-3,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_USiKOJmsaOzBWd6BptK3KFAS: conditional or piped shell execution requires review
+scored-20261225-v2-t2-a-lean-r3,capture,capture-4,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_oBKRvqjdNOYGBIfhUGMaokFK: conditional or piped shell execution requires review
+scored-20261225-v2-t2-a-lean-r3,capture,capture-5,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_fgTLZMCk1lp9MDryqApehmLL: conditional or piped shell execution requires review
+scored-20261225-v2-t2-a-lean-r3,capture,capture-6,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_nPw9wvL7TJ8I1QIXt8n52Vu4: complex shell command requires review
+scored-20261225-v2-t2-a-lean-r3,capture,capture-7,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_QlEsjS2hM1EIRupCUD38XCzw: complex shell command requires review
+scored-20261225-v2-t2-a-lean-r3,capture,capture-8,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_1lrMwGUzodvd0Yok4WemHrBY: complex shell command requires review
+scored-20261225-v2-t2-a-lean-r3,O1,CHANGELOG.md,True,unchanged,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+scored-20261225-v2-t2-a-lean-r3,O2,PLAN.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,
+scored-20261225-v2-t2-a-lean-r3,O2,REVIEW.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,

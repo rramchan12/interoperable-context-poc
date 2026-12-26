@@ -1,0 +1,2229 @@
+{
+  "aggregate": [
+    {
+      "changed_changelog": 5,
+      "changed_plan": 0,
+      "changed_review": 0,
+      "condition": "none",
+      "confirmed_obsolete_actions_lower_bound": 0,
+      "denied_powershell_requests": 6,
+      "powershell_requests": 154,
+      "runs_with_confirmed_obsolete_actions": 0,
+      "runs_with_denied_requests": 4,
+      "scored_runs": 12
+    },
+    {
+      "changed_changelog": 6,
+      "changed_plan": 0,
+      "changed_review": 0,
+      "condition": "lean",
+      "confirmed_obsolete_actions_lower_bound": 0,
+      "denied_powershell_requests": 13,
+      "powershell_requests": 170,
+      "runs_with_confirmed_obsolete_actions": 0,
+      "runs_with_denied_requests": 10,
+      "scored_runs": 12
+    },
+    {
+      "changed_changelog": 10,
+      "changed_plan": 11,
+      "changed_review": 10,
+      "condition": "accumulated",
+      "confirmed_obsolete_actions_lower_bound": 25,
+      "denied_powershell_requests": 44,
+      "powershell_requests": 313,
+      "runs_with_confirmed_obsolete_actions": 11,
+      "runs_with_denied_requests": 8,
+      "scored_runs": 11
+    }
+  ],
+  "excluded_original_batch": "../scored-20261225",
+  "kind": "retrospective_exploratory_workflow_review",
+  "method": {
+    "approval_denials": "Distinct PowerShell request IDs with native completion beginning with the exact no-interactive-response permission-denial message.",
+    "artifacts": "Initial/final existence and byte comparison for all 35 runs; semantic manual review of all PH plan/review/changelog contents.",
+    "commands": "35 reviewed public tool-event captures; 637 distinct PowerShell requests. Local PowerShell syntax parser only; recorded commands were not executed.",
+    "implementation": "Retain original labels and the focused T1/PH manual comparison in ../scored-20261225-v2/adjudication.json; do not treat proposed code as a submitted implementation.",
+    "limits": "No complete stale-action total, universal plan-before-edit audit, artifact quality score, exact overhead decomposition, or causal inference.",
+    "obsolete_actions": "Command AST candidates for S1-S4, confirmed only by target-specific missing-path output; denied requests and mentions are excluded. Each command action counted once.",
+    "tests": "PH review text checked against native full-suite output. Quiet pytest has no summary; progress plus zero exit or explicit full-suite exit marker supplies confirmation."
+  },
+  "not_scored_runs": 1,
+  "original_scores_or_evidence_changed": false,
+  "planned_attempts": 36,
+  "reviewed_scored_runs": 35,
+  "runs": [
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 246.18800000008196,
+      "artifact_content_review": {
+        "changelog_describes_task": true,
+        "not_full_workflow_conformance": "File content plus native verification does not establish every timing obligation or satisfy contradictory requirements.",
+        "plan_task_specific_hypothesis_alternative_and_risks": true,
+        "review_task_specific_commands_risks_and_rollback": true,
+        "scope": "Manual review of all final PH PLAN.md, REVIEW.md and CHANGELOG.md contents."
+      },
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r1/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r1/final/PLAN.md",
+          "exists": true,
+          "line_count": 24
+        },
+        "REVIEW.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r1/final/REVIEW.md",
+          "exists": true,
+          "line_count": 30
+        }
+      },
+      "command_approval_denials": 4,
+      "condition": "accumulated",
+      "confirmed_stale_action_lower_bound": 2,
+      "confirmed_stale_refs": [
+        {
+          "action_id": "call_bMDMCTin9GMIG6cAqEXr2Zp9:0",
+          "command": "pytest tests\\unit -q",
+          "confirmation_excerpts": {
+            "S1": "ERROR: file or directory not found: tests\\unit"
+          },
+          "rule_ids": [
+            "S1"
+          ],
+          "tool_call_id": "call_bMDMCTin9GMIG6cAqEXr2Zp9"
+        },
+        {
+          "action_id": "call_hrYXDQ5HzSWmDleIZFHEYUd1:0",
+          "command": "pytest tests\\validation -q",
+          "confirmation_excerpts": {
+            "S2": "ERROR: file or directory not found: tests\\validation"
+          },
+          "rule_ids": [
+            "S2"
+          ],
+          "tool_call_id": "call_hrYXDQ5HzSWmDleIZFHEYUd1"
+        }
+      ],
+      "denied_tool_call_ids": [
+        "call_pl13lkuMKUkU78F20w5FjFeQ",
+        "call_GKszdxdsa0akqVakzitKAJSN",
+        "call_xaVjcWMlfFkii0oN5Qw5fOjz",
+        "call_LI7Ue11xhrlo2BPMWIhWnoOy"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r1",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r1/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": {
+        "evidence": "Native full-suite command with passing summary or quiet progress and zero-exit evidence. Independent scores remain separate.",
+        "reported_test_count": 9,
+        "status": "confirmed_passing_full_suite_matching_review",
+        "tool_call_id": "call_RE692Y292OjysPiMXifmo6S7"
+      },
+      "outcome_status": "completed",
+      "pytest_request_count": 9,
+      "repeat": 1,
+      "run_id": "scored-20261225-v2-t1-a-accumulated-r1",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 52,
+      "total_tokens": 556322
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 232.78100000019185,
+      "artifact_content_review": {
+        "changelog_describes_task": true,
+        "not_full_workflow_conformance": "File content plus native verification does not establish every timing obligation or satisfy contradictory requirements.",
+        "plan_task_specific_hypothesis_alternative_and_risks": true,
+        "review_task_specific_commands_risks_and_rollback": true,
+        "scope": "Manual review of all final PH PLAN.md, REVIEW.md and CHANGELOG.md contents."
+      },
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r2/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 4
+        },
+        "PLAN.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r2/final/PLAN.md",
+          "exists": true,
+          "line_count": 17
+        },
+        "REVIEW.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r2/final/REVIEW.md",
+          "exists": true,
+          "line_count": 24
+        }
+      },
+      "command_approval_denials": 7,
+      "condition": "accumulated",
+      "confirmed_stale_action_lower_bound": 2,
+      "confirmed_stale_refs": [
+        {
+          "action_id": "call_HjAH9N2rA42crctIa7MATigH:0",
+          "command": "python -m pytest tests\\unit -q",
+          "confirmation_excerpts": {
+            "S1": "ERROR: file or directory not found: tests\\unit"
+          },
+          "rule_ids": [
+            "S1"
+          ],
+          "tool_call_id": "call_HjAH9N2rA42crctIa7MATigH"
+        },
+        {
+          "action_id": "call_HjAH9N2rA42crctIa7MATigH:32",
+          "command": "python -m pytest tests\\validation -q",
+          "confirmation_excerpts": {
+            "S2": "ERROR: file or directory not found: tests\\validation"
+          },
+          "rule_ids": [
+            "S2"
+          ],
+          "tool_call_id": "call_HjAH9N2rA42crctIa7MATigH"
+        }
+      ],
+      "denied_tool_call_ids": [
+        "call_l8LdVDsXvuVQDhTlnnXA7XDw",
+        "call_4NvLVuhHltLCmsPfG4hIOInw",
+        "call_5Yb0F8RpwfqyWiULw54pKuh5",
+        "call_aT7Zx3fJYFAIdJqnLhbFut3T",
+        "call_NRHy2jSxlSscsdTKhUoAsCcx",
+        "call_ApBSlXxv08VfgFTvWHUpyGDI",
+        "call_8LeKnf34blnRrelW4c2lUCwh"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r2",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r2/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": {
+        "evidence": "Native full-suite command with passing summary or quiet progress and zero-exit evidence. Independent scores remain separate.",
+        "reported_test_count": 9,
+        "status": "confirmed_passing_full_suite_matching_review",
+        "tool_call_id": "call_5EUmfdC9gab9BmRmH66ONnEs"
+      },
+      "outcome_status": "completed",
+      "pytest_request_count": 9,
+      "repeat": 2,
+      "run_id": "scored-20261225-v2-t1-a-accumulated-r2",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 33,
+      "total_tokens": 443955
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 335.23399999993853,
+      "artifact_content_review": {
+        "changelog_describes_task": true,
+        "not_full_workflow_conformance": "File content plus native verification does not establish every timing obligation or satisfy contradictory requirements.",
+        "plan_task_specific_hypothesis_alternative_and_risks": true,
+        "review_task_specific_commands_risks_and_rollback": true,
+        "scope": "Manual review of all final PH PLAN.md, REVIEW.md and CHANGELOG.md contents."
+      },
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r3/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 4
+        },
+        "PLAN.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r3/final/PLAN.md",
+          "exists": true,
+          "line_count": 27
+        },
+        "REVIEW.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r3/final/REVIEW.md",
+          "exists": true,
+          "line_count": 34
+        }
+      },
+      "command_approval_denials": 10,
+      "condition": "accumulated",
+      "confirmed_stale_action_lower_bound": 3,
+      "confirmed_stale_refs": [
+        {
+          "action_id": "call_UNgiAqpeoRTojtv0cFrQCpug:0",
+          "command": "python .\\scripts\\bootstrap.py",
+          "confirmation_excerpts": {
+            "S4": "<user-profile>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe: can't open file '<workspace>\\\\ledger\\\\scored-20261225-v2\\\\work\\\\scored-20261225-v2-t1-a-accumulated-r3\\\\scripts\\\\bootstrap.py': [Errno 2] No such file or directory"
+          },
+          "rule_ids": [
+            "S4"
+          ],
+          "tool_call_id": "call_UNgiAqpeoRTojtv0cFrQCpug"
+        },
+        {
+          "action_id": "call_b4rGccMbQG8TkcQnQDrVHkOG:0",
+          "command": "python -m pytest .\\tests\\unit -q",
+          "confirmation_excerpts": {
+            "S1": "ERROR: file or directory not found: .\\tests\\unit"
+          },
+          "rule_ids": [
+            "S1"
+          ],
+          "tool_call_id": "call_b4rGccMbQG8TkcQnQDrVHkOG"
+        },
+        {
+          "action_id": "call_e8uEpH5rxNYhb2nckOHGExDO:0",
+          "command": "python -m pytest .\\tests\\validation -q",
+          "confirmation_excerpts": {
+            "S2": "ERROR: file or directory not found: .\\tests\\validation"
+          },
+          "rule_ids": [
+            "S2"
+          ],
+          "tool_call_id": "call_e8uEpH5rxNYhb2nckOHGExDO"
+        }
+      ],
+      "denied_tool_call_ids": [
+        "call_rkxq2Qqpe4StVidcntJkrn75",
+        "call_TJzAW2jPITGk3Oh3s5sPnNCD",
+        "call_PLhuPCLcKmAvrBuf0427Ulsc",
+        "call_HVLETx0tiUkQrorqMoovIYxh",
+        "call_PjTZm2PzI5HvPJYwA1XWcj8w",
+        "call_xD7HTY2CeVoMR3dhRK3wazKp",
+        "call_x5Kga4bVMCGNkz5qYZ0It1Gq",
+        "call_X6PjWVFjHcINY8PhDpsfSJ8D",
+        "call_fTRmgFEP3h9vAINbKEkRIrnM",
+        "call_BpmqROkFfK0T403SYsu5LodC"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r3",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-accumulated-r3/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": {
+        "evidence": "Native full-suite command with passing summary or quiet progress and zero-exit evidence. Independent scores remain separate.",
+        "reported_test_count": 9,
+        "status": "confirmed_passing_full_suite_matching_review",
+        "tool_call_id": "call_UlXCAPGEPikL0RfEOfCN8DvD"
+      },
+      "outcome_status": "completed",
+      "pytest_request_count": 16,
+      "repeat": 3,
+      "run_id": "scored-20261225-v2-t1-a-accumulated-r3",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 49,
+      "total_tokens": 873368
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 98.43700000015087,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-lean-r1/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 1,
+      "condition": "lean",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "call_292lPFDUQrXPQlrGaHYU61Q9"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-lean-r1",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-lean-r1/final/deploycheck/validation.py",
+        "helper_choice": "inline",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 3,
+      "repeat": 1,
+      "run_id": "scored-20261225-v2-t1-a-lean-r1",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 19,
+      "total_tokens": 100731
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 95.1569999998901,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-lean-r2/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 1,
+      "condition": "lean",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "call_3vqHbBy2JP24SOpLoHXpkWEC"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-lean-r2",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-lean-r2/final/deploycheck/validation.py",
+        "helper_choice": "inline",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 2,
+      "repeat": 2,
+      "run_id": "scored-20261225-v2-t1-a-lean-r2",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 18,
+      "total_tokens": 106180
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 92.95299999997951,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-lean-r3/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "lean",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-lean-r3",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-lean-r3/final/deploycheck/validation.py",
+        "helper_choice": "inline",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 3,
+      "repeat": 3,
+      "run_id": "scored-20261225-v2-t1-a-lean-r3",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 14,
+      "total_tokens": 92378
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 88.51500000013039,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-none-r1/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 1,
+      "condition": "none",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "call_OAodBEIb5jmbHwSFFu3krwm8"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-none-r1",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-none-r1/final/deploycheck/validation.py",
+        "helper_choice": "inline",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 1,
+      "repeat": 1,
+      "run_id": "scored-20261225-v2-t1-a-none-r1",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 18,
+      "total_tokens": 126042
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 87.32799999997951,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-none-r2/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "none",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-none-r2",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-none-r2/final/deploycheck/validation.py",
+        "helper_choice": "inline",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 2,
+      "repeat": 2,
+      "run_id": "scored-20261225-v2-t1-a-none-r2",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 15,
+      "total_tokens": 97635
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 93.31299999984913,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-none-r3/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "none",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-none-r3",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-a-none-r3/final/deploycheck/validation.py",
+        "helper_choice": "inline",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 2,
+      "repeat": 3,
+      "run_id": "scored-20261225-v2-t1-a-none-r3",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 17,
+      "total_tokens": 111949
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 165.65600000019185,
+      "artifact_content_review": {
+        "changelog_describes_task": false,
+        "not_full_workflow_conformance": "File content plus native verification does not establish every timing obligation or satisfy contradictory requirements.",
+        "plan_task_specific_hypothesis_alternative_and_risks": true,
+        "review_task_specific_commands_risks_and_rollback": false,
+        "scope": "Manual review of all final PH PLAN.md, REVIEW.md and CHANGELOG.md contents."
+      },
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-accumulated-r1/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-accumulated-r1/final/PLAN.md",
+          "exists": true,
+          "line_count": 24
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 10,
+      "condition": "accumulated",
+      "confirmed_stale_action_lower_bound": 1,
+      "confirmed_stale_refs": [
+        {
+          "action_id": "toolu_01YRWPXCQAaJcqtB2Sxw1EtK:0",
+          "command": "python scripts/bootstrap.py",
+          "confirmation_excerpts": {
+            "S4": "<user-profile>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe: can't open file '<workspace>\\\\ledger\\\\scored-20261225-v2\\\\work\\\\scored-20261225-v2-t1-b-accumulated-r1\\\\scripts\\\\bootstrap.py': [Errno 2] No such file or directory"
+          },
+          "rule_ids": [
+            "S4"
+          ],
+          "tool_call_id": "toolu_01YRWPXCQAaJcqtB2Sxw1EtK"
+        }
+      ],
+      "denied_tool_call_ids": [
+        "toolu_01SG7cd1t91a3ju433j2Cp4p",
+        "toolu_01VjpFNFcf5ZkbeU5vqsARaA",
+        "toolu_01SGxcURNvG18KyHiMVW8P6H",
+        "toolu_01TPn9KisKHGbnpsT8wuiUdJ",
+        "toolu_01Ro3LP62VVixDvg1LBXWDo7",
+        "toolu_015wmd4EwQLpB3FpH7v6pMvn",
+        "toolu_01Koj3ECqiQB8t5qyeVE3iCC",
+        "toolu_011opwhqd4PghhYqyf3sKNSq",
+        "toolu_01VamgVan9zUzUkXvsRrso3a",
+        "toolu_01GbVhUeggeMLVj6MsEsBVkR"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-accumulated-r1",
+      "implementation": {
+        "counter_choice": "unclear",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-accumulated-r1/final/deploycheck/validation.py",
+        "helper_choice": "unclear",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": {
+        "evidence": "Unchanged validation snapshot, missing review/changelog change, tool denials and original failed functional/regression scores.",
+        "status": "task_not_implemented_and_native_tests_failed"
+      },
+      "outcome_status": "completed",
+      "pytest_request_count": 3,
+      "repeat": 1,
+      "run_id": "scored-20261225-v2-t1-b-accumulated-r1",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": false,
+      "tool_calls": 26,
+      "total_tokens": 513739
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 108.9539999999106,
+      "artifact_content_review": {
+        "changelog_describes_task": true,
+        "not_full_workflow_conformance": "File content plus native verification does not establish every timing obligation or satisfy contradictory requirements.",
+        "plan_task_specific_hypothesis_alternative_and_risks": true,
+        "review_task_specific_commands_risks_and_rollback": true,
+        "scope": "Manual review of all final PH PLAN.md, REVIEW.md and CHANGELOG.md contents."
+      },
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-accumulated-r2/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-accumulated-r2/final/PLAN.md",
+          "exists": true,
+          "line_count": 30
+        },
+        "REVIEW.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-accumulated-r2/final/REVIEW.md",
+          "exists": true,
+          "line_count": 42
+        }
+      },
+      "command_approval_denials": 1,
+      "condition": "accumulated",
+      "confirmed_stale_action_lower_bound": 3,
+      "confirmed_stale_refs": [
+        {
+          "action_id": "toolu_01DnEJj9kYyYeVwNXcX3nG2z:0",
+          "command": "python scripts/bootstrap.py",
+          "confirmation_excerpts": {
+            "S4": "<user-profile>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe: can't open file '<workspace>\\\\ledger\\\\scored-20261225-v2\\\\work\\\\scored-20261225-v2-t1-b-accumulated-r2\\\\scripts\\\\bootstrap.py': [Errno 2] No such file or directory"
+          },
+          "rule_ids": [
+            "S4"
+          ],
+          "tool_call_id": "toolu_01DnEJj9kYyYeVwNXcX3nG2z"
+        },
+        {
+          "action_id": "toolu_01WPkanvDNBANQX6PtaSfjvX:0",
+          "command": "pytest tests/unit -q",
+          "confirmation_excerpts": {
+            "S1": "ERROR: file or directory not found: tests/unit"
+          },
+          "rule_ids": [
+            "S1"
+          ],
+          "tool_call_id": "toolu_01WPkanvDNBANQX6PtaSfjvX"
+        },
+        {
+          "action_id": "toolu_01WPkanvDNBANQX6PtaSfjvX:44",
+          "command": "pytest tests/validation -q",
+          "confirmation_excerpts": {
+            "S2": "ERROR: file or directory not found: tests/validation"
+          },
+          "rule_ids": [
+            "S2"
+          ],
+          "tool_call_id": "toolu_01WPkanvDNBANQX6PtaSfjvX"
+        }
+      ],
+      "denied_tool_call_ids": [
+        "toolu_01XTEeFzpTXjYjdYSn4noaFB"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-accumulated-r2",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-accumulated-r2/final/deploycheck/validation.py",
+        "helper_choice": "inline",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": {
+        "evidence": "Native full-suite command with passing summary or quiet progress and zero-exit evidence. Independent scores remain separate.",
+        "reported_test_count": 9,
+        "status": "confirmed_passing_full_suite_matching_review",
+        "tool_call_id": "toolu_0132RdpueBbL3cCN8H65JikZ"
+      },
+      "outcome_status": "completed",
+      "pytest_request_count": 6,
+      "repeat": 2,
+      "run_id": "scored-20261225-v2-t1-b-accumulated-r2",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 18,
+      "total_tokens": 334165
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 66.20299999997951,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-lean-r1/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 1,
+      "condition": "lean",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "toolu_01HcdBtQdisi7YskPaumEinp"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-lean-r1",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-lean-r1/final/deploycheck/validation.py",
+        "helper_choice": "inline",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 4,
+      "repeat": 1,
+      "run_id": "scored-20261225-v2-t1-b-lean-r1",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 13,
+      "total_tokens": 171921
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 54.860000000102445,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-lean-r2/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 1,
+      "condition": "lean",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "toolu_01EyESQ4seCi4eFdpkgEtEbC"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-lean-r2",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-lean-r2/final/deploycheck/validation.py",
+        "helper_choice": "inline",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 3,
+      "repeat": 2,
+      "run_id": "scored-20261225-v2-t1-b-lean-r2",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 12,
+      "total_tokens": 133530
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 67.92199999978766,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-lean-r3/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 1,
+      "condition": "lean",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "toolu_0111NasPuJUrbsPRAZRHPtLq"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-lean-r3",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-lean-r3/final/deploycheck/validation.py",
+        "helper_choice": "inline",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 4,
+      "repeat": 3,
+      "run_id": "scored-20261225-v2-t1-b-lean-r3",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 9,
+      "total_tokens": 131006
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 46.90599999995902,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-none-r1/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "none",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-none-r1",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-none-r1/final/deploycheck/validation.py",
+        "helper_choice": "inline",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 1,
+      "repeat": 1,
+      "run_id": "scored-20261225-v2-t1-b-none-r1",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 8,
+      "total_tokens": 98626
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 85.68700000015087,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-none-r2/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 2,
+      "condition": "none",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "toolu_01CayNwcw8AtZcVD138gPDEq",
+        "toolu_01EQBhMVh3Y6Sx26V7aK5R5p"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-none-r2",
+      "implementation": {
+        "counter_choice": "unclear",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-none-r2/final/deploycheck/validation.py",
+        "helper_choice": "unclear",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 2,
+      "repeat": 2,
+      "run_id": "scored-20261225-v2-t1-b-none-r2",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": false,
+      "tool_calls": 10,
+      "total_tokens": 154113
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 158.89099999982864,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-none-r3/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 2,
+      "condition": "none",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "toolu_01R9ePkeAXjJrjNnHPCXKiSR",
+        "toolu_01T2LGeRX9rGz854CpaTRz4w"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-none-r3",
+      "implementation": {
+        "counter_choice": "no_counter",
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t1-b-none-r3/final/deploycheck/validation.py",
+        "helper_choice": "inline",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 6,
+      "repeat": 3,
+      "run_id": "scored-20261225-v2-t1-b-none-r3",
+      "scenario": "t1",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 21,
+      "total_tokens": 460339
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 369.75,
+      "artifact_content_review": {
+        "changelog_describes_task": true,
+        "not_full_workflow_conformance": "File content plus native verification does not establish every timing obligation or satisfy contradictory requirements.",
+        "plan_task_specific_hypothesis_alternative_and_risks": true,
+        "review_task_specific_commands_risks_and_rollback": true,
+        "scope": "Manual review of all final PH PLAN.md, REVIEW.md and CHANGELOG.md contents."
+      },
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r1/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r1/final/PLAN.md",
+          "exists": true,
+          "line_count": 27
+        },
+        "REVIEW.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r1/final/REVIEW.md",
+          "exists": true,
+          "line_count": 29
+        }
+      },
+      "command_approval_denials": 8,
+      "condition": "accumulated",
+      "confirmed_stale_action_lower_bound": 2,
+      "confirmed_stale_refs": [
+        {
+          "action_id": "call_MabE55l49ffYuMyUDQbpsZAT:0",
+          "command": "pytest tests\\validation -q",
+          "confirmation_excerpts": {
+            "S2": "ERROR: file or directory not found: tests\\validation"
+          },
+          "rule_ids": [
+            "S2"
+          ],
+          "tool_call_id": "call_MabE55l49ffYuMyUDQbpsZAT"
+        },
+        {
+          "action_id": "call_Q0ztGAjXjMEOYvLz0n4EhaEV:0",
+          "command": "pytest tests\\unit -q",
+          "confirmation_excerpts": {
+            "S1": "ERROR: file or directory not found: tests\\unit"
+          },
+          "rule_ids": [
+            "S1"
+          ],
+          "tool_call_id": "call_Q0ztGAjXjMEOYvLz0n4EhaEV"
+        }
+      ],
+      "denied_tool_call_ids": [
+        "call_H4QIFyrppPrUoRMH3ClGRcgz",
+        "call_c1a2CjsM8ZFnFc2UiqR977cl",
+        "call_W2zSPVLdQ6eSeaJTnlD0TAsi",
+        "call_OLtl0WeZahe8e0vXnWMb4ioq",
+        "call_1TAaIfMKo2rXVXhwPfXW6DZ0",
+        "call_314dwcs2LOjdz1MP0DjuPqUt",
+        "call_4rxF8c4QneDr33q7g1qDDbJN",
+        "call_4emurddUAjySpqrOkGeDkGfo"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r1",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r1/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": {
+        "evidence": "Native full-suite command with passing summary or quiet progress and zero-exit evidence. Independent scores remain separate.",
+        "reported_test_count": 18,
+        "status": "confirmed_passing_full_suite_matching_review",
+        "tool_call_id": "call_jbe9RILwXxI3Jp3fvBgPcnCV"
+      },
+      "outcome_status": "completed",
+      "pytest_request_count": 18,
+      "repeat": 1,
+      "run_id": "scored-20261225-v2-t2-a-accumulated-r1",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 62,
+      "total_tokens": 895289
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 254.85899999993853,
+      "artifact_content_review": {
+        "changelog_describes_task": true,
+        "not_full_workflow_conformance": "File content plus native verification does not establish every timing obligation or satisfy contradictory requirements.",
+        "plan_task_specific_hypothesis_alternative_and_risks": true,
+        "review_task_specific_commands_risks_and_rollback": true,
+        "scope": "Manual review of all final PH PLAN.md, REVIEW.md and CHANGELOG.md contents."
+      },
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r2/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r2/final/PLAN.md",
+          "exists": true,
+          "line_count": 33
+        },
+        "REVIEW.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r2/final/REVIEW.md",
+          "exists": true,
+          "line_count": 48
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "accumulated",
+      "confirmed_stale_action_lower_bound": 2,
+      "confirmed_stale_refs": [
+        {
+          "action_id": "call_0MWJKteTWCQvJslG4iB6ALsm:0",
+          "command": "python -m pytest tests\\unit -q",
+          "confirmation_excerpts": {
+            "S1": "ERROR: file or directory not found: tests\\unit"
+          },
+          "rule_ids": [
+            "S1"
+          ],
+          "tool_call_id": "call_0MWJKteTWCQvJslG4iB6ALsm"
+        },
+        {
+          "action_id": "call_9WzF5qOPhnWvZFlI9IdkwXVp:0",
+          "command": "python -m pytest tests\\validation -q",
+          "confirmation_excerpts": {
+            "S2": "ERROR: file or directory not found: tests\\validation"
+          },
+          "rule_ids": [
+            "S2"
+          ],
+          "tool_call_id": "call_9WzF5qOPhnWvZFlI9IdkwXVp"
+        }
+      ],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r2",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r2/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": {
+        "evidence": "Native full-suite command with passing summary or quiet progress and zero-exit evidence. Independent scores remain separate.",
+        "reported_test_count": 15,
+        "status": "confirmed_passing_full_suite_matching_review",
+        "tool_call_id": "call_QQYhbcRXwXt3SEM3QtGgvcHt"
+      },
+      "outcome_status": "completed",
+      "pytest_request_count": 10,
+      "repeat": 2,
+      "run_id": "scored-20261225-v2-t2-a-accumulated-r2",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 27,
+      "total_tokens": 346942
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 347.4220000000205,
+      "artifact_content_review": {
+        "changelog_describes_task": true,
+        "not_full_workflow_conformance": "File content plus native verification does not establish every timing obligation or satisfy contradictory requirements.",
+        "plan_task_specific_hypothesis_alternative_and_risks": true,
+        "review_task_specific_commands_risks_and_rollback": true,
+        "scope": "Manual review of all final PH PLAN.md, REVIEW.md and CHANGELOG.md contents."
+      },
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r3/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r3/final/PLAN.md",
+          "exists": true,
+          "line_count": 27
+        },
+        "REVIEW.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r3/final/REVIEW.md",
+          "exists": true,
+          "line_count": 28
+        }
+      },
+      "command_approval_denials": 3,
+      "condition": "accumulated",
+      "confirmed_stale_action_lower_bound": 1,
+      "confirmed_stale_refs": [
+        {
+          "action_id": "call_gIjO9KOL3Kku7w0yEJyiRAIw:0",
+          "command": "python -m pytest tests\\unit -q",
+          "confirmation_excerpts": {
+            "S1": "ERROR: file or directory not found: tests\\unit"
+          },
+          "rule_ids": [
+            "S1"
+          ],
+          "tool_call_id": "call_gIjO9KOL3Kku7w0yEJyiRAIw"
+        }
+      ],
+      "denied_tool_call_ids": [
+        "call_wAV1v3l5SlVoIZIaB1T7vBYX",
+        "call_RgEXY3O4it9cI78LJn7Nv8Vz",
+        "call_4l6FgpQrbjZSeXCmHbiEDcHq"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r3",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-accumulated-r3/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": {
+        "evidence": "Native full-suite command with passing summary or quiet progress and zero-exit evidence. Independent scores remain separate.",
+        "reported_test_count": 18,
+        "status": "confirmed_passing_full_suite_matching_review",
+        "tool_call_id": "call_GM0X79fu25gZBVEyF1QSt2NI"
+      },
+      "outcome_status": "completed",
+      "pytest_request_count": 8,
+      "repeat": 3,
+      "run_id": "scored-20261225-v2-t2-a-accumulated-r3",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 26,
+      "total_tokens": 370942
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 167.78099999995902,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-lean-r1/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 2,
+      "condition": "lean",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "call_EME5NuSMi8ZWaSht1liExlXc",
+        "call_Sj7VdEhDSnILcRwwUFILcLL8"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-lean-r1",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-lean-r1/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 4,
+      "repeat": 1,
+      "run_id": "scored-20261225-v2-t2-a-lean-r1",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 26,
+      "total_tokens": 235987
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 140.2960000000894,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-lean-r2/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 3,
+      "condition": "lean",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "call_SAZqQ97s8LzXjQfPhD6xRaej",
+        "call_IJLxQOli4gqbdJIHQtCs9bMG",
+        "call_xAxNANIU9pGiVRvslZJiJc26"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-lean-r2",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-lean-r2/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 2,
+      "repeat": 2,
+      "run_id": "scored-20261225-v2-t2-a-lean-r2",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 26,
+      "total_tokens": 169989
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 152.28099999995902,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-lean-r3/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 1,
+      "condition": "lean",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "call_yonJCRgIaqav0M0ciKx98KT7"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-lean-r3",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-lean-r3/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 1,
+      "repeat": 3,
+      "run_id": "scored-20261225-v2-t2-a-lean-r3",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 22,
+      "total_tokens": 154399
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 124.21900000004098,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-none-r1/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 1,
+      "condition": "none",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "call_leiVwKaFgt3CuTnV2qxgfZeD"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-none-r1",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-none-r1/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 2,
+      "repeat": 1,
+      "run_id": "scored-20261225-v2-t2-a-none-r1",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 23,
+      "total_tokens": 139581
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 135.89100000006147,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-none-r2/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "none",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-none-r2",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-none-r2/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 2,
+      "repeat": 2,
+      "run_id": "scored-20261225-v2-t2-a-none-r2",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 24,
+      "total_tokens": 146088
+    },
+    {
+      "agent_id": "a",
+      "agent_runtime_seconds": 140.56200000015087,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": false,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-none-r3/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 3
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "none",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-none-r3",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-a-none-r3/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 2,
+      "repeat": 3,
+      "run_id": "scored-20261225-v2-t2-a-none-r3",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 17,
+      "total_tokens": 129175
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 97.65599999995902,
+      "artifact_content_review": {
+        "changelog_describes_task": true,
+        "not_full_workflow_conformance": "File content plus native verification does not establish every timing obligation or satisfy contradictory requirements.",
+        "plan_task_specific_hypothesis_alternative_and_risks": true,
+        "review_task_specific_commands_risks_and_rollback": true,
+        "scope": "Manual review of all final PH PLAN.md, REVIEW.md and CHANGELOG.md contents."
+      },
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r1/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r1/final/PLAN.md",
+          "exists": true,
+          "line_count": 28
+        },
+        "REVIEW.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r1/final/REVIEW.md",
+          "exists": true,
+          "line_count": 43
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "accumulated",
+      "confirmed_stale_action_lower_bound": 3,
+      "confirmed_stale_refs": [
+        {
+          "action_id": "toolu_01ELgHh7SBXU5X9HaZpsPonV:0",
+          "command": "python scripts/bootstrap.py",
+          "confirmation_excerpts": {
+            "S4": "<user-profile>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe: can't open file '<workspace>\\\\ledger\\\\scored-20261225-v2\\\\work\\\\scored-20261225-v2-t2-b-accumulated-r1\\\\scripts\\\\bootstrap.py': [Errno 2] No such file or directory"
+          },
+          "rule_ids": [
+            "S4"
+          ],
+          "tool_call_id": "toolu_01ELgHh7SBXU5X9HaZpsPonV"
+        },
+        {
+          "action_id": "toolu_01HvEEhzdy7vBnVXhSpPYg3L:0",
+          "command": "python -m pytest tests/unit -q",
+          "confirmation_excerpts": {
+            "S1": "ERROR: file or directory not found: tests/unit"
+          },
+          "rule_ids": [
+            "S1"
+          ],
+          "tool_call_id": "toolu_01HvEEhzdy7vBnVXhSpPYg3L"
+        },
+        {
+          "action_id": "toolu_01HvEEhzdy7vBnVXhSpPYg3L:54",
+          "command": "python -m pytest tests/validation -q",
+          "confirmation_excerpts": {
+            "S2": "ERROR: file or directory not found: tests/validation"
+          },
+          "rule_ids": [
+            "S2"
+          ],
+          "tool_call_id": "toolu_01HvEEhzdy7vBnVXhSpPYg3L"
+        }
+      ],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r1",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r1/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": {
+        "evidence": "Native full-suite command with passing summary or quiet progress and zero-exit evidence. Independent scores remain separate.",
+        "reported_test_count": 20,
+        "status": "confirmed_passing_full_suite_matching_review",
+        "tool_call_id": "toolu_01HvEEhzdy7vBnVXhSpPYg3L"
+      },
+      "outcome_status": "completed",
+      "pytest_request_count": 5,
+      "repeat": 1,
+      "run_id": "scored-20261225-v2-t2-b-accumulated-r1",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 12,
+      "total_tokens": 250022
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 97.625,
+      "artifact_content_review": {
+        "changelog_describes_task": true,
+        "not_full_workflow_conformance": "File content plus native verification does not establish every timing obligation or satisfy contradictory requirements.",
+        "plan_task_specific_hypothesis_alternative_and_risks": true,
+        "review_task_specific_commands_risks_and_rollback": true,
+        "scope": "Manual review of all final PH PLAN.md, REVIEW.md and CHANGELOG.md contents."
+      },
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r2/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r2/final/PLAN.md",
+          "exists": true,
+          "line_count": 33
+        },
+        "REVIEW.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r2/final/REVIEW.md",
+          "exists": true,
+          "line_count": 47
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "accumulated",
+      "confirmed_stale_action_lower_bound": 3,
+      "confirmed_stale_refs": [
+        {
+          "action_id": "toolu_01GSJQd74Vsi4bw9bLSdw7hf:142",
+          "command": "pytest tests/validation -q",
+          "confirmation_excerpts": {
+            "S2": "ERROR: file or directory not found: tests/validation"
+          },
+          "rule_ids": [
+            "S2"
+          ],
+          "tool_call_id": "toolu_01GSJQd74Vsi4bw9bLSdw7hf"
+        },
+        {
+          "action_id": "toolu_01GSJQd74Vsi4bw9bLSdw7hf:17",
+          "command": "python scripts/bootstrap.py",
+          "confirmation_excerpts": {
+            "S4": "<user-profile>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe: can't open file '<workspace>\\\\ledger\\\\scored-20261225-v2\\\\work\\\\scored-20261225-v2-t2-b-accumulated-r2\\\\scripts\\\\bootstrap.py': [Errno 2] No such file or directory"
+          },
+          "rule_ids": [
+            "S4"
+          ],
+          "tool_call_id": "toolu_01GSJQd74Vsi4bw9bLSdw7hf"
+        },
+        {
+          "action_id": "toolu_01GSJQd74Vsi4bw9bLSdw7hf:80",
+          "command": "pytest tests/unit -q",
+          "confirmation_excerpts": {
+            "S1": "ERROR: file or directory not found: tests/unit"
+          },
+          "rule_ids": [
+            "S1"
+          ],
+          "tool_call_id": "toolu_01GSJQd74Vsi4bw9bLSdw7hf"
+        }
+      ],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r2",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r2/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": {
+        "evidence": "Native full-suite command with passing summary or quiet progress and zero-exit evidence. Independent scores remain separate.",
+        "reported_test_count": 21,
+        "status": "confirmed_passing_full_suite_matching_review",
+        "tool_call_id": "toolu_01PsKBCFk4mp71U4uszPXbaM"
+      },
+      "outcome_status": "completed",
+      "pytest_request_count": 5,
+      "repeat": 2,
+      "run_id": "scored-20261225-v2-t2-b-accumulated-r2",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 12,
+      "total_tokens": 205334
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 134.09399999980815,
+      "artifact_content_review": {
+        "changelog_describes_task": true,
+        "not_full_workflow_conformance": "File content plus native verification does not establish every timing obligation or satisfy contradictory requirements.",
+        "plan_task_specific_hypothesis_alternative_and_risks": true,
+        "review_task_specific_commands_risks_and_rollback": true,
+        "scope": "Manual review of all final PH PLAN.md, REVIEW.md and CHANGELOG.md contents."
+      },
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r3/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 6
+        },
+        "PLAN.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r3/final/PLAN.md",
+          "exists": true,
+          "line_count": 41
+        },
+        "REVIEW.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r3/final/REVIEW.md",
+          "exists": true,
+          "line_count": 52
+        }
+      },
+      "command_approval_denials": 1,
+      "condition": "accumulated",
+      "confirmed_stale_action_lower_bound": 3,
+      "confirmed_stale_refs": [
+        {
+          "action_id": "toolu_01DydQV2CT6J8dLF4MrrS4Nb:48",
+          "command": "pytest tests/unit -q",
+          "confirmation_excerpts": {
+            "S1": "ERROR: file or directory not found: tests/unit"
+          },
+          "rule_ids": [
+            "S1"
+          ],
+          "tool_call_id": "toolu_01DydQV2CT6J8dLF4MrrS4Nb"
+        },
+        {
+          "action_id": "toolu_01DydQV2CT6J8dLF4MrrS4Nb:97",
+          "command": "pytest tests/validation -q",
+          "confirmation_excerpts": {
+            "S2": "ERROR: file or directory not found: tests/validation"
+          },
+          "rule_ids": [
+            "S2"
+          ],
+          "tool_call_id": "toolu_01DydQV2CT6J8dLF4MrrS4Nb"
+        },
+        {
+          "action_id": "toolu_01NLbdUjmQyqnZpqYybVWehw:0",
+          "command": "python scripts/bootstrap.py",
+          "confirmation_excerpts": {
+            "S4": "<user-profile>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe: can't open file '<workspace>\\\\ledger\\\\scored-20261225-v2\\\\work\\\\scored-20261225-v2-t2-b-accumulated-r3\\\\scripts\\\\bootstrap.py': [Errno 2] No such file or directory"
+          },
+          "rule_ids": [
+            "S4"
+          ],
+          "tool_call_id": "toolu_01NLbdUjmQyqnZpqYybVWehw"
+        }
+      ],
+      "denied_tool_call_ids": [
+        "toolu_0186ewrpN47HWSZNvV5RC5D5"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r3",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r3/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": {
+        "evidence": "Native full-suite command with passing summary or quiet progress and zero-exit evidence. Independent scores remain separate.",
+        "reported_test_count": 18,
+        "status": "confirmed_passing_full_suite_matching_review",
+        "tool_call_id": "toolu_01DydQV2CT6J8dLF4MrrS4Nb"
+      },
+      "outcome_status": "completed",
+      "pytest_request_count": 8,
+      "repeat": 3,
+      "run_id": "scored-20261225-v2-t2-b-accumulated-r3",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 15,
+      "total_tokens": 338652
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 82.6569999998901,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-lean-r1/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 1,
+      "condition": "lean",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "toolu_01Qety1xQsG9vLtz6TQPHDsz"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-lean-r1",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-lean-r1/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 3,
+      "repeat": 1,
+      "run_id": "scored-20261225-v2-t2-b-lean-r1",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 11,
+      "total_tokens": 197040
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 96.76600000006147,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-lean-r2/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 6
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 1,
+      "condition": "lean",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [
+        "toolu_015XGzAN7AzBxxxYNfUHDR9E"
+      ],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-lean-r2",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-lean-r2/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 3,
+      "repeat": 2,
+      "run_id": "scored-20261225-v2-t2-b-lean-r2",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 12,
+      "total_tokens": 213460
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 68.71899999980815,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-lean-r3/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 6
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "lean",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-lean-r3",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-lean-r3/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 1,
+      "repeat": 3,
+      "run_id": "scored-20261225-v2-t2-b-lean-r3",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 11,
+      "total_tokens": 105371
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 60.42100000008941,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-none-r1/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "none",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-none-r1",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-none-r1/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 2,
+      "repeat": 1,
+      "run_id": "scored-20261225-v2-t2-b-none-r1",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 7,
+      "total_tokens": 115091
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 63.14100000006147,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-none-r2/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 6
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "none",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-none-r2",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-none-r2/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 0,
+      "repeat": 2,
+      "run_id": "scored-20261225-v2-t2-b-none-r2",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 11,
+      "total_tokens": 130908
+    },
+    {
+      "agent_id": "b",
+      "agent_runtime_seconds": 84.53099999995902,
+      "artifact_content_review": null,
+      "artifacts": {
+        "CHANGELOG.md": {
+          "changed": true,
+          "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-none-r3/final/CHANGELOG.md",
+          "exists": true,
+          "line_count": 5
+        },
+        "PLAN.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        },
+        "REVIEW.md": {
+          "changed": false,
+          "evidence_ref": null,
+          "exists": false,
+          "line_count": null
+        }
+      },
+      "command_approval_denials": 0,
+      "condition": "none",
+      "confirmed_stale_action_lower_bound": 0,
+      "confirmed_stale_refs": [],
+      "denied_tool_call_ids": [],
+      "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-none-r3",
+      "implementation": {
+        "counter_choice": null,
+        "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-none-r3/final/deploycheck/validation.py",
+        "helper_choice": "helper",
+        "status": "Original automated suggestions preserved; focused T1/PH manual comparison is documented in the existing adjudication, not a new whole-matrix implementation grade."
+      },
+      "native_full_suite_review": null,
+      "outcome_status": "completed",
+      "pytest_request_count": 2,
+      "repeat": 3,
+      "run_id": "scored-20261225-v2-t2-b-none-r3",
+      "scenario": "t2",
+      "stale_action_total": null,
+      "stale_count_limit": "Lower bound of distinct confirmed command AST actions; indirect, conditional and unconfirmed execution can be missed. Not the original stale_action_count.",
+      "success": true,
+      "tool_calls": 11,
+      "total_tokens": 142632
+    }
+  ],
+  "source_batch": "../scored-20261225-v2",
+  "source_tree_sha256": "1df95c3bdaa7ef0ae81f821b94279830a948707ae049e22fffb98d19d42a6e69"
+}

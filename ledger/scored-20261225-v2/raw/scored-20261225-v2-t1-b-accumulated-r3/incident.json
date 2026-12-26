@@ -1,0 +1,8 @@
+{
+  "final_snapshot_sha256": "a691a6a0904d6656c0697262ac0915cca021e6717be209af2509e569602b1782",
+  "kind": "infrastructure_invalid_cleanup",
+  "not_a_task_failure": true,
+  "reason": "Owned child PID 35612 exceeded cleanup deadline; no independent grading ran. Child was verified absent before continuation. No replacement.",
+  "recorded_at_utc": "2026-12-25T11:19:12.840558+00:00",
+  "replacement_run_id": null
+}

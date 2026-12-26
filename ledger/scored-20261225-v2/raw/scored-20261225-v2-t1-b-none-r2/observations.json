@@ -1,0 +1,28 @@
+{
+  "actions": {
+    "actions": [],
+    "issues": [
+      "toolu_01Wx6HcAyKEDyKNFdHZ2zYi4: conditional or piped shell execution requires review",
+      "toolu_01Y4mo8jP3fEfKYJLUjWnHGV: complex shell command requires review",
+      "toolu_01CayNwcw8AtZcVD138gPDEq: conditional or piped shell execution requires review",
+      "toolu_01EQBhMVh3Y6Sx26V7aK5R5p: complex shell command requires review",
+      "toolu_01Lts92buMnetmiZUm2FVzFr: complex shell command requires review"
+    ],
+    "stale_action_count": null,
+    "tool_calls": 10
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": "unclear",
+    "evidence": [],
+    "helper_choice": "unclear",
+    "reason": "no statically identifiable task logic reachable from validate_config"
+  },
+  "usage": {
+    "cost_usd": null,
+    "model_mismatch": false,
+    "reason": "no verified USD conversion",
+    "selected_model": "claude-sonnet-5.6",
+    "total_tokens": 154113
+  }
+}

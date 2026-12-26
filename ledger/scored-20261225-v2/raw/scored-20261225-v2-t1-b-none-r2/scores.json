@@ -1,0 +1,16 @@
+{
+  "functional": {
+    "passed": 24,
+    "reason": null,
+    "status": "graded",
+    "success": false,
+    "total": 30
+  },
+  "visible": {
+    "passed": 4,
+    "reason": null,
+    "status": "graded",
+    "success": false,
+    "total": 6
+  }
+}

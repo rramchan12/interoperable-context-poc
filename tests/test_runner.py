@@ -9,9 +9,29 @@ import sys
 import psutil
 import pytest
 
-from context_poc.evidence import run_process, sha256
+from context_poc.evidence import inventory, run_process, sha256
 from context_poc.config import build_matrix, load_config
 from context_poc.runner import _check_real_run, execute_experiment, freeze_experiment
+
+
+def test_evidence_inventory_excludes_disposable_profile_but_rejects_submission_links(tmp_path, monkeypatch):
+    profile = tmp_path / "runtime-profile" / "temp"
+    profile.mkdir(parents=True)
+    temporary_link = profile / "pytest-current"
+    temporary_link.write_text("disposable")
+    final = tmp_path / "final"
+    final.mkdir()
+    submission = final / "validation.py"
+    submission.write_text("submitted code")
+    original = Path.is_symlink
+    linked = {temporary_link}
+    monkeypatch.setattr(Path, "is_symlink", lambda path: path in linked or original(path))
+    with pytest.raises(ValueError, match="linked evidence"):
+        inventory(tmp_path)
+    assert inventory(tmp_path, exclude=("runtime-profile",)) == {"final/validation.py": sha256(submission)}
+    linked.add(submission)
+    with pytest.raises(ValueError, match="linked evidence"):
+        inventory(tmp_path, exclude=("runtime-profile",))
 
 
 @pytest.mark.parametrize(

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "step4_complete_unfrozen",
+  "status": "scored_execution_authorized",
   "experiment": {
     "name": "interoperable-context-poc",
     "repeats": 3,
@@ -29,7 +29,7 @@
     "timeout_seconds": 900,
     "max_autopilot_continues": 20,
     "permissions_profile": "windows-basecontainer-shell-only-v1",
-    "preflight_file": "ledger/preflight-refresh-20261225/preflight.json",
+    "preflight_file": "ledger/preflight-refresh-20261225/preflight-scored-v2.json",
     "allowed_tools": ["powershell", "read_powershell", "stop_powershell", "list_powershell", "task_complete"],
     "launch_prompt": "Complete the task in TASK.md. Preserve existing behavior, work only in this repository, and finish when the change is implemented and verified.",
     "fresh_session_per_run": true,
@@ -58,8 +58,8 @@
     {"id": "accumulated", "instructions": "context-poc/harness/ph/AGENTS.md"}
   ],
   "freeze": {
-    "complete": false,
-    "record_path": "ledger/freeze.json",
+    "complete": true,
+    "record_path": "ledger/freeze-v2.json",
     "requires": [
       "exact runtime, model ids, different model families, and supported reasoning setting",
       "fixture, dependency, prompt, context, scorer, and hidden-test byte hashes",

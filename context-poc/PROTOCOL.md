@@ -183,6 +183,15 @@ configuration, and preserved original evidence. Publish replacements separately;
 do not choose whichever attempt performs better. If a valid three-per-cell
 dataset is unavailable, state that the planned experiment is incomplete.
 
+The first scored launch, `scored-20261225`, stopped after nine task attempts
+because final hashing encountered pytest links inside disposable runtime state.
+We retain that incomplete batch and exclude it from the revised full matrix.
+Version 2 excludes only per-run `runtime-profile/` from evidence hashing; links
+in submitted source and scored artifacts remain rejected. Guidance, tasks,
+grading rules, budgets, and randomized ordering are unchanged. We restart all
+36 runs as `scored-20261225-v2`, with new freeze/preflight records, rather than
+mixing the first eight finalized captures or selecting preferred outcomes.
+
 ## Analysis and decisions
 
 Use the [five-question scorecard](MEASUREMENT.md), without a combined score or

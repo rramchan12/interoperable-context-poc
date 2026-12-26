@@ -1,0 +1,5 @@
+{
+  "kind": "post_failure_capture_recovery",
+  "original_capture_incomplete": true,
+  "reason": "Preserved completed grading and submission using revised disposable-profile exclusion. Not scored in revised study."
+}

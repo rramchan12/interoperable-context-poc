@@ -1,0 +1,10 @@
+{
+  "capture_incomplete_run_id": "scored-20261225-t2-b-accumulated-r1",
+  "correction": "Only disposable per-run runtime-profile is excluded from evidence inventories; submitted-source link rejection remains enabled.",
+  "follow_up_experiment": "scored-20261225-v2",
+  "kind": "incomplete_scored_batch_excluded",
+  "missing_scheduled_runs": 27,
+  "original_planned_runs": 36,
+  "reason": "Run 9 failed final evidence hashing on pytest links inside disposable runtime-profile/temp. First eight finalized captures and ninth task attempt retained; no outcomes pooled into revised matrix.",
+  "recorded_attempts": 9
+}

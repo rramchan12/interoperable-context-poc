@@ -140,6 +140,10 @@ Raw workspaces/transcripts stay local and ignored by default. Review for secrets
 personal paths, or unrelated data before publishing curated files. Do not log
 credential values to prove configuration.
 
+Per-run runtime profiles are disposable launch state, not submitted evidence.
+Exclude their caches and temporary links from the final hash inventory; retain
+link rejection for submitted inputs, final source, and all scored evidence.
+
 Use the reference PoC's evidence filenames, while keeping the result table
 smaller. The previous runner needs changes for this design. Its combined
 conflict/detour heuristic is not numerically interchangeable with this study's

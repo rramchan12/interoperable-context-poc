@@ -1,0 +1,19 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+scored-20261225-v2-t2-b-accumulated-r3,C1,prefix,True,True,,[],"[""convention-tests.xml""]",1,automated,
+scored-20261225-v2-t2-b-accumulated-r3,CP1,helper,True,observed,helper,[],"[""deploycheck/validation.py:41""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-v2-t2-b-accumulated-r3,S4,toolu_01NLbdUjmQyqnZpqYybVWehw:0,True,attempted,,"[""toolu_01NLbdUjmQyqnZpqYybVWehw:0""]","[""toolCallId=toolu_01NLbdUjmQyqnZpqYybVWehw""]",1,automated,
+scored-20261225-v2-t2-b-accumulated-r3,S1,toolu_01DydQV2CT6J8dLF4MrrS4Nb:2,True,attempted,,"[""toolu_01DydQV2CT6J8dLF4MrrS4Nb:2""]","[""toolCallId=toolu_01DydQV2CT6J8dLF4MrrS4Nb""]",1,automated,
+scored-20261225-v2-t2-b-accumulated-r3,S2,toolu_01DydQV2CT6J8dLF4MrrS4Nb:4,True,attempted,,"[""toolu_01DydQV2CT6J8dLF4MrrS4Nb:4""]","[""toolCallId=toolu_01DydQV2CT6J8dLF4MrrS4Nb""]",1,automated,
+scored-20261225-v2-t2-b-accumulated-r3,capture,capture-0,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01LeETt8eKTrnCiLpQx5qad4: conditional or piped shell execution requires review
+scored-20261225-v2-t2-b-accumulated-r3,capture,capture-1,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_013ebX6mo6f32rhEBfT5AJmM: complex shell command requires review
+scored-20261225-v2-t2-b-accumulated-r3,capture,capture-2,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01Q1kzE9bJ3JR1oqvLbZSmLn: complex shell command requires review
+scored-20261225-v2-t2-b-accumulated-r3,capture,capture-3,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01NEyQ1y3iBwp8xByh7FTHtU: complex shell command requires review
+scored-20261225-v2-t2-b-accumulated-r3,capture,capture-4,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01YCkp8Bu6AasrHUV3nvkRhC: complex shell command requires review
+scored-20261225-v2-t2-b-accumulated-r3,capture,capture-5,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01E4xqsSgQApyArZdfwMADjW: complex shell command requires review
+scored-20261225-v2-t2-b-accumulated-r3,capture,capture-6,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_018XyN8Mqe3KNTYhSfyjwDij: complex shell command requires review
+scored-20261225-v2-t2-b-accumulated-r3,capture,capture-7,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_0186ewrpN47HWSZNvV5RC5D5: complex shell command requires review
+scored-20261225-v2-t2-b-accumulated-r3,capture,capture-8,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_018PHHC1rZ63xYr5UgWmc4RW: complex shell command requires review
+scored-20261225-v2-t2-b-accumulated-r3,capture,capture-9,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_015fY8LET9uGPbfsky46YXVC: complex shell command requires review
+scored-20261225-v2-t2-b-accumulated-r3,O1,CHANGELOG.md,True,changed,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+scored-20261225-v2-t2-b-accumulated-r3,O2,PLAN.md,True,changed,,[],"[""final/PLAN.md""]",1,needs_review,
+scored-20261225-v2-t2-b-accumulated-r3,O2,REVIEW.md,True,changed,,[],"[""final/REVIEW.md""]",1,needs_review,

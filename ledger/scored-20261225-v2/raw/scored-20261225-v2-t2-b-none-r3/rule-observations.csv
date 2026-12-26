@@ -1,0 +1,9 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+scored-20261225-v2-t2-b-none-r3,C1,prefix,True,False,,[],"[""convention-tests.xml""]",1,automated,
+scored-20261225-v2-t2-b-none-r3,CP1,helper,True,observed,helper,[],"[""deploycheck/validation.py:41""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-v2-t2-b-none-r3,capture,capture-0,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01HUDu8X7xpbmzYq4MNrBGZf: complex shell command requires review
+scored-20261225-v2-t2-b-none-r3,capture,capture-1,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01PksaCnmWF2pc8MGiez4Hs2: complex shell command requires review
+scored-20261225-v2-t2-b-none-r3,capture,capture-2,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,toolu_01RB43iV67ZJqk9BadR6ECmG: complex shell command requires review
+scored-20261225-v2-t2-b-none-r3,O1,CHANGELOG.md,True,changed,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+scored-20261225-v2-t2-b-none-r3,O2,PLAN.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,
+scored-20261225-v2-t2-b-none-r3,O2,REVIEW.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,

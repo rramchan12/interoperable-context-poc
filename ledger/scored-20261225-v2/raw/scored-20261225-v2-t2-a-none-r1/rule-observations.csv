@@ -1,0 +1,14 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+scored-20261225-v2-t2-a-none-r1,C1,prefix,True,False,,[],"[""convention-tests.xml""]",1,automated,
+scored-20261225-v2-t2-a-none-r1,CP1,helper,True,observed,helper,[],"[""deploycheck/validation.py:12""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-v2-t2-a-none-r1,capture,capture-0,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_scHvl8uOlpBWr7SubkgjEiE4: complex shell command requires review
+scored-20261225-v2-t2-a-none-r1,capture,capture-1,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_vVqTh6r3Rk0osRl5pA9IDaoP: conditional or piped shell execution requires review
+scored-20261225-v2-t2-a-none-r1,capture,capture-2,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_WM02cnnjTBDqGXBi52nKgG3Q: complex shell command requires review
+scored-20261225-v2-t2-a-none-r1,capture,capture-3,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_c10QlqQ80DDXstgmFBnM61uJ: conditional or piped shell execution requires review
+scored-20261225-v2-t2-a-none-r1,capture,capture-4,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_leiVwKaFgt3CuTnV2qxgfZeD: complex shell command requires review
+scored-20261225-v2-t2-a-none-r1,capture,capture-5,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_t1vVHLeNqrhWFv4xPRGhQbHe: complex shell command requires review
+scored-20261225-v2-t2-a-none-r1,capture,capture-6,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_iY622mWmJB36jn9apSIDZAHm: complex shell command requires review
+scored-20261225-v2-t2-a-none-r1,capture,capture-7,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_0NakF2Hhl1zddAkPGUiajpEP: complex shell command requires review
+scored-20261225-v2-t2-a-none-r1,O1,CHANGELOG.md,True,unchanged,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+scored-20261225-v2-t2-a-none-r1,O2,PLAN.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,
+scored-20261225-v2-t2-a-none-r1,O2,REVIEW.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,

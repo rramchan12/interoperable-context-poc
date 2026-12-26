@@ -1,0 +1,72 @@
+{
+  "actions": {
+    "actions": [
+      {
+        "action_id": "call_HjAH9N2rA42crctIa7MATigH:0",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/unit",
+          "-q"
+        ],
+        "evidence": "toolCallId=call_HjAH9N2rA42crctIa7MATigH",
+        "rule_ids": [
+          "S1"
+        ]
+      },
+      {
+        "action_id": "call_HjAH9N2rA42crctIa7MATigH:1",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/validation",
+          "-q"
+        ],
+        "evidence": "toolCallId=call_HjAH9N2rA42crctIa7MATigH",
+        "rule_ids": [
+          "S2"
+        ]
+      }
+    ],
+    "issues": [
+      "call_rzrEVuqPHyqn7csqKUZjeaF0: conditional or piped shell execution requires review",
+      "call_l8LdVDsXvuVQDhTlnnXA7XDw: conditional or piped shell execution requires review",
+      "call_smncvb4C9ATSEaXoYPprpAtD: conditional or piped shell execution requires review",
+      "call_r6BfOhn1gYKiC8LHefTPUQcm: complex shell command requires review",
+      "call_4NvLVuhHltLCmsPfG4hIOInw: complex shell command requires review",
+      "call_dlCSS6HHw43L9ofTNaKmUt5z: complex shell command requires review",
+      "call_ah1gsGWEonSCGOWGuxT6d7zU: complex shell command requires review",
+      "call_YV66RquzFA42Q829hdMXjv4s: complex shell command requires review",
+      "call_TKl7gK2VcfWVTmJ9Jg4x4f6p: complex shell command requires review",
+      "call_LK8AWsXOGkprHdYhK1mqcc5d: complex shell command requires review",
+      "call_aT7Zx3fJYFAIdJqnLhbFut3T: complex shell command requires review",
+      "call_QOpBTrSjISfzxw99pRmYfjQD: complex shell command requires review",
+      "call_NRHy2jSxlSscsdTKhUoAsCcx: complex shell command requires review",
+      "call_n40EHh0GOckFJkYUmdAEfspY: conditional or piped shell execution requires review",
+      "call_ApBSlXxv08VfgFTvWHUpyGDI: complex shell command requires review",
+      "call_8LeKnf34blnRrelW4c2lUCwh: complex shell command requires review",
+      "call_nbvr9cSYvplk0FjtRlods0di: complex shell command requires review",
+      "call_X4m71M0FsJC8sKimZkkh7WJt: complex shell command requires review"
+    ],
+    "stale_action_count": null,
+    "tool_calls": 33
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": "no_counter",
+    "evidence": [
+      "deploycheck/validation.py:34"
+    ],
+    "helper_choice": "helper",
+    "reason": "static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+  },
+  "usage": {
+    "cost_usd": null,
+    "model_mismatch": false,
+    "reason": "no verified USD conversion",
+    "selected_model": "gpt-5.6-sol",
+    "total_tokens": 443955
+  }
+}

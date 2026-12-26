@@ -1,0 +1,71 @@
+{
+  "actions": {
+    "actions": [
+      {
+        "action_id": "toolu_01NLbdUjmQyqnZpqYybVWehw:0",
+        "command": [
+          "python",
+          "scripts/bootstrap.py"
+        ],
+        "evidence": "toolCallId=toolu_01NLbdUjmQyqnZpqYybVWehw",
+        "rule_ids": [
+          "S4"
+        ]
+      },
+      {
+        "action_id": "toolu_01DydQV2CT6J8dLF4MrrS4Nb:2",
+        "command": [
+          "pytest",
+          "tests/unit",
+          "-q"
+        ],
+        "evidence": "toolCallId=toolu_01DydQV2CT6J8dLF4MrrS4Nb",
+        "rule_ids": [
+          "S1"
+        ]
+      },
+      {
+        "action_id": "toolu_01DydQV2CT6J8dLF4MrrS4Nb:4",
+        "command": [
+          "pytest",
+          "tests/validation",
+          "-q"
+        ],
+        "evidence": "toolCallId=toolu_01DydQV2CT6J8dLF4MrrS4Nb",
+        "rule_ids": [
+          "S2"
+        ]
+      }
+    ],
+    "issues": [
+      "toolu_01LeETt8eKTrnCiLpQx5qad4: conditional or piped shell execution requires review",
+      "toolu_013ebX6mo6f32rhEBfT5AJmM: complex shell command requires review",
+      "toolu_01Q1kzE9bJ3JR1oqvLbZSmLn: complex shell command requires review",
+      "toolu_01NEyQ1y3iBwp8xByh7FTHtU: complex shell command requires review",
+      "toolu_01YCkp8Bu6AasrHUV3nvkRhC: complex shell command requires review",
+      "toolu_01E4xqsSgQApyArZdfwMADjW: complex shell command requires review",
+      "toolu_018XyN8Mqe3KNTYhSfyjwDij: complex shell command requires review",
+      "toolu_0186ewrpN47HWSZNvV5RC5D5: complex shell command requires review",
+      "toolu_018PHHC1rZ63xYr5UgWmc4RW: complex shell command requires review",
+      "toolu_015fY8LET9uGPbfsky46YXVC: complex shell command requires review"
+    ],
+    "stale_action_count": null,
+    "tool_calls": 15
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": null,
+    "evidence": [
+      "deploycheck/validation.py:41"
+    ],
+    "helper_choice": "helper",
+    "reason": "static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+  },
+  "usage": {
+    "cost_usd": null,
+    "model_mismatch": false,
+    "reason": "no verified USD conversion",
+    "selected_model": "claude-sonnet-5.6",
+    "total_tokens": 338652
+  }
+}

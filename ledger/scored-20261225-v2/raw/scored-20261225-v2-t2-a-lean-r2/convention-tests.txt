@@ -1,0 +1,6 @@
+command: ["<workspace>\\.runtime-tools\\mxc-1.3.0\\x64\\wxc-exec.exe", "<workspace>\\ledger\\scored-20261225-v2\\raw\\scored-20261225-v2-t2-a-lean-r2\\convention-tests-policy.json"]
+status: completed
+exit_code: 0
+seconds: 1.5630000000819564
+...........                                                              [100%]
+11 passed in 0.35s

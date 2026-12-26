@@ -228,7 +228,7 @@ def execute_run(config: Config, spec: RunSpec, backend: str, batch: Path, readin
         "".join(json.dumps({"type": "native_event", "index": index, "event": event}) + "\n"
                 for index, event in enumerate(transcript.events)), encoding="utf-8",
     )
-    write_json(raw / "hashes.json", inventory(raw))
+    write_json(raw / "hashes.json", inventory(raw, exclude=("runtime-profile",)))
     return record
 
 

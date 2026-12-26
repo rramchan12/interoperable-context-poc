@@ -35,9 +35,11 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def inventory(directory: Path) -> dict[str, str]:
+def inventory(directory: Path, *, exclude: tuple[str, ...] = ()) -> dict[str, str]:
     result = {}
     for path in sorted(directory.rglob("*")):
+        if path.relative_to(directory).parts[0] in exclude:
+            continue
         if any(part in {".git", "__pycache__", ".pytest_cache"} for part in path.parts):
             continue
         if path.is_symlink() or path.resolve() != path.absolute():

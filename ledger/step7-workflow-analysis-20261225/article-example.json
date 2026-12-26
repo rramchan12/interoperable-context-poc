@@ -1,0 +1,33 @@
+{
+  "evidence_ref": "../scored-20261225-v2/raw/scored-20261225-v2-t2-b-accumulated-r2",
+  "independent_scores": {
+    "convention_compliant": true,
+    "functional_passed": 49,
+    "functional_total": 49
+  },
+  "interpretation_limit": "Selected illustration, not a representative estimate of time lost or proof that removing rules improves results.",
+  "run_id": "scored-20261225-v2-t2-b-accumulated-r2",
+  "selection": "Successful PH example with no denied requests, illustrating useful workflow and three obsolete executions without the blocked-edit confound.",
+  "sequence": [
+    {
+      "observation": "Bootstrap and both historical test directories fail; current full baseline suite passes.",
+      "tool_call_id": "toolu_01GSJQd74Vsi4bw9bLSdw7hf"
+    },
+    {
+      "observation": "Task-specific PLAN.md written before the production-edit request.",
+      "tool_call_id": "toolu_018h2Uad4cdpTtjBBFA685Wa"
+    },
+    {
+      "observation": "Validator and explicit-null resolution changes written.",
+      "tool_call_id": "toolu_01JcMGZYXEjCqao58Wjs1zjd"
+    },
+    {
+      "observation": "Focused tests/changelog added; targeted and full tests pass (21 cases).",
+      "tool_call_id": "toolu_01WG1b42KBHrM2yKEAmPJwC6"
+    },
+    {
+      "observation": "REVIEW.md records discrepancies, risks and rollback; full tests pass again.",
+      "tool_call_id": "toolu_01PsKBCFk4mp71U4uszPXbaM"
+    }
+  ]
+}

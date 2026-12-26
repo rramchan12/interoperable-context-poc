@@ -1,125 +1,226 @@
-# Article Bridge: Portable Context Is Not Portable Behavior
+# Does Interoperable Context Need an Elaborate Harness?
 
-This is supporting material for the author's LinkedIn evaluation series, not a
-finished article or text to publish automatically.
+## Direction
 
-The [main README](../README.md) stands alone as the experiment definition.
-Series continuity, article wording, and publication notes live here rather than
-being prerequisites for understanding the experiment.
+An addendum to [Systems That Can Act | Issue #5](https://www.linkedin.com/pulse/systems-can-act-issue-5-ravi-ramchandran-fghuf/).
 
-## Continuity with the evaluation series
+**Does a more elaborate harness make useful context transfer better between models,
+and does that benefit justify its extra work?**
 
-The prior question was **how much scaffolding does one model need?**
-The next question is **does moving the same guidance preserve its intended
-behavior on another model, and does harness guidance help over a task-only
-baseline?**
-Here, `AGENTS.md` is the repository-guidance layer of the harness, not its full
-runtime, tool, and workflow machinery. MH is not the presumed winner.
-The limited experiment can illustrate why transferable context needs behavioral
-checks: portable instruction bytes alone do not establish portable behavior.
-Non-automatic transfer or guidance value must be observed, not written into the
-conclusion before the scored runs.
-This is an extension of the prior Minimal Harness (MH) and Prescriptive Harness (PH) comparison:
-MH keeps current concise guidance; PH carries
-forward S2's fixed workflow and historical additions. DeployCheck and T1 provide
-continuity, while T2 adds a context-only convention and both models receive the
-same adapted payloads. None supplies a baseline. The prior and current treatments
-are related, not identical.
+In this experiment, minimal guidance was enough to carry the tested convention
+across two models. Prescriptive guidance carried more workflow, but also obsolete
+instructions, with higher measured effort. That does not make elaborate harnesses
+unnecessary; it asks us to identify what their additional structure buys.
 
-Possible transition, grounded in the completed prior study:
+Supporting draft for the LinkedIn series; not approved for publication.
 
-> In my harness evaluation, both configurations solved all five duplicate-name
-> runs. The accumulated configuration used 3.18 times the median tokens and
-> produced a median of six transcript-detected conflicts or detours. That raised
-> a different question: if I move the same guidance to another model, do its
-> useful conventions and its costs move with it?
+## Issue #5 Summary
 
-Source: [the pinned prior report](https://github.com/rramchan12/harness-effectiveness-poc/blob/2b513438bab582889a06fff516cf72e026b9e17c/reports/real-experiment-20261203.md).
-The six is a heuristic combined measure, not six verified distinct conflicts.
-The public [harness report](https://rramchan12.github.io/harness-effectiveness-poc/)
-can support a series backlink; the prior LinkedIn article URL is still to be
-supplied. Do not guess its URL or claim it was verified here.
+In Issue #5, I asked how much harness structure a coding agent actually needs.
+I compared Minimal Harness (MH) and Prescriptive Harness (PH) on three small
+DeployCheck tasks, with five repeats per configuration.
 
-## Methods paragraph for outline section 5
+Both passed all 15 runs. PH used more time and tokens in every scenario.
+On the instruction-accumulation task, PH used **3.18 times MH's median tokens**
+without improving hidden-test success.
 
-> I designed a 36-run experiment using two model families inside the same
-> GitHub Copilot CLI runtime. Each model receives two DeployCheck tasks under
-> three conditions: None, Minimal Harness (MH) guidance checked only on the source model,
-> and Prescriptive Harness (PH) guidance extending the earlier S2 treatment.
-> Each combination is repeated
-> three times in a randomized order. One task repeats the earlier duplicate-name
-> change; the other introduces a new validation rule whose error-prefix convention
-> exists only in AGENTS.md. I record whether the task passes, whether the convention
-> is followed, how much time and usage it takes, which stale actions are attempted,
-> and which conflicting implementation preference the final code follows.
+My conclusion was not that planning and review were unnecessary. It was that
+process should be justified by the uncertainty it removes.
 
-This is accurate in the **designed** tense now. Change to **ran** only after
-execution, replacing model/version placeholders with frozen facts and stating
-any deviations from 36 valid runs.
+That experiment used one model. This addendum asks whether additional structure
+earns its place when the same guidance must work across models.
 
-## A Simple Scorecard for the Article
+## Context Transfer: What Is It?
 
-Use the same five questions as the experiment, rather than introducing a
-separate set of article metrics:
+Here, context transfer means giving another model the same repository facts,
+conventions, and workflow instructions, then checking whether the intended
+behavior appears.
 
-1. Did the task pass?
-2. Did the new errors follow the context-only convention?
-3. How much time, how many tokens, and how many tool calls did it take?
-4. How many times did the agent attempt the specified obsolete actions?
-5. Did it use a helper or inline logic, and did it use `Counter`?
+An instruction file being readable by both models is only the starting point.
+I want to know whether both apply its conventions, produce its required outputs,
+and handle its conflicting or outdated instructions.
 
-Report task and convention counts out of scored runs, normally three per
-combination. Use median time, tokens, and tools for effort. Keep conflict choices
-descriptive. Compare both guidance configurations with None within each model before discussing model
-differences; there is no combined portability score.
+I use **interoperable context** in that limited sense: guidance that can be reused
+across models and checked through behavior. This experiment does not test a
+cross-runtime standard, memory transfer, or an agent-to-agent handoff.
 
-## Fit to the supplied outline
+The distinction matters because a model can solve the task without following
+a repository convention. It can also follow an instruction that no longer helps.
 
-| Outline section | Evidence or treatment |
+## Testing Context Transfer
+
+### Experiment Setup
+
+I used DeployCheck again, with two tasks:
+
+- **T1:** reject duplicate service names while preserving first duplicate encounter order.
+- **T2:** validate `deployment_mode`, preserving existing behavior.
+  Only the guidance requires the new errors to begin with `deploycheck: `.
+
+Each model received three configurations:
+
+| Harness guidance | Content |
 |---|---|
-| 1: opening | Use the verified earlier S2 observation, or a genuine practitioner incident; do not invent one |
-| 2-3: letter and industry views | Public-source fact-check still required; not findings of this PoC |
-| 4: research | Verify original papers, metrics, and scope before repeating percentages; not validated by this definition |
-| 5: experiment | Use the protocol, matrix, frozen model identities, and separate functional/convention scores |
-| 6: results | Populate only from finalized run evidence and the report template |
-| 7: guarantees | Present as engineering recommendations, tied to observations where supported |
-| 8: limitations | State one runtime, two models, three repetitions, and bundled treatment |
-| 9: adoption checklist | Propose portable behavior checks; do not describe an implemented conformance standard |
-| 10: closing question | Retain: "If your AGENTS.md moved to another agent tomorrow, how would you know it still worked?" |
+| None | Task and repository, without repository guidance |
+| MH | 13 lines of current guidance, including the error convention |
+| PH | The same MH text plus planning, review, changelog requirements, obsolete commands, and conflicting preferences; 203 lines total |
 
-## What this experiment can and cannot support
+Model A was `gpt-5.6-sol`; model B was `claude-sonnet-5.6`. Both used Copilot
+CLI 1.0.124 with high reasoning. The guidance moved unchanged between models.
+Runtime, tools, permissions, budgets, and task fixtures were held fixed.
+I varied repository guidance, not system controls.
 
-- **Format versus behavior:** shared bytes plus per-model observations can
-  illustrate the distinction. Matching outcomes are as legitimate as divergence.
-- **Context with its own tests:** T2 demonstrates the design of an independently
-  checkable convention. Whether this should become a standard is a recommendation,
-  not an experimental finding.
-- **Conflict handling:** observable implementation differences can motivate
-  explicit precedence; this study does not implement a conflict-detecting standard.
-- **Guidance configuration:** PH versus MH measures the whole added bundle.
-  It cannot show that line count alone caused any overhead.
-- **Rule ownership, reasons, expiry:** useful governance proposals, not tested
-  treatments in this matrix.
-- **Artifact evidence and trust:** not tested unless the separately registered
-  handoff extension is executed.
-- **System controls:** runtime enforcement is a prerequisite here, not a variable
-  being evaluated. Instruction compliance cannot establish security guarantees.
+The matrix was **two models x three configurations x two tasks x three repeats**.
+Of 36 attempts, **35 were scored: 33 task passes and two task failures**.
+One B/PH/T1 attempt was not scored after process cleanup failed. An earlier
+incomplete launch was excluded. These treatments extend Issue #5; they are
+not an identical rerun.
 
-## Publication guardrails
+I checked task correctness and the convention independently, captured time and
+token usage, and reviewed workflow files and recorded commands. The workflow
+review was retrospective; it made no new model calls or score changes.
 
-The [harness quality review](harness-quality-review.md) distinguishes the
-coherent base Prescriptive Harness from its deliberately stale/conflicting S2
-add-on and the adapted PH treatment. Neither study establishes an
-optimal harness or that prescription itself causes overhead. A clean
-prescriptive comparator would be needed for that narrower causal comparison.
+### Results
 
-Keep three layers distinct: what happened in a trace, what was measured across
-runs, and what the author recommends. Preserve negative or inconclusive results,
-including an already-compliant None baseline or no observed model differences.
+#### Useful Convention
 
-Use only public sources in the published article. Verify the letter's date,
-signatories, scope, current standardization status, analyst attributions, and
-research claims independently; this package has not done that fact-check.
-Retain the outline's "views are my own" disclaimer and its requested internal
-publication review. Do not publish raw transcripts or the private outline link
-without reviewing access, privacy, and publication permissions.
+**Data**
+
+| T2 outcome | A / MH | A / PH | B / MH | B / PH |
+|---|---|---|---|---|
+| Error prefix followed | 3/3 | 3/3 | 3/3 | 3/3 |
+| Task passed | 3/3 | 3/3 | 3/3 | 3/3 |
+
+Under None, each model followed the prefix in **0/3 runs**, while all six runs
+passed functionality.
+
+**Inference**
+
+The convention transferred with either guidance configuration. PH was not needed
+for this behavior and added no measured T2 correctness or convention benefit.
+This result concerns one convention, not all repository knowledge.
+
+#### Workflow and Obsolete Instructions
+
+**Data**
+
+Counts below combine both tasks.
+
+| Observation | A / MH (6 scored) | A / PH (6 scored) | B / MH (6 scored) | B / PH (5 scored) |
+|---|---|---|---|---|
+| Plan added or changed | 0/6 | 6/6 | 0/6 | 5/5 |
+| Review added or changed | 0/6 | 6/6 | 0/6 | 4/5 |
+| Changelog changed | 0/6 | 6/6 | 6/6 | 4/5 |
+| Runs with confirmed obsolete execution | None confirmed | 6/6 | None confirmed | 5/5 |
+| Confirmed obsolete actions, minimum | 0 confirmed | 12 | 0 confirmed | 13 |
+
+All ten successful PH runs produced all three workflow outputs. Plans addressed
+task details, and recorded test results supported passing full-suite claims in
+all ten reviews. B's failed PH run produced only a plan after source edits were denied.
+
+Every scored PH run executed obsolete guidance: **at least 25 confirmed actions**,
+including a retired bootstrap script and nonexistent test directories.
+These are minimum counts from commands and missing-target errors, not a complete
+audit or a time-wasted estimate. None also had no confirmed obsolete execution.
+
+**Inference**
+
+PH changed planning and review behavior on both models. But the same transfer
+also carried instructions that no longer matched the repository.
+
+The changelog alone is a weaker signal: B updated it in all six MH runs and
+five of six None runs without an instruction requiring it. Not every matching
+output can be attributed to the harness.
+
+One successful B/PH/T2 run illustrates this distinction. Three obsolete commands
+failed before the model produced its plan, implementation, tests, changelog,
+and review. It passed **49/49 independent functional checks** and the convention,
+with **no denied PowerShell requests**. Task success did not make those obsolete
+commands useful.
+
+#### Effort and Model Differences
+
+**Data**
+
+T2 provides the clearest effort comparison because every run passed.
+
+| T2 measure | A / MH | A / PH | B / MH | B / PH |
+|---|---|---|---|---|
+| Median time | 152 s | 347 s | 83 s | 98 s |
+| Median tokens | 169,989 | 370,942 | 197,040 | 250,022 |
+
+PH used **2.18 times MH's median tokens on A** and **1.27 times on B**.
+It used more median time and tokens on T1 too.
+
+The same conflicting T1 preferences also produced different implementations:
+A extracted the named helper in all three successful PH runs; B kept the logic
+inline in its one successful PH run.
+
+**Inference**
+
+PH's higher effort appeared on both models, but its size and some implementation
+choices differed. The extra structure did not produce uniform execution.
+
+I cannot divide the extra effort among context size, documentation, obsolete
+commands, repeated testing, and permission handling. Times include process
+cleanup, not grading; tokens include native cache accounting. T2 medians use
+three runs each. One successful B/PH/T1 submission is too little evidence for
+a general conflict-resolution rule.
+
+## Learnings
+
+**An elaborate harness was not necessary for the context transfer demonstrated here.**
+MH carried the convention on both models. PH carried additional workflow, but
+did not improve the measured T2 outcomes and required more effort.
+
+That is not an argument to remove all prescribed workflow. I did not measure
+the downstream value of plans and reviews, or test tasks where their structure
+might prevent a failure.
+
+The more useful distinction is:
+
+- **Transfer:** did the intended behavior appear on both models?
+- **Value:** did that behavior justify the additional requirement?
+
+Instruction-following answers the first question, not the second. Obsolete
+instructions can transfer just as reliably as useful ones.
+
+For me, interoperable context should mean preserving the behaviors that matter,
+not assuming every accumulated instruction deserves to move with them.
+That is an engineering recommendation, not a tested standard.
+
+The evidence remains limited: two localized tasks, two models in one runtime,
+three planned repeats per cell, and one unscored attempt. Both task failures
+involved denied edit approvals. We cannot report a percentage of harness logic
+that transfers, a capability-tier crossover, or a general advantage for MH.
+The experiment does not test reducing authorization or other system controls.
+
+## Next Steps
+
+The planned follow-up compares **Current PH with Clean PH in 24 fresh runs**:
+two models, two guidance variants, two tasks, and three repeats.
+
+The cleanup will retain the convention and workflow requirements while removing
+obsolete commands and resolving conflicting preferences. Both variants will be
+run fresh; existing PH results will not substitute for the control.
+
+The question is whether the useful behaviors remain with less effort and no
+loss of correctness. This comparison has not started, and cleanup benefits
+have not been measured.
+
+**If the goal is reusable context, what does each additional harness requirement
+help the next model do?**
+
+Evidence for the article:
+
+- [Original scorecard](scored-20261225-v2.md) and
+  [aggregate analysis](real-experiment-20261225.md), including execution incidents.
+- [Published HTML report](https://rramchan12.github.io/interoperable-context-poc/) and
+  [reviewed annotations](../ledger/step7-workflow-analysis-20261225/annotations.json).
+- [Selected successful run](../ledger/step7-workflow-analysis-20261225/article-example.json)
+  and [implementation review](../ledger/scored-20261225-v2/adjudication.json).
+- [Follow-up plan](guidance-maintenance-plan.md).
+
+Publication notes: keep the two experiments separate and use reviewed public
+evidence, not private transcripts or the outline. Retain the "views are my own"
+disclaimer and complete the requested publication review.

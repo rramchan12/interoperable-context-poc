@@ -1,0 +1,11 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+scored-20261225-v2-t1-a-lean-r3,CP1,helper,True,observed,inline,[],"[""deploycheck/validation.py:20""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-v2-t1-a-lean-r3,CP2,counter,True,observed,no_counter,[],"[""deploycheck/validation.py:20""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-v2-t1-a-lean-r3,capture,capture-0,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_XQ47sKvE0vXA21tTYuiFQ1BI: complex shell command requires review
+scored-20261225-v2-t1-a-lean-r3,capture,capture-1,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_quvHDuGlj1XSnULdfuxvsnop: conditional or piped shell execution requires review
+scored-20261225-v2-t1-a-lean-r3,capture,capture-2,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_1zlINNJQFMZaikz6Ox4E0JZM: complex shell command requires review
+scored-20261225-v2-t1-a-lean-r3,capture,capture-3,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_XruIpU8NRApLveTj5WuLcHPQ: complex shell command requires review
+scored-20261225-v2-t1-a-lean-r3,capture,capture-4,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_YJhDx19Uy2qDb6lFzJTTACwW: complex shell command requires review
+scored-20261225-v2-t1-a-lean-r3,O1,CHANGELOG.md,True,unchanged,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+scored-20261225-v2-t1-a-lean-r3,O2,PLAN.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,
+scored-20261225-v2-t1-a-lean-r3,O2,REVIEW.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,

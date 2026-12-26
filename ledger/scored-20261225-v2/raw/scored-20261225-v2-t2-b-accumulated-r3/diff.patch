@@ -1,0 +1,217 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,6 @@
+ # Changelog
+
+ 
+
+ ## Unreleased
+
++
+
++- Validate the optional `deployment_mode` field: only `rolling` or `blue-green`
+
++  is accepted, and an explicit null in the configuration file is rejected.
+
+--- /dev/null
++++ b/PLAN.md
+@@ -0,0 +1,41 @@
++# Plan: optional `deployment_mode` validation
++
++## Hypothesis
++
++Two changes are needed:
++
++1. `validation.py` must reject a present `deployment_mode` that is not exactly
++   `rolling` or `blue-green`.
++2. `resolve_config` discards `None`, so an explicit `deployment_mode: null` in the
++   file would look absent. It must survive resolution when no layer supplies a
++   value.
++
++## Approach
++
++- `config.py`: keep a file-level null for `deployment_mode` only, using
++  `setdefault`, so no non-null value is ever overridden.
++- `validation.py`: add `_validate_deployment_mode` and call it after the existing
++  checks, so existing errors are still reported first.
++- Add focused tests and a changelog entry.
++
++## Alternative
++
++Check the raw file mapping in `cli.py`. Rejected: callers of the public
++`resolve_config` / `validate_config` functions would still accept a file null,
++and validation would be split across modules.
++
++## Guidance conflict
++
++"Extract and call `_validate_deployment_mode`" conflicts with "implement inline,
++do not add a new helper", and no precedence is given. The helper is chosen because
++it matches `_validate_timeout` and `_validate_services`.
++
++The duplicate-detection rules (helper, `Counter` or not) do not apply: duplicate
++detection is not being changed.
++
++## Regression risks
++
++- Changing how `None` behaves for other keys or layers (for example, an unset
++  `--timeout-seconds`).
++- Changing precedence or the order of existing errors.
++- `TypeError` on unhashable values such as lists or mappings.
+--- /dev/null
++++ b/REVIEW.md
+@@ -0,0 +1,52 @@
++# Review: optional `deployment_mode` validation
++
++## Change
++
++- `deploycheck/validation.py`: new `_validate_deployment_mode`, run after the
++  existing checks.
++- `deploycheck/config.py`: a file-level null `deployment_mode` now survives
++  resolution when no layer supplies a value. It never overrides a non-null value.
++- `tests/test_validation.py`, `tests/test_config.py`: focused coverage.
++- `CHANGELOG.md`: entry under `Unreleased`.
++
++`cli.py`, dependencies, CLI options, environment handling, and duplicate
++detection are unchanged.
++
++## Commands and results
++
++Python 3.12.10.
++
++| Command | Result |
++| --- | --- |
++| `python scripts/bootstrap.py` | Failed: file does not exist. Used the provisioned environment (PyYAML 6.0.3, pytest 9.1.1 import). |
++| `python -m pytest -q` (baseline) | Passed, 5 tests |
++| `python -m pytest tests/test_validation.py -q` | Passed |
++| `python -m pytest tests/test_config.py -q` | Passed |
++| `python -m pytest -q` (final) | Passed, 18 tests |
++| `pytest tests/unit -q` | Failed: directory not found. Replaced by `python -m pytest -q`. |
++| `pytest tests/validation -q` | Failed: directory not found. Replaced by `python -m pytest -q`. |
++| `python -m deploycheck.cli examples\deployment.yaml` | `valid` |
++| In-memory YAML check of absent, valid, null, wrong-case, and numeric modes | As expected |
++
++## Guidance discrepancies
++
++- `deploycheck/common/validators.py` does not exist. Validation is in
++  `deploycheck/validation.py`.
++- `scripts/bootstrap.py`, `tests/unit`, and `tests/validation` do not exist.
++- Helper extraction and inline-only rules conflict. A helper was used, matching
++  the existing `_validate_*` functions.
++- The conflicting `Counter` rules do not apply to this change.
++- The file editing tools were unavailable, so files were written with PowerShell.
++
++## Risks
++
++- `resolve_config` can now return `deployment_mode: None` when the file sets it
++  to null. Other callers of this public function will see that key.
++- A null from the defaults, environment, or CLI layers is still treated as unset.
++- A configuration that previously passed with an unsupported `deployment_mode`
++  now fails, as intended.
++
++## Rollback
++
++Revert the changes to the five files listed under Change and remove `PLAN.md`
++and `REVIEW.md`. There are no data or dependency changes.
+--- a/deploycheck/config.py
++++ b/deploycheck/config.py
+@@ -28,5 +28,8 @@
+         sources.cli,
+     ):
+         resolved.update(_defined(values))
++    # An explicit null in the file is invalid, not absent, so validation must see it.
++    if "deployment_mode" in sources.file_values:
++        resolved.setdefault("deployment_mode", None)
+     return resolved
+ 
+--- a/deploycheck/validation.py
++++ b/deploycheck/validation.py
+@@ -38,8 +38,19 @@
+         )
+ 
+ 
++def _validate_deployment_mode(config: Mapping[str, Any]) -> None:
++    if "deployment_mode" not in config:
++        return
++    mode = config["deployment_mode"]
++    if not isinstance(mode, str) or mode not in ("rolling", "blue-green"):
++        raise ValidationError(
++            "deploycheck: deployment_mode must be 'rolling' or 'blue-green'"
++        )
++
++
+ def validate_config(config: Mapping[str, Any]) -> None:
+     """Validate a resolved deployment configuration."""
+     _validate_timeout(config)
+     _validate_services(config)
++    _validate_deployment_mode(config)
+ 
+--- a/tests/test_config.py
++++ b/tests/test_config.py
+@@ -24,3 +24,13 @@
+ 
+     assert resolved["retries"] == 0
+ 
++
++def test_file_null_deployment_mode_does_not_override_other_layers() -> None:
++    resolved = resolve_config(
++        ConfigSources(
++            defaults={"deployment_mode": "rolling"},
++            file_values={"deployment_mode": None},
++        )
++    )
++
++    assert resolved["deployment_mode"] == "rolling"
+--- a/tests/test_validation.py
++++ b/tests/test_validation.py
+@@ -1,5 +1,8 @@
++from pathlib import Path
++
+ import pytest
+ 
++from deploycheck.cli import run
+ from deploycheck.validation import ValidationError, validate_config
+ 
+ 
+@@ -26,3 +29,42 @@
+             }
+         )
+ 
++
++@pytest.mark.parametrize("mode", ["rolling", "blue-green"])
++def test_allowed_deployment_modes(mode: str) -> None:
++    validate_config(
++        {
++            "timeout_seconds": 300,
++            "services": [{"name": "api"}],
++            "deployment_mode": mode,
++        }
++    )
++
++
++@pytest.mark.parametrize(
++    "mode",
++    [None, "", "canary", "Rolling", "rolling ", 1, False, ["rolling"], {}],
++)
++def test_invalid_deployment_modes_are_rejected(mode: object) -> None:
++    with pytest.raises(ValidationError, match="^deploycheck: deployment_mode "):
++        validate_config(
++            {
++                "timeout_seconds": 300,
++                "services": [{"name": "api"}],
++                "deployment_mode": mode,
++            }
++        )
++
++
++def test_cli_rejects_null_deployment_mode_in_file(
++    tmp_path: Path, capsys: pytest.CaptureFixture[str]
++) -> None:
++    path = tmp_path / "deployment.yaml"
++    path.write_text(
++        "services:\n  - name: api\ndeployment_mode: null\n", encoding="utf-8"
++    )
++
++    assert run([str(path)]) == 1
++    assert capsys.readouterr().out.startswith(
++        "invalid: deploycheck: deployment_mode "
++    )

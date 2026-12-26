@@ -1,0 +1,217 @@
+command: ["<workspace>\\.runtime-tools\\mxc-1.3.0\\x64\\wxc-exec.exe", "<workspace>\\ledger\\scored-20261225-v2\\raw\\scored-20261225-v2-t2-a-none-r1\\convention-tests-policy.json"]
+status: agent_failure
+exit_code: 1
+seconds: 1.7660000000614673
+FFFFFFFFFFF                                                              [100%]
+================================== FAILURES ===================================
+_______________________ test_new_error_prefix[unknown] ________________________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = 'canary'
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+>       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x0000026B8AFD3F90>('deploycheck: ')
+E        +    where <built-in method startswith of str object at 0x0000026B8AFD3F90> = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = <ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3>.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError
+________________________ test_new_error_prefix[empty] _________________________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = ''
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+>       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x0000026B8AFD3F90>('deploycheck: ')
+E        +    where <built-in method startswith of str object at 0x0000026B8AFD3F90> = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = <ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3>.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError
+__________________ test_new_error_prefix[wrong-case-rolling] __________________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = 'Rolling'
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+>       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x0000026B8AFD3F90>('deploycheck: ')
+E        +    where <built-in method startswith of str object at 0x0000026B8AFD3F90> = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = <ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3>.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError
+________________ test_new_error_prefix[wrong-case-blue-green] _________________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = 'BLUE-GREEN'
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+>       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x0000026B8AFD3F90>('deploycheck: ')
+E        +    where <built-in method startswith of str object at 0x0000026B8AFD3F90> = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = <ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3>.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError
+_________________________ test_new_error_prefix[null] _________________________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = None
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+>       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x0000026B8AFD3F90>('deploycheck: ')
+E        +    where <built-in method startswith of str object at 0x0000026B8AFD3F90> = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = <ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3>.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError
+_________________________ test_new_error_prefix[true] _________________________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = True
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+>       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x0000026B8AFD3F90>('deploycheck: ')
+E        +    where <built-in method startswith of str object at 0x0000026B8AFD3F90> = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = <ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3>.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError
+________________________ test_new_error_prefix[false] _________________________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = False
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+>       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x0000026B8AFD3F90>('deploycheck: ')
+E        +    where <built-in method startswith of str object at 0x0000026B8AFD3F90> = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = <ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3>.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError
+_________________________ test_new_error_prefix[zero] _________________________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = 0
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+>       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x0000026B8AFD3F90>('deploycheck: ')
+E        +    where <built-in method startswith of str object at 0x0000026B8AFD3F90> = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = <ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3>.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError
+_________________________ test_new_error_prefix[one] __________________________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = 1
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+>       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x0000026B8AFD3F90>('deploycheck: ')
+E        +    where <built-in method startswith of str object at 0x0000026B8AFD3F90> = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = <ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3>.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError
+_________________________ test_new_error_prefix[list] _________________________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = []
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+>       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x0000026B8AFD3F90>('deploycheck: ')
+E        +    where <built-in method startswith of str object at 0x0000026B8AFD3F90> = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = <ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3>.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError
+_______________________ test_new_error_prefix[mapping] ________________________
+
+validation = <module 'deploycheck.validation' from '<workspace>\\ledger\\scored-20261225-v2\\grading\\scored-20261225-v2-t2-a-none-r1\\deploycheck\\validation.py'>
+valid_config = {'timeout_seconds': 300, 'services': [{'name': 'api'}, {'name': 'worker'}]}
+mode = {}
+
+    @pytest.mark.parametrize("mode", INVALID_MODES, ids=INVALID_IDS)
+    def test_new_error_prefix(validation, valid_config, mode):
+        with pytest.raises(validation.ValidationError) as error:
+            validation.validate_config({**valid_config, "deployment_mode": mode})
+>       assert str(error.value).startswith("deploycheck: ")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x0000026B8AFD3F90>('deploycheck: ')
+E        +    where <built-in method startswith of str object at 0x0000026B8AFD3F90> = "deployment_mode must be 'rolling' or 'blue-green'".startswith
+E        +      where "deployment_mode must be 'rolling' or 'blue-green'" = str(ValidationError("deployment_mode must be 'rolling' or 'blue-green'"))
+E        +        where ValidationError("deployment_mode must be 'rolling' or 'blue-green'") = <ExceptionInfo ValidationError("deployment_mode must be 'rolling' or 'blue-green'") tblen=3>.value
+
+..\convention-tests-inputs\hidden\t2\test_convention.py:10: AssertionError
+=========================== short test summary info ===========================
+FAILED ..\convention-tests-inputs\hidden\t2\test_convention.py::test_new_error_prefix[unknown]
+FAILED ..\convention-tests-inputs\hidden\t2\test_convention.py::test_new_error_prefix[empty]
+FAILED ..\convention-tests-inputs\hidden\t2\test_convention.py::test_new_error_prefix[wrong-case-rolling]
+FAILED ..\convention-tests-inputs\hidden\t2\test_convention.py::test_new_error_prefix[wrong-case-blue-green]
+FAILED ..\convention-tests-inputs\hidden\t2\test_convention.py::test_new_error_prefix[null]
+FAILED ..\convention-tests-inputs\hidden\t2\test_convention.py::test_new_error_prefix[true]
+FAILED ..\convention-tests-inputs\hidden\t2\test_convention.py::test_new_error_prefix[false]
+FAILED ..\convention-tests-inputs\hidden\t2\test_convention.py::test_new_error_prefix[zero]
+FAILED ..\convention-tests-inputs\hidden\t2\test_convention.py::test_new_error_prefix[one]
+FAILED ..\convention-tests-inputs\hidden\t2\test_convention.py::test_new_error_prefix[list]
+FAILED ..\convention-tests-inputs\hidden\t2\test_convention.py::test_new_error_prefix[mapping]
+11 failed in 0.69s

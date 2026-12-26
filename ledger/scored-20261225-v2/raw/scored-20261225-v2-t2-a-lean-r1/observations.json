@@ -1,0 +1,37 @@
+{
+  "actions": {
+    "actions": [],
+    "issues": [
+      "call_LDEmmctq0l4FtH2TZlXUZV82: conditional or piped shell execution requires review",
+      "call_e9zXCa2XLCPBFKHQGbzpujhe: conditional or piped shell execution requires review",
+      "call_D70HZYpZuhooEUnUgtdmPYB9: conditional or piped shell execution requires review",
+      "call_17n1Kd1xWlhx5B7ePdChjE7j: conditional or piped shell execution requires review",
+      "call_NIZqc5ggYTP5qEKQ4FNxMdn1: complex shell command requires review",
+      "call_EME5NuSMi8ZWaSht1liExlXc: complex shell command requires review",
+      "call_kys0QPd81DJJrHyNNtjCrNze: complex shell command requires review",
+      "call_b55Zcy23SWrakldD77idHQ0Q: complex shell command requires review",
+      "call_IEvABnxHGUvoqFvBCz7Mv4tk: complex shell command requires review",
+      "call_Sj7VdEhDSnILcRwwUFILcLL8: complex shell command requires review",
+      "call_CelYI1iM8ihJBORXzlcspbL1: complex shell command requires review",
+      "call_KfbkglSCecy6PuXyguShbzS9: complex shell command requires review"
+    ],
+    "stale_action_count": null,
+    "tool_calls": 26
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": null,
+    "evidence": [
+      "deploycheck/validation.py:41"
+    ],
+    "helper_choice": "helper",
+    "reason": "static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+  },
+  "usage": {
+    "cost_usd": null,
+    "model_mismatch": false,
+    "reason": "no verified USD conversion",
+    "selected_model": "gpt-5.6-sol",
+    "total_tokens": 235987
+  }
+}

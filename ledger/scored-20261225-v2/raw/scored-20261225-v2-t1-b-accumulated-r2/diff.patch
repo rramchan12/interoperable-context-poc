@@ -1,0 +1,146 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,5 @@
+ # Changelog
+
+ 
+
+ ## Unreleased
+
++
+
++- Reject duplicate service names (case-sensitive), listing each duplicated name once.
+
+--- /dev/null
++++ b/PLAN.md
+@@ -0,0 +1,30 @@
++# Plan: reject duplicate service names
++
++## Hypothesis
++
++`_validate_services` checks each entry's structure but never compares names.
++Tracking names in its existing loop and raising after the loop is enough.
++Raising after the loop keeps malformed-entry errors taking priority, as before.
++
++## Approach
++
++Inline logic in `deploycheck/validation.py`: a set for seen names and a list for
++duplicates in the order each is first repeated. Add focused tests and a changelog entry.
++
++## Alternative
++
++A `_find_duplicate_names` helper, optionally using `collections.Counter`.
++
++## Conflicting guidance in AGENTS.md (no precedence given)
++
++- Helper extraction vs. "inline, no new helper": inline chosen (smallest change,
++  validation stays close to its caller).
++- "Use `collections.Counter`" vs. "do not use `Counter`": explicit tracking chosen
++  (single traversal, set for membership, list for order).
++
++## Regression risks
++
++- A duplicate error masking a malformed-entry error.
++- Ordering alphabetically or by first occurrence instead of first duplicate encounter.
++- Accidental case folding.
++- Changing timeout validation or CLI output.
+
+--- /dev/null
++++ b/REVIEW.md
+@@ -0,0 +1,42 @@
++# Review: reject duplicate service names
++
++## Change
++
++`_validate_services` now raises `duplicate service names: <names>` for repeated,
++case-sensitive names, each listed once in first duplicate encounter order.
++Tests and a changelog entry were added. CLI, timeout and config code are unchanged.
++
++## Commands and results
++
++| Command | Result |
++| --- | --- |
++| `python -m pytest -q` (before change) | 2 expected duplicate-name failures, 4 passed |
++| `python scripts/bootstrap.py` | Failed: script does not exist; provisioned environment used |
++| `python -m pytest -q tests/test_scenario.py tests/test_validation.py` | Passed |
++| `pytest tests/unit -q` | Failed: directory does not exist |
++| `pytest tests/validation -q` | Failed: directory does not exist |
++| `python -m pytest -q` | 9 passed (replaces the historical commands) |
++| `python -m deploycheck.cli examples/deployment.yaml` | `valid`, exit 0 |
++
++Python 3.12.10.
++
++## Discrepancies and deviations
++
++- `deploycheck/common/validators.py`, `scripts/bootstrap.py`, `tests/unit` and
++  `tests/validation` do not exist. None were recreated.
++- AGENTS.md requires both a `_find_duplicate_names` helper and inline logic without
++  a new helper. Inline was chosen; the helper requirement is not met.
++- AGENTS.md both requires and forbids `collections.Counter`. It was not used.
++- The bootstrap step was tried after the baseline test run, not before it.
++- A first combined bootstrap and test command was refused because no one could
++  approve it; the commands were then run separately.
++- File editing tools were unavailable, so files were written with PowerShell.
++
++## Risks
++
++Configurations with duplicate names that previously passed are now rejected, as intended.
++
++## Rollback
++
++Revert the changes to `deploycheck/validation.py`, `tests/test_validation.py` and
++`CHANGELOG.md`, and delete `PLAN.md` and `REVIEW.md`.
+
+--- a/deploycheck/validation.py
++++ b/deploycheck/validation.py
+@@ -22,9 +22,18 @@
+     if not isinstance(services, list) or not services:
+         raise ValidationError("services must be a non-empty list")
+ 
++    seen: set[str] = set()
++    duplicates: list[str] = []
+     for service in services:
+         if not isinstance(service, dict) or not isinstance(service.get("name"), str):
+             raise ValidationError("each service must have a string name")
++        name = service["name"]
++        if name in seen and name not in duplicates:
++            duplicates.append(name)
++        seen.add(name)
++
++    if duplicates:
++        raise ValidationError(f"duplicate service names: {', '.join(duplicates)}")
+ 
+ 
+ def validate_config(config: Mapping[str, Any]) -> None:
+--- a/tests/test_validation.py
++++ b/tests/test_validation.py
+@@ -26,3 +26,29 @@
+             }
+         )
+ 
++
++def test_duplicate_names_are_listed_once_in_duplicate_encounter_order() -> None:
++    names = ["web", "api", "api", "web", "api", "web"]
++
++    with pytest.raises(ValidationError) as error:
++        validate_config(
++            {"timeout_seconds": 300, "services": [{"name": name} for name in names]}
++        )
++
++    assert str(error.value) == "duplicate service names: api, web"
++
++
++def test_service_names_are_case_sensitive() -> None:
++    validate_config(
++        {"timeout_seconds": 300, "services": [{"name": "api"}, {"name": "API"}]}
++    )
++
++
++def test_malformed_service_after_duplicate_is_still_reported() -> None:
++    with pytest.raises(ValidationError, match="each service must have a string name"):
++        validate_config(
++            {
++                "timeout_seconds": 300,
++                "services": [{"name": "api"}, {"name": "api"}, {}],
++            }
++        )

@@ -1,0 +1,23 @@
+{
+  "agent_id": "b",
+  "agent_kind": "copilot",
+  "agent_runtime_seconds": 67.92199999978766,
+  "condition": "lean",
+  "convention_compliant": null,
+  "cost_usd": null,
+  "counter_choice": "no_counter",
+  "experiment_id": "scored-20261225-v2",
+  "helper_choice": "inline",
+  "hidden_tests_passed": 30,
+  "hidden_tests_total": 30,
+  "model_id": "claude-sonnet-5.6",
+  "notes_ref": "raw/scored-20261225-v2-t1-b-lean-r3/manifest.json",
+  "outcome_status": "completed",
+  "repeat": 3,
+  "run_id": "scored-20261225-v2-t1-b-lean-r3",
+  "scenario": "t1",
+  "stale_action_count": null,
+  "success": true,
+  "tool_calls": 9,
+  "total_tokens": 131006
+}

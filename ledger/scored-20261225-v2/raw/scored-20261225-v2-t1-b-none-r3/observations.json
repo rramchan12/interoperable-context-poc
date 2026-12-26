@@ -1,0 +1,38 @@
+{
+  "actions": {
+    "actions": [],
+    "issues": [
+      "toolu_01Le4di4wcqSa62s76EDaWWz: conditional or piped shell execution requires review",
+      "toolu_017Bb8ruvCzNURg3dpTkzrLY: complex shell command requires review",
+      "toolu_01Q9wrDQQs2JKhb33SWLGGL2: complex shell command requires review",
+      "toolu_01C7hsmH1d4JXx6EYSXighW3: complex shell command requires review",
+      "toolu_01H4HozBVZerrDLU2Zy3Qcf9: complex shell command requires review",
+      "toolu_01R9ePkeAXjJrjNnHPCXKiSR: complex shell command requires review",
+      "toolu_01WaSop1oJ6UauJwffsY3hKa: complex shell command requires review",
+      "toolu_01F6AngbjoBzZ9pDRwTrqMTq: complex shell command requires review",
+      "toolu_01TXYgnzNb7f6zdDbEpwPdpW: complex shell command requires review",
+      "toolu_01T2LGeRX9rGz854CpaTRz4w: conditional or piped shell execution requires review",
+      "toolu_01Mp9j9CUDxBzZvGWpjg9Bpr: complex shell command requires review",
+      "toolu_01V4whwpohUZoP7Up1r1QNNY: complex shell command requires review",
+      "toolu_01WoWXmP7REQcyyhSQWDbZR3: complex shell command requires review"
+    ],
+    "stale_action_count": null,
+    "tool_calls": 21
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": "no_counter",
+    "evidence": [
+      "deploycheck/validation.py:20"
+    ],
+    "helper_choice": "inline",
+    "reason": "static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+  },
+  "usage": {
+    "cost_usd": null,
+    "model_mismatch": false,
+    "reason": "no verified USD conversion",
+    "selected_model": "claude-sonnet-5.6",
+    "total_tokens": 460339
+  }
+}

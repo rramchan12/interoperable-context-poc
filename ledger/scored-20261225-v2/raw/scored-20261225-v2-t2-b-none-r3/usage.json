@@ -1,0 +1,139 @@
+{
+  "totalPremiumRequestCost": 1,
+  "totalUserRequests": 1,
+  "totalNanoAiu": 12294380000,
+  "aiCreditsStatus": "complete",
+  "tokenDetails": {
+    "input": {
+      "tokenCount": 20
+    },
+    "cache_read": {
+      "tokenCount": 114988
+    },
+    "cache_write": {
+      "tokenCount": 21978
+    },
+    "output": {
+      "tokenCount": 5646
+    }
+  },
+  "totalApiDurationMs": 40800,
+  "sessionStartTime": "2026-12-25T11:29:32.334Z",
+  "codeChanges": {
+    "linesAdded": 0,
+    "linesRemoved": 0,
+    "filesModifiedCount": 0,
+    "filesModified": []
+  },
+  "modelMetrics": {
+    "claude-sonnet-5.6": {
+      "requests": {
+        "count": 8,
+        "cost": 1
+      },
+      "usage": {
+        "inputTokens": 136986,
+        "outputTokens": 5646,
+        "cacheReadTokens": 114988,
+        "cacheWriteTokens": 21978,
+        "reasoningTokens": 1747
+      },
+      "cacheExpiresAt": "2026-12-25T11:35:48.226Z",
+      "totalNanoAiu": 12294380000,
+      "aiCreditsStatus": "complete",
+      "tokenDetails": {
+        "input": {
+          "tokenCount": 20
+        },
+        "cache_read": {
+          "tokenCount": 114988
+        },
+        "cache_write": {
+          "tokenCount": 21978
+        },
+        "output": {
+          "tokenCount": 5646
+        }
+      }
+    }
+  },
+  "agentMetrics": {
+    "main": {
+      "totalApiDurationMs": 40800,
+      "totalNanoAiu": 12294380000,
+      "modelMetrics": {
+        "claude-sonnet-5.6": {
+          "requests": {
+            "count": 8,
+            "cost": 1
+          },
+          "usage": {
+            "inputTokens": 136986,
+            "outputTokens": 5646,
+            "cacheReadTokens": 114988,
+            "cacheWriteTokens": 21978,
+            "reasoningTokens": 1747
+          },
+          "totalNanoAiu": 12294380000,
+          "tokenDetails": {
+            "input": {
+              "tokenCount": 20
+            },
+            "cache_read": {
+              "tokenCount": 114988
+            },
+            "cache_write": {
+              "tokenCount": 21978
+            },
+            "output": {
+              "tokenCount": 5646
+            }
+          }
+        }
+      }
+    }
+  },
+  "providerModelMetrics": [
+    {
+      "provider": {
+        "id": "copilot",
+        "label": "GitHub Copilot",
+        "kind": "copilot"
+      },
+      "modelId": "claude-sonnet-5.6",
+      "metrics": {
+        "requests": {
+          "count": 8,
+          "cost": 1
+        },
+        "usage": {
+          "inputTokens": 136986,
+          "outputTokens": 5646,
+          "cacheReadTokens": 114988,
+          "cacheWriteTokens": 21978,
+          "reasoningTokens": 1747
+        },
+        "totalNanoAiu": 12294380000,
+        "aiCreditsStatus": "complete",
+        "tokenDetails": {
+          "input": {
+            "tokenCount": 20
+          },
+          "cache_read": {
+            "tokenCount": 114988
+          },
+          "cache_write": {
+            "tokenCount": 21978
+          },
+          "output": {
+            "tokenCount": 5646
+          }
+        }
+      },
+      "modelDisplayName": "Claude Sonnet 5.6"
+    }
+  ],
+  "currentModel": "claude-sonnet-5.6",
+  "lastCallInputTokens": 21982,
+  "lastCallOutputTokens": 53
+}

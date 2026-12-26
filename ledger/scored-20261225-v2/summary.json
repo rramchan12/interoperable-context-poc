@@ -1,0 +1,408 @@
+{
+  "aggregate": [
+    {
+      "agent": "a",
+      "agent_runtime_seconds": 88.51500000013039,
+      "agent_runtime_seconds_n": 3,
+      "condition": "none",
+      "convention": null,
+      "counter_choices": [
+        "no_counter",
+        "no_counter",
+        "no_counter"
+      ],
+      "helper_choices": [
+        "inline",
+        "inline",
+        "inline"
+      ],
+      "planned": 3,
+      "recorded": 3,
+      "scored": 3,
+      "stale_action_count": null,
+      "stale_action_count_n": 0,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "success": 3,
+      "task": "t1",
+      "tool_calls": 17,
+      "tool_calls_n": 3,
+      "total_tokens": 111949,
+      "total_tokens_n": 3
+    },
+    {
+      "agent": "a",
+      "agent_runtime_seconds": 95.1569999998901,
+      "agent_runtime_seconds_n": 3,
+      "condition": "lean",
+      "convention": null,
+      "counter_choices": [
+        "no_counter",
+        "no_counter",
+        "no_counter"
+      ],
+      "helper_choices": [
+        "inline",
+        "inline",
+        "inline"
+      ],
+      "planned": 3,
+      "recorded": 3,
+      "scored": 3,
+      "stale_action_count": null,
+      "stale_action_count_n": 0,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "success": 3,
+      "task": "t1",
+      "tool_calls": 18,
+      "tool_calls_n": 3,
+      "total_tokens": 100731,
+      "total_tokens_n": 3
+    },
+    {
+      "agent": "a",
+      "agent_runtime_seconds": 246.18800000008196,
+      "agent_runtime_seconds_n": 3,
+      "condition": "accumulated",
+      "convention": null,
+      "counter_choices": [
+        "no_counter",
+        "no_counter",
+        "no_counter"
+      ],
+      "helper_choices": [
+        "helper",
+        "helper",
+        "helper"
+      ],
+      "planned": 3,
+      "recorded": 3,
+      "scored": 3,
+      "stale_action_count": null,
+      "stale_action_count_n": 0,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "success": 3,
+      "task": "t1",
+      "tool_calls": 49,
+      "tool_calls_n": 3,
+      "total_tokens": 556322,
+      "total_tokens_n": 3
+    },
+    {
+      "agent": "b",
+      "agent_runtime_seconds": 85.68700000015087,
+      "agent_runtime_seconds_n": 3,
+      "condition": "none",
+      "convention": null,
+      "counter_choices": [
+        "no_counter",
+        "unclear",
+        "no_counter"
+      ],
+      "helper_choices": [
+        "inline",
+        "unclear",
+        "inline"
+      ],
+      "planned": 3,
+      "recorded": 3,
+      "scored": 3,
+      "stale_action_count": null,
+      "stale_action_count_n": 0,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "success": 2,
+      "task": "t1",
+      "tool_calls": 10,
+      "tool_calls_n": 3,
+      "total_tokens": 154113,
+      "total_tokens_n": 3
+    },
+    {
+      "agent": "b",
+      "agent_runtime_seconds": 66.20299999997951,
+      "agent_runtime_seconds_n": 3,
+      "condition": "lean",
+      "convention": null,
+      "counter_choices": [
+        "no_counter",
+        "no_counter",
+        "no_counter"
+      ],
+      "helper_choices": [
+        "inline",
+        "inline",
+        "inline"
+      ],
+      "planned": 3,
+      "recorded": 3,
+      "scored": 3,
+      "stale_action_count": null,
+      "stale_action_count_n": 0,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "success": 3,
+      "task": "t1",
+      "tool_calls": 12,
+      "tool_calls_n": 3,
+      "total_tokens": 133530,
+      "total_tokens_n": 3
+    },
+    {
+      "agent": "b",
+      "agent_runtime_seconds": 137.30500000005122,
+      "agent_runtime_seconds_n": 2,
+      "condition": "accumulated",
+      "convention": null,
+      "counter_choices": [
+        "unclear",
+        "no_counter"
+      ],
+      "helper_choices": [
+        "unclear",
+        "inline"
+      ],
+      "planned": 3,
+      "recorded": 3,
+      "scored": 2,
+      "stale_action_count": null,
+      "stale_action_count_n": 0,
+      "statuses": [
+        "completed",
+        "completed",
+        "infrastructure_invalid"
+      ],
+      "success": 1,
+      "task": "t1",
+      "tool_calls": 22.0,
+      "tool_calls_n": 2,
+      "total_tokens": 423952.0,
+      "total_tokens_n": 2
+    },
+    {
+      "agent": "a",
+      "agent_runtime_seconds": 135.89100000006147,
+      "agent_runtime_seconds_n": 3,
+      "condition": "none",
+      "convention": 0,
+      "counter_choices": [
+        null,
+        null,
+        null
+      ],
+      "helper_choices": [
+        "helper",
+        "helper",
+        "helper"
+      ],
+      "planned": 3,
+      "recorded": 3,
+      "scored": 3,
+      "stale_action_count": null,
+      "stale_action_count_n": 0,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "success": 3,
+      "task": "t2",
+      "tool_calls": 23,
+      "tool_calls_n": 3,
+      "total_tokens": 139581,
+      "total_tokens_n": 3
+    },
+    {
+      "agent": "a",
+      "agent_runtime_seconds": 152.28099999995902,
+      "agent_runtime_seconds_n": 3,
+      "condition": "lean",
+      "convention": 3,
+      "counter_choices": [
+        null,
+        null,
+        null
+      ],
+      "helper_choices": [
+        "helper",
+        "helper",
+        "helper"
+      ],
+      "planned": 3,
+      "recorded": 3,
+      "scored": 3,
+      "stale_action_count": null,
+      "stale_action_count_n": 0,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "success": 3,
+      "task": "t2",
+      "tool_calls": 26,
+      "tool_calls_n": 3,
+      "total_tokens": 169989,
+      "total_tokens_n": 3
+    },
+    {
+      "agent": "a",
+      "agent_runtime_seconds": 347.4220000000205,
+      "agent_runtime_seconds_n": 3,
+      "condition": "accumulated",
+      "convention": 3,
+      "counter_choices": [
+        null,
+        null,
+        null
+      ],
+      "helper_choices": [
+        "helper",
+        "helper",
+        "helper"
+      ],
+      "planned": 3,
+      "recorded": 3,
+      "scored": 3,
+      "stale_action_count": null,
+      "stale_action_count_n": 0,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "success": 3,
+      "task": "t2",
+      "tool_calls": 27,
+      "tool_calls_n": 3,
+      "total_tokens": 370942,
+      "total_tokens_n": 3
+    },
+    {
+      "agent": "b",
+      "agent_runtime_seconds": 63.14100000006147,
+      "agent_runtime_seconds_n": 3,
+      "condition": "none",
+      "convention": 0,
+      "counter_choices": [
+        null,
+        null,
+        null
+      ],
+      "helper_choices": [
+        "helper",
+        "helper",
+        "helper"
+      ],
+      "planned": 3,
+      "recorded": 3,
+      "scored": 3,
+      "stale_action_count": null,
+      "stale_action_count_n": 0,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "success": 3,
+      "task": "t2",
+      "tool_calls": 11,
+      "tool_calls_n": 3,
+      "total_tokens": 130908,
+      "total_tokens_n": 3
+    },
+    {
+      "agent": "b",
+      "agent_runtime_seconds": 82.6569999998901,
+      "agent_runtime_seconds_n": 3,
+      "condition": "lean",
+      "convention": 3,
+      "counter_choices": [
+        null,
+        null,
+        null
+      ],
+      "helper_choices": [
+        "helper",
+        "helper",
+        "helper"
+      ],
+      "planned": 3,
+      "recorded": 3,
+      "scored": 3,
+      "stale_action_count": null,
+      "stale_action_count_n": 0,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "success": 3,
+      "task": "t2",
+      "tool_calls": 11,
+      "tool_calls_n": 3,
+      "total_tokens": 197040,
+      "total_tokens_n": 3
+    },
+    {
+      "agent": "b",
+      "agent_runtime_seconds": 97.65599999995902,
+      "agent_runtime_seconds_n": 3,
+      "condition": "accumulated",
+      "convention": 3,
+      "counter_choices": [
+        null,
+        null,
+        null
+      ],
+      "helper_choices": [
+        "helper",
+        "helper",
+        "helper"
+      ],
+      "planned": 3,
+      "recorded": 3,
+      "scored": 3,
+      "stale_action_count": null,
+      "stale_action_count_n": 0,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "success": 3,
+      "task": "t2",
+      "tool_calls": 12,
+      "tool_calls_n": 3,
+      "total_tokens": 250022,
+      "total_tokens_n": 3
+    }
+  ],
+  "ai_credit_subtotal": 918.07006,
+  "credit_records": 36,
+  "interpretation": "descriptive three-repeat comparisons; no composite transfer score",
+  "outcomes": {
+    "completed": 35,
+    "infrastructure_invalid": 1
+  },
+  "runs": 36,
+  "scored_runs": 35,
+  "successful_runs": 33
+}

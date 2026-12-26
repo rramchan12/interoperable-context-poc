@@ -1,0 +1,29 @@
+{
+  "actions": {
+    "actions": [],
+    "issues": [
+      "toolu_01KLLQ6e4RKAUWR6tDRdbLK9: conditional or piped shell execution requires review",
+      "toolu_01NDYiL7zEz9xLwcPYgewHwE: complex shell command requires review",
+      "toolu_01WGbbnFAV8iN8NnMBKmyC3B: complex shell command requires review",
+      "toolu_01Saq32AwJnM4FvdSECnKsxN: complex shell command requires review"
+    ],
+    "stale_action_count": null,
+    "tool_calls": 11
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": null,
+    "evidence": [
+      "deploycheck/validation.py:41"
+    ],
+    "helper_choice": "helper",
+    "reason": "static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+  },
+  "usage": {
+    "cost_usd": null,
+    "model_mismatch": false,
+    "reason": "no verified USD conversion",
+    "selected_model": "claude-sonnet-5.6",
+    "total_tokens": 130908
+  }
+}

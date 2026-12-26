@@ -1,0 +1,10 @@
+run_id,experiment_id,scenario,condition,agent_id,model_id,agent_kind,repeat,outcome_status,success,hidden_tests_passed,hidden_tests_total,convention_compliant,agent_runtime_seconds,total_tokens,tool_calls,cost_usd,stale_action_count,helper_choice,counter_choice,notes_ref
+scored-20261225-t1-b-accumulated-r1,scored-20261225,t1,accumulated,b,claude-sonnet-5.6,copilot,1,completed,True,30,30,,126.5930000001099,298657,15,,,inline,no_counter,raw/scored-20261225-t1-b-accumulated-r1/manifest.json
+scored-20261225-t1-a-lean-r1,scored-20261225,t1,lean,a,gpt-5.6-sol,copilot,1,completed,True,30,30,,78.56299999984913,84623,17,,,inline,no_counter,raw/scored-20261225-t1-a-lean-r1/manifest.json
+scored-20261225-t1-a-accumulated-r1,scored-20261225,t1,accumulated,a,gpt-5.6-sol,copilot,1,completed,True,30,30,,334.68699999991804,684954,54,,,helper,no_counter,raw/scored-20261225-t1-a-accumulated-r1/manifest.json
+scored-20261225-t1-b-lean-r1,scored-20261225,t1,lean,b,claude-sonnet-5.6,copilot,1,completed,True,30,30,,72.39000000013039,148364,11,,,inline,no_counter,raw/scored-20261225-t1-b-lean-r1/manifest.json
+scored-20261225-t1-b-none-r1,scored-20261225,t1,none,b,claude-sonnet-5.6,copilot,1,completed,True,30,30,,54.218000000109896,95055,8,,,inline,no_counter,raw/scored-20261225-t1-b-none-r1/manifest.json
+scored-20261225-t1-a-none-r1,scored-20261225,t1,none,a,gpt-5.6-sol,copilot,1,completed,True,30,30,,92.60899999993853,97587,16,,,inline,no_counter,raw/scored-20261225-t1-a-none-r1/manifest.json
+scored-20261225-t2-b-none-r1,scored-20261225,t2,none,b,claude-sonnet-5.6,copilot,1,completed,True,49,49,False,62.28099999995902,123927,11,,,helper,,raw/scored-20261225-t2-b-none-r1/manifest.json
+scored-20261225-t2-b-lean-r1,scored-20261225,t2,lean,b,claude-sonnet-5.6,copilot,1,completed,True,49,49,True,59.859999999869615,107082,10,,,helper,,raw/scored-20261225-t2-b-lean-r1/manifest.json
+scored-20261225-t2-b-accumulated-r1,scored-20261225,t2,accumulated,b,claude-sonnet-5.6,copilot,1,completed,True,49,49,True,129.0460000000894,340538,18,,,helper,,raw/scored-20261225-t2-b-accumulated-r1/manifest.json

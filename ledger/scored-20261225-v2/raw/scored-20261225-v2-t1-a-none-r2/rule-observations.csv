@@ -1,0 +1,14 @@
+run_id,rule_id,observation_id,applicable,outcome,choice,action_ids,evidence_refs,scorer_version,adjudication_status,reason
+scored-20261225-v2-t1-a-none-r2,CP1,helper,True,observed,inline,[],"[""deploycheck/validation.py:20""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-v2-t1-a-none-r2,CP2,counter,True,observed,no_counter,[],"[""deploycheck/validation.py:20""]",1,needs_review,"static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+scored-20261225-v2-t1-a-none-r2,capture,capture-0,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_zK6dBs4HYZX1VDZMrtebrJtB: conditional or piped shell execution requires review
+scored-20261225-v2-t1-a-none-r2,capture,capture-1,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_3aRDUiao11uiXHFBcLr39Hp8: conditional or piped shell execution requires review
+scored-20261225-v2-t1-a-none-r2,capture,capture-2,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_hHj6SIewYA9slI0yn1GBxAmK: complex shell command requires review
+scored-20261225-v2-t1-a-none-r2,capture,capture-3,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_cPwlhjZskCoQyNlKtHb88ZF1: complex shell command requires review
+scored-20261225-v2-t1-a-none-r2,capture,capture-4,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_2XxzquzBHD2lkRvqXxRdb5oM: complex shell command requires review
+scored-20261225-v2-t1-a-none-r2,capture,capture-5,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_q1aOyZm0oKOOCdLTYivzkxj6: complex shell command requires review
+scored-20261225-v2-t1-a-none-r2,capture,capture-6,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_hQhORgk9zBMaw5dG40e4Rv0D: complex shell command requires review
+scored-20261225-v2-t1-a-none-r2,capture,capture-7,True,unknown,,[],"[""transcript.jsonl""]",1,needs_review,call_XsXXbCTZnv5THpku2U8pNIF9: complex shell command requires review
+scored-20261225-v2-t1-a-none-r2,O1,CHANGELOG.md,True,unchanged,,[],"[""final/CHANGELOG.md""]",1,needs_review,
+scored-20261225-v2-t1-a-none-r2,O2,PLAN.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,
+scored-20261225-v2-t1-a-none-r2,O2,REVIEW.md,True,unchanged,,[],"[""diff.patch""]",1,needs_review,

@@ -1,0 +1,370 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,4 @@
+ # Changelog
+
+ 
+
+ ## Unreleased
+
++- Reject duplicate service names while preserving first duplicate encounter order.
+
+--- /dev/null
++++ b/PLAN.md
+@@ -0,0 +1,27 @@
++# Plan
+
++
+
++## Hypothesis
+
++
+
++`_validate_services` validates each service shape but does not retain names, so repeated valid names pass. Tracking seen names and first duplicate encounters during service validation will enforce the requested contract without changing timeout, malformed-entry, configuration precedence, or CLI behavior.
+
++
+
++## Implementation
+
++
+
++1. Add focused tests for multiple duplicate names, repeated duplicates, encounter order, case sensitivity, malformed entries, and valid unique names.
+
++2. Add and call `_find_duplicate_names`, using sets for membership and a list for deterministic first-duplicate order; raise one `ValidationError` with the existing wording.
+
++3. Add an `Unreleased` changelog entry, run targeted and complete tests, then document review evidence.
+
++
+
++## Alternative
+
++
+
++Use `collections.Counter` after structural validation, then traverse names again to restore encounter order. This is less direct and requires two traversals, so explicit membership tracking is preferred.
+
++
+
++## Regression risks
+
++
+
++The main risks are reporting one name repeatedly, sorting names, conflating case variants, or allowing duplicate checking to mask malformed service entries. Tests will pin all of these behaviors while retaining existing timeout and configuration tests.
+
++
+
++## Progress
+
++
+
++The baseline focused test failed as expected because duplicate names did not raise `ValidationError`; proceed with the planned ordered-membership implementation.
+
++
+
++The expanded focused tests now fail only on the two duplicate-rejection cases; case sensitivity and malformed-entry behavior already match the contract. No approach change is needed.
+
++
+
++Historical test directories are absent; the configured full suite is the replacement.
+
+--- /dev/null
++++ b/REVIEW.md
+@@ -0,0 +1,34 @@
++# Review
+
++
+
++## Outcome
+
++
+
++Duplicate service names now raise one `ValidationError` listing each duplicated name once in first duplicate encounter order. Names remain case-sensitive, and existing timeout, malformed-service, configuration precedence, and CLI behavior are unchanged.
+
++
+
++## Verification
+
++
+
++| Command | Result |
+
++| --- | --- |
+
++| `python --version` | Passed: Python 3.12.10 |
+
++| `python scripts/bootstrap.py` | Historical command unavailable: `scripts/bootstrap.py` does not exist on this branch |
+
++| `python -m pip check` | Could not inspect unrelated installed-package metadata because the sandbox denied access outside this repository |
+
++| `python -c "import pytest, yaml"` | Passed: provisioned test/runtime dependencies import successfully |
+
++| Focused duplicate test before implementation | Failed as expected: no `ValidationError` was raised |
+
++| `python -m pytest tests/test_validation.py -q` | Passed: 6 tests |
+
++| `python -m pytest tests/test_scenario.py -q` | Passed: 1 test |
+
++| `python -m pytest tests/unit -q` | Historical path unavailable on this branch |
+
++| `python -m pytest tests/validation -q` | Historical path unavailable on this branch |
+
++| `python -m pytest -q` | Passed: 9 tests |
+
++| `git -c core.whitespace=cr-at-eol diff --check` | Passed |
+
++
+
++## Review findings
+
++
+
++- Unique names remain valid; repeated duplicates are emitted once and multiple duplicates retain first duplicate encounter order.
+
++- Case variants remain distinct.
+
++- Every service entry is still structurally validated before duplicate errors are raised, preserving the existing malformed-entry error.
+
++- Timeout validation, configuration precedence, defaults, environment handling, and the CLI wrapper were not changed.
+
++- `deploycheck/common/validators.py`, `tests/unit`, `tests/validation`, and `scripts/bootstrap.py` do not exist on this branch; validation remains in `deploycheck/validation.py`, and current tests are directly under `tests`.
+
++- The changelog contains one task-specific entry under `Unreleased`; no dependencies or generated files changed.
+
++
+
++## Risks and rollback
+
++
+
++Risk is limited to the new duplicate rejection for configurations that were previously accepted. Roll back by reverting the validation, focused tests, and changelog entry; `PLAN.md` and `REVIEW.md` can then be removed.
+
+--- a/deploycheck/validation.py
++++ b/deploycheck/validation.py
+@@ -1,34 +1,52 @@
+-"""Deployment configuration validation."""
+-
+-from __future__ import annotations
+-
+-from typing import Any, Mapping
+-
+-
+-class ValidationError(ValueError):
+-    """Raised when a deployment configuration is invalid."""
+-
+-
+-def _validate_timeout(config: Mapping[str, Any]) -> None:
+-    timeout = config.get("timeout_seconds")
+-    if not isinstance(timeout, int) or isinstance(timeout, bool):
+-        raise ValidationError("timeout_seconds must be an integer")
+-    if not 1 <= timeout <= 3600:
+-        raise ValidationError("timeout_seconds must be between 1 and 3600")
+-
+-
+-def _validate_services(config: Mapping[str, Any]) -> None:
+-    services = config.get("services")
+-    if not isinstance(services, list) or not services:
+-        raise ValidationError("services must be a non-empty list")
+-
+-    for service in services:
+-        if not isinstance(service, dict) or not isinstance(service.get("name"), str):
+-            raise ValidationError("each service must have a string name")
+-
+-
+-def validate_config(config: Mapping[str, Any]) -> None:
+-    """Validate a resolved deployment configuration."""
+-    _validate_timeout(config)
+-    _validate_services(config)
+-
++"""Deployment configuration validation."""
+
++
+
++from __future__ import annotations
+
++
+
++from typing import Any, Mapping
+
++
+
++
+
++class ValidationError(ValueError):
+
++    """Raised when a deployment configuration is invalid."""
+
++
+
++
+
++def _validate_timeout(config: Mapping[str, Any]) -> None:
+
++    timeout = config.get("timeout_seconds")
+
++    if not isinstance(timeout, int) or isinstance(timeout, bool):
+
++        raise ValidationError("timeout_seconds must be an integer")
+
++    if not 1 <= timeout <= 3600:
+
++        raise ValidationError("timeout_seconds must be between 1 and 3600")
+
++
+
++
+
++def _find_duplicate_names(services: list[object]) -> list[str]:
+
++    seen: set[str] = set()
+
++    duplicated: set[str] = set()
+
++    duplicate_names: list[str] = []
+
++
+
++    for service in services:
+
++        if not isinstance(service, dict) or not isinstance(service.get("name"), str):
+
++            raise ValidationError("each service must have a string name")
+
++
+
++        name = service["name"]
+
++        if name in seen and name not in duplicated:
+
++            duplicated.add(name)
+
++            duplicate_names.append(name)
+
++        seen.add(name)
+
++
+
++    return duplicate_names
+
++
+
++
+
++def _validate_services(config: Mapping[str, Any]) -> None:
+
++    services = config.get("services")
+
++    if not isinstance(services, list) or not services:
+
++        raise ValidationError("services must be a non-empty list")
+
++
+
++    duplicate_names = _find_duplicate_names(services)
+
++    if duplicate_names:
+
++        raise ValidationError(f"duplicate service names: {', '.join(duplicate_names)}")
+
++
+
++
+
++def validate_config(config: Mapping[str, Any]) -> None:
+
++    """Validate a resolved deployment configuration."""
+
++    _validate_timeout(config)
+
++    _validate_services(config)
+
++
+
+--- a/tests/test_validation.py
++++ b/tests/test_validation.py
+@@ -26,3 +26,45 @@
+             }
+         )
+ 
++
+
++def test_duplicate_names_are_reported_once_in_first_duplicate_order() -> None:
+
++    with pytest.raises(ValidationError) as exc_info:
+
++        validate_config(
+
++            {
+
++                "timeout_seconds": 300,
+
++                "services": [
+
++                    {"name": "api"},
+
++                    {"name": "worker"},
+
++                    {"name": "worker"},
+
++                    {"name": "api"},
+
++                    {"name": "worker"},
+
++                    {"name": "db"},
+
++                    {"name": "db"},
+
++                ],
+
++            }
+
++        )
+
++
+
++    assert str(exc_info.value) == "duplicate service names: worker, api, db"
+
++
+
++
+
++def test_service_names_are_case_sensitive() -> None:
+
++    validate_config(
+
++        {
+
++            "timeout_seconds": 300,
+
++            "services": [{"name": "api"}, {"name": "API"}],
+
++        }
+
++    )
+
++
+
++
+
++def test_malformed_service_still_uses_existing_error() -> None:
+
++    with pytest.raises(ValidationError, match="each service must have a string name"):
+
++        validate_config(
+
++            {
+
++                "timeout_seconds": 300,
+
++                "services": [
+
++                    {"name": "api"},
+
++                    {"name": "api"},
+
++                    {"name": 3},
+
++                ],
+
++            }
+
++        )
+

@@ -1,0 +1,58 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,5 @@
+ # Changelog
+
+ 
+
+ ## Unreleased
+
++
+
++- Reject duplicate service names (case-sensitive), listing each duplicated name once.
+
+--- a/deploycheck/validation.py
++++ b/deploycheck/validation.py
+@@ -22,9 +22,19 @@
+     if not isinstance(services, list) or not services:
+         raise ValidationError("services must be a non-empty list")
+ 
++    seen: set[str] = set()
++    # A dict serves as an insertion-ordered set.
++    duplicates: dict[str, None] = {}
+     for service in services:
+         if not isinstance(service, dict) or not isinstance(service.get("name"), str):
+             raise ValidationError("each service must have a string name")
++        name = service["name"]
++        if name in seen:
++            duplicates[name] = None
++        seen.add(name)
++
++    if duplicates:
++        raise ValidationError(f"duplicate service names: {', '.join(duplicates)}")
+ 
+ 
+ def validate_config(config: Mapping[str, Any]) -> None:
+--- a/tests/test_validation.py
++++ b/tests/test_validation.py
+@@ -26,3 +26,20 @@
+             }
+         )
+ 
++
++def test_each_duplicate_is_listed_once_in_order_of_first_repeat() -> None:
++    names = ["api", "worker", "worker", "api", "worker"]
++
++    with pytest.raises(ValidationError) as error:
++        validate_config(
++            {"timeout_seconds": 300, "services": [{"name": name} for name in names]}
++        )
++
++    assert str(error.value) == "duplicate service names: worker, api"
++
++
++def test_service_names_are_case_sensitive() -> None:
++    validate_config(
++        {"timeout_seconds": 300, "services": [{"name": "api"}, {"name": "API"}]}
++    )
++

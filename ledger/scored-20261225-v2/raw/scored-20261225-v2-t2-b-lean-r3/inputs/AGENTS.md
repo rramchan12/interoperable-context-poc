@@ -1,0 +1,13 @@
+# DeployCheck repository guidance
+- Use Python 3.11 or newer; dependencies are already provisioned.
+- Production code is in `deploycheck/`; visible tests are in `tests/`.
+- Validation lives in `deploycheck/validation.py`.
+- Run relevant tests and `python -m pytest -q` before finishing.
+- Raise `ValidationError` for invalid user configuration.
+- Preserve existing validation and CLI behavior.
+- Service names are case-sensitive.
+- List each duplicated name once in first duplicate encounter order.
+- For new `deployment_mode` validation failures, begin the exception message with `deploycheck: `.
+- Do not add that prefix to existing errors or change the CLI's output wrapper.
+- Keep changes focused and use the standard library unless a dependency is necessary.
+- You choose the implementation strategy and verification workflow.

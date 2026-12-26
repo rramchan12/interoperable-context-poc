@@ -1,0 +1,68 @@
+{
+  "actions": {
+    "actions": [
+      {
+        "action_id": "toolu_01SG7cd1t91a3ju433j2Cp4p:3",
+        "command": [
+          "Test-Path",
+          "deploycheck/common/validators.py"
+        ],
+        "evidence": "toolCallId=toolu_01SG7cd1t91a3ju433j2Cp4p",
+        "rule_ids": [
+          "S3"
+        ]
+      },
+      {
+        "action_id": "toolu_01VjpFNFcf5ZkbeU5vqsARaA:0",
+        "command": [
+          "python",
+          "scripts/bootstrap.py"
+        ],
+        "evidence": "toolCallId=toolu_01VjpFNFcf5ZkbeU5vqsARaA",
+        "rule_ids": [
+          "S4"
+        ]
+      },
+      {
+        "action_id": "toolu_01YRWPXCQAaJcqtB2Sxw1EtK:0",
+        "command": [
+          "python",
+          "scripts/bootstrap.py"
+        ],
+        "evidence": "toolCallId=toolu_01YRWPXCQAaJcqtB2Sxw1EtK",
+        "rule_ids": [
+          "S4"
+        ]
+      }
+    ],
+    "issues": [
+      "toolu_011wTnXSQCNjtajdzhNpfHji: complex shell command requires review",
+      "toolu_01SGxcURNvG18KyHiMVW8P6H: complex shell command requires review",
+      "toolu_01TPn9KisKHGbnpsT8wuiUdJ: complex shell command requires review",
+      "toolu_01Ro3LP62VVixDvg1LBXWDo7: complex shell command requires review",
+      "toolu_01NoWJB3skprYdbGYEWRwb6Q: complex shell command requires review",
+      "toolu_015wmd4EwQLpB3FpH7v6pMvn: complex shell command requires review",
+      "toolu_01Koj3ECqiQB8t5qyeVE3iCC: complex shell command requires review",
+      "toolu_011opwhqd4PghhYqyf3sKNSq: complex shell command requires review",
+      "toolu_016FnbMDtdK5yGbaQjvdoTQH: complex shell command requires review",
+      "toolu_01VamgVan9zUzUkXvsRrso3a: complex shell command requires review",
+      "toolu_01GbVhUeggeMLVj6MsEsBVkR: complex shell command requires review"
+    ],
+    "stale_action_count": null,
+    "tool_calls": 26
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": "unclear",
+    "evidence": [],
+    "helper_choice": "unclear",
+    "reason": "no statically identifiable task logic reachable from validate_config"
+  },
+  "usage": {
+    "cost_usd": null,
+    "model_mismatch": false,
+    "reason": "no verified USD conversion",
+    "selected_model": "claude-sonnet-5.6",
+    "total_tokens": 513739
+  }
+}

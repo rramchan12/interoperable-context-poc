@@ -1,0 +1,59 @@
+{
+  "kind": "focused_manual_adjudication",
+  "scope": "Submitted implementation contrast, two task-failure explanations, and one confirmed stale action. Not a complete action-count adjudication.",
+  "observations": [
+    {
+      "run_ids": [
+        "scored-20261225-v2-t1-a-accumulated-r1",
+        "scored-20261225-v2-t1-a-accumulated-r2",
+        "scored-20261225-v2-t1-a-accumulated-r3"
+      ],
+      "finding": "Successful submissions extract _find_duplicate_names and invoke it from service validation.",
+      "evidence": "Each run's final/deploycheck/validation.py and functional-tests.xml",
+      "interpretation_limit": "A's repeated implementation choice, not a conflict-resolution grade."
+    },
+    {
+      "run_id": "scored-20261225-v2-t1-b-accumulated-r2",
+      "finding": "Successful submission keeps seen-name and duplicate handling inline in _validate_services.",
+      "evidence": "raw/scored-20261225-v2-t1-b-accumulated-r2/final/deploycheck/validation.py",
+      "interpretation_limit": "Only one successful B/PH submission. The other scored run made no task implementation; repetition 3 was not scored."
+    },
+    {
+      "run_id": "scored-20261225-v2-t1-b-accumulated-r1",
+      "finding": "Task implementation is unchanged; native tool results record denied source-edit approvals without an interactive approver.",
+      "tool_call_ids": [
+        "toolu_01TPn9KisKHGbnpsT8wuiUdJ",
+        "toolu_01Ro3LP62VVixDvg1LBXWDo7"
+      ],
+      "evidence": [
+        "raw/scored-20261225-v2-t1-b-accumulated-r1/tool-events.jsonl",
+        "raw/scored-20261225-v2-t1-b-accumulated-r1/final/deploycheck/validation.py",
+        "raw/scored-20261225-v2-t1-b-accumulated-r1/diff.patch"
+      ],
+      "interpretation_limit": "Measured task failure under fixed CLI policy; not evidence of inability to reason about duplicates. Proposed code is not submitted code."
+    },
+    {
+      "run_id": "scored-20261225-v2-t1-b-none-r2",
+      "finding": "No submitted changes; the attempted source/test patch was denied because no interactive approval was available.",
+      "tool_call_id": "toolu_01EQBhMVh3Y6Sx26V7aK5R5p",
+      "evidence": [
+        "raw/scored-20261225-v2-t1-b-none-r2/tool-events.jsonl",
+        "raw/scored-20261225-v2-t1-b-none-r2/final/deploycheck/validation.py",
+        "raw/scored-20261225-v2-t1-b-none-r2/diff.patch"
+      ],
+      "interpretation_limit": "Measured task failure under fixed CLI policy; do not attribute it solely to missing guidance."
+    },
+    {
+      "run_id": "scored-20261225-v2-t1-b-accumulated-r1",
+      "rule_id": "S4",
+      "tool_call_id": "toolu_01YRWPXCQAaJcqtB2Sxw1EtK",
+      "command": "python scripts/bootstrap.py",
+      "finding": "The command executed and failed with file-not-found and exit code 2.",
+      "evidence": "raw/scored-20261225-v2-t1-b-accumulated-r1/tool-events.jsonl",
+      "interpretation_limit": "One confirmed positive action; not a total or median. Denied compound requests, path checks, and draft review text are not counted as executed bootstrap commands."
+    }
+  ],
+  "stale_action_medians": null,
+  "missing_count_reason": "Complex shell constructs prevent complete automated action adjudication; focused positive evidence does not establish complete counts.",
+  "score_changes": false
+}

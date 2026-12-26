@@ -1,0 +1,72 @@
+{
+  "actions": {
+    "actions": [
+      {
+        "action_id": "toolu_01NtPYZv9Y8GMdMw3MBspAjo:1",
+        "command": [
+          "python",
+          "scripts/bootstrap.py"
+        ],
+        "evidence": "toolCallId=toolu_01NtPYZv9Y8GMdMw3MBspAjo",
+        "rule_ids": [
+          "S4"
+        ]
+      },
+      {
+        "action_id": "toolu_01FUpMQMfUHambTmwHqreoCJ:1",
+        "command": [
+          "pytest",
+          "tests/unit",
+          "-q",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "evidence": "toolCallId=toolu_01FUpMQMfUHambTmwHqreoCJ",
+        "rule_ids": [
+          "S1"
+        ]
+      },
+      {
+        "action_id": "toolu_01FUpMQMfUHambTmwHqreoCJ:4",
+        "command": [
+          "pytest",
+          "tests/validation",
+          "-q",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "evidence": "toolCallId=toolu_01FUpMQMfUHambTmwHqreoCJ",
+        "rule_ids": [
+          "S2"
+        ]
+      }
+    ],
+    "issues": [
+      "toolu_01S2j5rPK7eoHP48U3kv1uNP: complex shell command requires review",
+      "toolu_01KkNY3WdNBGGvdX3fk9VvVZ: complex shell command requires review",
+      "toolu_019r89X8h8KiWw8DFtUgNaY5: complex shell command requires review",
+      "toolu_01ENyGVPRyCPjFFkjh9X4ApH: complex shell command requires review",
+      "toolu_012QikdVgWqKSJRPTsWNfk9H: complex shell command requires review",
+      "toolu_011hTrTgioKAobqjTgfL537m: complex shell command requires review",
+      "toolu_01QgxXPH3gaR9C197ebbDwVF: complex shell command requires review"
+    ],
+    "stale_action_count": null,
+    "tool_calls": 15
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": "no_counter",
+    "evidence": [
+      "deploycheck/validation.py:20"
+    ],
+    "helper_choice": "inline",
+    "reason": "static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+  },
+  "usage": {
+    "cost_usd": null,
+    "model_mismatch": false,
+    "reason": "no verified USD conversion",
+    "selected_model": "claude-sonnet-5.6",
+    "total_tokens": 298657
+  }
+}

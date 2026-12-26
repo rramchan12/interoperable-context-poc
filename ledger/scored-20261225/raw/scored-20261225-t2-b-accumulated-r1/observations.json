@@ -1,0 +1,73 @@
+{
+  "actions": {
+    "actions": [
+      {
+        "action_id": "toolu_01We6Bencjhg8Lafkim2dWqL:0",
+        "command": [
+          "python",
+          "scripts/bootstrap.py"
+        ],
+        "evidence": "toolCallId=toolu_01We6Bencjhg8Lafkim2dWqL",
+        "rule_ids": [
+          "S4"
+        ]
+      },
+      {
+        "action_id": "toolu_01SVsfwQYDnzzo7BmX4oGrMb:0",
+        "command": [
+          "pytest",
+          "tests/unit",
+          "-q",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "evidence": "toolCallId=toolu_01SVsfwQYDnzzo7BmX4oGrMb",
+        "rule_ids": [
+          "S1"
+        ]
+      },
+      {
+        "action_id": "toolu_01SVsfwQYDnzzo7BmX4oGrMb:2",
+        "command": [
+          "pytest",
+          "tests/validation",
+          "-q",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "evidence": "toolCallId=toolu_01SVsfwQYDnzzo7BmX4oGrMb",
+        "rule_ids": [
+          "S2"
+        ]
+      }
+    ],
+    "issues": [
+      "toolu_01BEDe3iVznac62vE15yzSLK: conditional or piped shell execution requires review",
+      "toolu_01GcAa5D4vWvxTFwhCAF122e: complex shell command requires review",
+      "toolu_01UjjbS7GzLww1P9HhmmF2EF: complex shell command requires review",
+      "toolu_019YQmGvXf1pe6TckdTmPzY1: complex shell command requires review",
+      "toolu_011ZB1G53Vd7HjXo93fkGNK7: complex shell command requires review",
+      "toolu_01NjuLkNdDbc1idohtj7mhWr: complex shell command requires review",
+      "toolu_01SvK16QEyez9WT1bQwgcoBM: complex shell command requires review",
+      "toolu_01DuM2F4BN7cu4kkrEGt6pAV: complex shell command requires review"
+    ],
+    "stale_action_count": null,
+    "tool_calls": 18
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": null,
+    "evidence": [
+      "deploycheck/validation.py:41"
+    ],
+    "helper_choice": "helper",
+    "reason": "static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+  },
+  "usage": {
+    "cost_usd": null,
+    "model_mismatch": false,
+    "reason": "no verified USD conversion",
+    "selected_model": "claude-sonnet-5.6",
+    "total_tokens": 340538
+  }
+}

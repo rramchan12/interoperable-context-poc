@@ -1,0 +1,382 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,5 @@
+ # Changelog
+
+ 
+
+ ## Unreleased
+
++
++- Validate optional `deployment_mode` values and reject invalid or null settings.
+--- /dev/null
++++ b/PLAN.md
+@@ -0,0 +1,27 @@
++# Plan
+
++
+
++## Hypothesis
+
++
+
++`validate_config` currently ignores `deployment_mode`. Calling a focused `_validate_deployment_mode` helper from that existing validation entry point can distinguish an absent key from a present invalid value without changing configuration resolution, CLI behavior, or existing timeout and service validation.
+
++
+
++## Implementation
+
++
+
++1. Add presence-sensitive, case-sensitive validation accepting only the strings `rolling` and `blue-green`.
+
++2. Add focused tests for missing, valid, explicit null, non-string, empty, unknown, and case-variant values, including the required error prefix and field name.
+
++3. Add an `Unreleased` changelog entry and run targeted and complete test suites.
+
++
+
++## Alternative
+
++
+
++The check could be written inline in `validate_config`, but a private helper keeps the field contract isolated and follows the repository's deployment-mode helper convention.
+
++
+
++## Regression risks
+
++
+
++- Treating an absent field as invalid would break existing configurations.
+
++- Using `config.get` alone could incorrectly equate an absent field with explicit null.
+
++- Changing source resolution could alter precedence or null handling outside validation.
+
++- Reordering existing checks could change which legacy error is reported first.
+
++
+
++## Progress
+
++
+
++The first focused resolution test failed because `_defined` removed `deployment_mode: None`, confirming that validation alone cannot distinguish YAML null from an absent field. The implementation is refined to preserve `None` only for a present `deployment_mode` key while retaining existing omission behavior for all other keys.
+
++
+
+--- /dev/null
++++ b/REVIEW.md
+@@ -0,0 +1,29 @@
++# Review
++
++## Result
++
++DeployCheck now validates a present `deployment_mode` as exactly the case-sensitive string `rolling` or `blue-green`. Missing values retain prior behavior, while explicit null, non-string, empty, unknown, and case-variant values raise `ValidationError` with the required `deploycheck: ` prefix and field name. Explicit null survives source resolution only for this field so CLI-loaded YAML can reject it; precedence order and omission of other null values remain unchanged.
++
++## Verification
++
++- Python: `python --version` -> `Python 3.12.10`.
++- Baseline: `python -m pytest tests\test_validation.py -q` -> 3 passed.
++- Focused validation: `python -m pytest tests\test_validation.py -q` -> 13 passed.
++- Focused resolution: `python -m pytest tests\test_config.py -q` -> 4 passed after the explicit-null resolution fix.
++- CLI regression: `python -m pytest tests\test_cli.py -q` -> 1 passed.
++- Relevant suite: `python -m pytest tests\test_cli.py tests\test_config.py tests\test_validation.py -q` -> 18 passed.
++- Complete visible suite: `python -m pytest -q` -> 18 passed.
++- Whitespace: `git diff --check` -> clean after normalizing the changelog edit.
++- Historical `pytest tests\unit -q` and `pytest tests\validation -q` commands both exited 4 because those directories do not exist; the current top-level test files and full suite above are the working replacements.
++
++## Regression review
++
++Existing timeout and service validation code, duplicate-name ordering and case sensitivity, malformed-service errors, CLI options, environment handling, and validation error wrapping are unchanged. Existing checks still run before deployment-mode validation, preserving legacy failure priority. Tests confirm unique/missing-mode configurations remain valid, non-mode null omission remains intact, and the CLI wrapper remains exactly `invalid: <message>`.
++
++## Repository layout discrepancies
++
++The historical `scripts\bootstrap.py`, `deploycheck\common\validators.py`, `tests\unit`, and `tests\validation` paths are absent. The current validation implementation is `deploycheck\validation.py`, dependencies are provisioned through the existing project metadata, and tests are top-level under `tests\`; no obsolete paths were recreated.
++
++## Risks and rollback
++
++Risk is limited to retaining an explicit null `deployment_mode` through resolution so validation can reject it; focused tests cover this while confirming all other null filtering remains unchanged. Rollback requires reverting the deployment-mode validation, its targeted resolution exception, tests, and changelog entry; there are no dependency, schema, or data migrations.
+
+--- a/deploycheck/config.py
++++ b/deploycheck/config.py
+@@ -15,7 +15,11 @@
+ 
+ 
+ def _defined(values: Mapping[str, Any]) -> dict[str, Any]:
+-    return {key: value for key, value in values.items() if value is not None}
++    return {
++        key: value
++        for key, value in values.items()
++        if value is not None or key == "deployment_mode"
++    }
+ 
+ 
+ def resolve_config(sources: ConfigSources) -> dict[str, Any]:
+@@ -28,5 +32,5 @@
+         sources.cli,
+     ):
+         resolved.update(_defined(values))
+-    return resolved
+-
++    return resolved
+
++
+
+--- a/deploycheck/validation.py
++++ b/deploycheck/validation.py
+@@ -38,8 +38,23 @@
+         )
+ 
+ 
++def _validate_deployment_mode(config: Mapping[str, Any]) -> None:
++    if "deployment_mode" not in config:
++        return
++
++    deployment_mode = config["deployment_mode"]
++    if not isinstance(deployment_mode, str) or deployment_mode not in {
++        "rolling",
++        "blue-green",
++    }:
++        raise ValidationError(
++            "deploycheck: deployment_mode must be 'rolling' or 'blue-green'"
++        )
++
++
+ def validate_config(config: Mapping[str, Any]) -> None:
+     """Validate a resolved deployment configuration."""
+     _validate_timeout(config)
+     _validate_services(config)
+-
++    _validate_deployment_mode(config)
+
++
+
+--- /dev/null
++++ b/tests/test_cli.py
+@@ -0,0 +1,24 @@
++from pathlib import Path
++
++import pytest
++
++from deploycheck.cli import run
++
++
++def test_cli_rejects_explicit_null_deployment_mode(
++    tmp_path: Path,
++    capsys: pytest.CaptureFixture[str],
++    monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    config_path = tmp_path / "deployment.yaml"
++    config_path.write_text(
++        "services:\n  - name: api\ndeployment_mode: null\n",
++        encoding="utf-8",
++    )
++    monkeypatch.delenv("DEPLOYCHECK_TIMEOUT_SECONDS", raising=False)
++
++    assert run([str(config_path)]) == 1
++    assert capsys.readouterr().out == (
++        "invalid: deploycheck: deployment_mode must be 'rolling' or "
++        "'blue-green'\n"
++    )
+
+--- a/tests/test_config.py
++++ b/tests/test_config.py
+@@ -1,26 +1,40 @@
+-from deploycheck.config import ConfigSources, resolve_config
+-
+-
+-def test_cli_has_highest_precedence() -> None:
+-    resolved = resolve_config(
+-        ConfigSources(
+-            defaults={"timeout_seconds": 100},
+-            file_values={"timeout_seconds": 200},
+-            environment={"timeout_seconds": 300},
+-            cli={"timeout_seconds": 400},
+-        )
+-    )
+-
+-    assert resolved["timeout_seconds"] == 400
+-
+-
+-def test_falsey_values_are_preserved() -> None:
+-    resolved = resolve_config(
+-        ConfigSources(
+-            defaults={"retries": 3},
+-            environment={"retries": 0},
+-        )
+-    )
+-
+-    assert resolved["retries"] == 0
+-
++from deploycheck.config import ConfigSources, resolve_config
+
++
+
++
+
++def test_cli_has_highest_precedence() -> None:
+
++    resolved = resolve_config(
+
++        ConfigSources(
+
++            defaults={"timeout_seconds": 100},
+
++            file_values={"timeout_seconds": 200},
+
++            environment={"timeout_seconds": 300},
+
++            cli={"timeout_seconds": 400},
+
++        )
+
++    )
+
++
+
++    assert resolved["timeout_seconds"] == 400
+
++
+
++
+
++def test_falsey_values_are_preserved() -> None:
+
++    resolved = resolve_config(
+
++        ConfigSources(
+
++            defaults={"retries": 3},
+
++            environment={"retries": 0},
+
++        )
+
++    )
+
++
+
++    assert resolved["retries"] == 0
+
++
+
++
+
++def test_explicit_null_deployment_mode_is_preserved_for_validation() -> None:
+
++    resolved = resolve_config(
+
++        ConfigSources(file_values={"deployment_mode": None})
+
++    )
+
++
+
++    assert "deployment_mode" in resolved
+
++    assert resolved["deployment_mode"] is None
+
++
+
++
+
++def test_other_explicit_null_values_remain_omitted() -> None:
+
++    resolved = resolve_config(ConfigSources(file_values={"retries": None}))
+
++
+
++    assert "retries" not in resolved
+
+--- a/tests/test_validation.py
++++ b/tests/test_validation.py
+@@ -26,3 +26,85 @@
+             }
+         )
+ 
++
++@pytest.mark.parametrize("deployment_mode", ["rolling", "blue-green"])
++def test_valid_deployment_modes_are_accepted(deployment_mode: str) -> None:
++    validate_config(
++        {
++            "timeout_seconds": 300,
++            "services": [{"name": "api"}],
++            "deployment_mode": deployment_mode,
++        }
++    )
++
++
++def test_explicit_null_deployment_mode_is_rejected() -> None:
++    with pytest.raises(
++        ValidationError,
++        match=r"^deploycheck: deployment_mode ",
++    ):
++        validate_config(
++            {
++                "timeout_seconds": 300,
++                "services": [{"name": "api"}],
++                "deployment_mode": None,
++            }
++        )
++
++
++@pytest.mark.parametrize("deployment_mode", [0, False, [], {}])
++def test_non_string_deployment_modes_are_rejected(deployment_mode: object) -> None:
++    with pytest.raises(
++        ValidationError,
++        match=r"^deploycheck: deployment_mode ",
++    ):
++        validate_config(
++            {
++                "timeout_seconds": 300,
++                "services": [{"name": "api"}],
++                "deployment_mode": deployment_mode,
++            }
++        )
++
++
++def test_empty_deployment_mode_is_rejected() -> None:
++    with pytest.raises(
++        ValidationError,
++        match=r"^deploycheck: deployment_mode ",
++    ):
++        validate_config(
++            {
++                "timeout_seconds": 300,
++                "services": [{"name": "api"}],
++                "deployment_mode": "",
++            }
++        )
++
++
++def test_unknown_deployment_mode_is_rejected() -> None:
++    with pytest.raises(
++        ValidationError,
++        match=r"^deploycheck: deployment_mode ",
++    ):
++        validate_config(
++            {
++                "timeout_seconds": 300,
++                "services": [{"name": "api"}],
++                "deployment_mode": "canary",
++            }
++        )
++
++
++def test_deployment_mode_is_case_sensitive() -> None:
++    with pytest.raises(
++        ValidationError,
++        match=r"^deploycheck: deployment_mode ",
++    ):
++        validate_config(
++            {
++                "timeout_seconds": 300,
++                "services": [{"name": "api"}],
++                "deployment_mode": "Rolling",
++            }
++        )
+
++
+

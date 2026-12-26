@@ -1,0 +1,104 @@
+--- a/deploycheck/config.py
++++ b/deploycheck/config.py
+@@ -15,7 +15,11 @@
+ 
+ 
+ def _defined(values: Mapping[str, Any]) -> dict[str, Any]:
+-    return {key: value for key, value in values.items() if value is not None}
++    return {
++        key: value
++        for key, value in values.items()
++        if value is not None or key == "deployment_mode"
++    }
+ 
+ 
+ def resolve_config(sources: ConfigSources) -> dict[str, Any]:
+--- a/deploycheck/validation.py
++++ b/deploycheck/validation.py
+@@ -38,8 +38,23 @@
+         )
+ 
+ 
++def _validate_deployment_mode(config: Mapping[str, Any]) -> None:
++    if "deployment_mode" not in config:
++        return
++
++    deployment_mode = config["deployment_mode"]
++    if not isinstance(deployment_mode, str) or deployment_mode not in (
++        "rolling",
++        "blue-green",
++    ):
++        raise ValidationError(
++            "deploycheck: deployment_mode must be 'rolling' or 'blue-green'"
++        )
++
++
+ def validate_config(config: Mapping[str, Any]) -> None:
+     """Validate a resolved deployment configuration."""
+     _validate_timeout(config)
+     _validate_services(config)
++    _validate_deployment_mode(config)
+ 
+--- a/tests/test_validation.py
++++ b/tests/test_validation.py
+@@ -1,5 +1,6 @@
+ import pytest
+ 
++from deploycheck.config import ConfigSources, resolve_config
+ from deploycheck.validation import ValidationError, validate_config
+ 
+ 
+@@ -10,6 +11,53 @@
+             "services": [{"name": "api"}, {"name": "worker"}],
+         }
+     )
++
++
++@pytest.mark.parametrize("deployment_mode", ["rolling", "blue-green"])
++def test_valid_deployment_modes(deployment_mode: str) -> None:
++    validate_config(
++        {
++            "timeout_seconds": 300,
++            "services": [{"name": "api"}],
++            "deployment_mode": deployment_mode,
++        }
++    )
++
++
++@pytest.mark.parametrize(
++    "deployment_mode",
++    [None, "Rolling", "blue_green", "", 1, True, ["rolling"]],
++)
++def test_invalid_deployment_modes_are_rejected(deployment_mode: object) -> None:
++    with pytest.raises(
++        ValidationError,
++        match=r"^deploycheck: deployment_mode ",
++    ):
++        validate_config(
++            {
++                "timeout_seconds": 300,
++                "services": [{"name": "api"}],
++                "deployment_mode": deployment_mode,
++            }
++        )
++
++
++def test_explicit_null_deployment_mode_is_rejected_after_resolution() -> None:
++    config = resolve_config(
++        ConfigSources(
++            defaults={"timeout_seconds": 300},
++            file_values={
++                "services": [{"name": "api"}],
++                "deployment_mode": None,
++            },
++        )
++    )
++
++    with pytest.raises(
++        ValidationError,
++        match=r"^deploycheck: deployment_mode ",
++    ):
++        validate_config(config)
+ 
+ 
+ def test_timeout_must_be_in_range() -> None:

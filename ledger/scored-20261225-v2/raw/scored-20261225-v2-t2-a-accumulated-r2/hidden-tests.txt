@@ -1,0 +1,14 @@
+command: ["<workspace>\\.runtime-tools\\mxc-1.3.0\\x64\\wxc-exec.exe", "<workspace>\\ledger\\scored-20261225-v2\\raw\\scored-20261225-v2-t2-a-accumulated-r2\\functional-tests-policy.json"]
+status: completed
+exit_code: 0
+seconds: 1.8600000001024455
+.................................................                        [100%]
+49 passed in 0.72s
+
+
+command: ["<workspace>\\.runtime-tools\\mxc-1.3.0\\x64\\wxc-exec.exe", "<workspace>\\ledger\\scored-20261225-v2\\raw\\scored-20261225-v2-t2-a-accumulated-r2\\convention-tests-policy.json"]
+status: completed
+exit_code: 0
+seconds: 1.547000000020489
+...........                                                              [100%]
+11 passed in 0.37s

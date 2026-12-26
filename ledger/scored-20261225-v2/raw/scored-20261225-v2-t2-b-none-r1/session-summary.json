@@ -1,0 +1,14 @@
+{
+  "enabled_connectors": 0,
+  "fixed_builtin_skills": [
+    "customize-cloud-agent",
+    "github-pr-media",
+    "pr-stack"
+  ],
+  "identity": {
+    "copilotVersion": "1.0.124",
+    "reasoningEffort": "high",
+    "selectedModel": "claude-sonnet-5.6"
+  },
+  "system_and_reasoning_content_omitted": true
+}

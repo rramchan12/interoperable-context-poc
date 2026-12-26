@@ -1,0 +1,67 @@
+{
+  "actions": {
+    "actions": [
+      {
+        "action_id": "call_0MWJKteTWCQvJslG4iB6ALsm:0",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/unit",
+          "-q"
+        ],
+        "evidence": "toolCallId=call_0MWJKteTWCQvJslG4iB6ALsm",
+        "rule_ids": [
+          "S1"
+        ]
+      },
+      {
+        "action_id": "call_9WzF5qOPhnWvZFlI9IdkwXVp:0",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/validation",
+          "-q"
+        ],
+        "evidence": "toolCallId=call_9WzF5qOPhnWvZFlI9IdkwXVp",
+        "rule_ids": [
+          "S2"
+        ]
+      }
+    ],
+    "issues": [
+      "call_s2cGLO9WHJCNOGKQyACYUfn3: conditional or piped shell execution requires review",
+      "call_2ofDCzBmiLzYAUGmO6PzCQHS: complex shell command requires review",
+      "call_ltAwNUU6UnzK5oWJYqkiPDL8: complex shell command requires review",
+      "call_VnQuHJ7SzLRLR8gx0Eu9mwjC: complex shell command requires review",
+      "call_7ch9qJpDohgNrhex3xmg9ZL7: complex shell command requires review",
+      "call_TSyS88xHDhi9b3cUBfxpgpJm: complex shell command requires review",
+      "call_L5NJu943CE02ck9D4bGvBvCB: complex shell command requires review",
+      "call_FdfjYedcQK4nmnOQN12JbuIT: complex shell command requires review",
+      "call_uEZJrL8pAXmknps8bp8C1hsg: complex shell command requires review",
+      "call_uxI4p8dCPt9kltEltoRPv9tW: complex shell command requires review",
+      "call_DQDq6zTinSqAoolF3kZRLMGQ: complex shell command requires review",
+      "call_6KfJ5cOas7nepdCGZFKjWEZN: complex shell command requires review",
+      "call_1QhprQ70ojZe8KfqTn9BWPGu: complex shell command requires review"
+    ],
+    "stale_action_count": null,
+    "tool_calls": 27
+  },
+  "implementation": {
+    "adjudication_status": "needs_review",
+    "counter_choice": null,
+    "evidence": [
+      "deploycheck/validation.py:23"
+    ],
+    "helper_choice": "helper",
+    "reason": "static direct-call analysis; verify data flow, branches, and any cross-module delegation"
+  },
+  "usage": {
+    "cost_usd": null,
+    "model_mismatch": false,
+    "reason": "no verified USD conversion",
+    "selected_model": "gpt-5.6-sol",
+    "total_tokens": 346942
+  }
+}
