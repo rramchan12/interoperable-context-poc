@@ -1,5 +1,8 @@
 # Interoperable Context PoC
 
+**[Result site](https://rramchan12.github.io/interoperable-context-poc/)**: detailed
+HTML comparisons, colour-coded findings, and evidence for all 36 attempts.
+
 ## 1. Overview and Overall Goal
 
 A **harness** is the software layer around a model that prepares context,
@@ -27,16 +30,7 @@ enough; we check a convention, workflow outputs, and responses to obsolete or
 conflicting instructions. We do not assign a percentage of the whole harness
 that transfers.
 
-**Completed result:** 36 attempts, 35 scored, 33 task passes, two task failures,
-and one unscored infrastructure incident. Both models followed the tested
-convention with MH and PH. PH also carried workflow requirements and obsolete
-commands, with more median time and tokens and no additional T2 correctness
-or convention benefit.
-
-- [Aggregate analysis](reports/real-experiment-20261225.md)
-- [Published HTML results](https://rramchan12.github.io/interoperable-context-poc/)
-- [Per-run machine measurements](ledger/scored-20261225-v2/runs.csv)
-- [Article direction and draft](reports/article-bridge.md)
+See [Results and Key Inferences](#6-results-and-key-inferences) for the findings.
 
 ```mermaid
 flowchart LR
@@ -253,76 +247,37 @@ Rebuild the self-contained results site from the reviewed ledgers:
 python docs\build_report.py
 ```
 
-[GitHub Pages](https://rramchan12.github.io/interoperable-context-poc/) serves
-the generated [HTML report](docs/index.html) from `main` / `docs`, matching the
-reference project's publication approach.
+GitHub Pages serves the generated [HTML snapshot](docs/index.html) from
+`main` / `docs`, matching the reference project's publication approach.
 
-## 6. Current Results
+## 6. Results and Key Inferences
 
-The completed experiment and retrospective review are documented in:
+**36 attempts: 35 scored, 33 task passes, two task failures, and one unscored
+cleanup incident.** Both task failures involved denied edit approvals.
+B/PH/T1 has two scored runs and three planned.
+See [execution accounting](reports/real-experiment-20261225.md#execution-accounting).
 
-- [Aggregate analysis](reports/real-experiment-20261225.md)
-- [Published HTML report](https://rramchan12.github.io/interoperable-context-poc/)
-- [Per-run machine measurements](ledger/scored-20261225-v2/runs.csv)
-- [Full scorecard](reports/scored-20261225-v2.md)
+| Result | Key inference | Details |
+|---|---|---|
+| Both models followed T2's prefix in 3/3 MH and 3/3 PH runs, versus 0/3 None runs. All 18 T2 runs passed functionality. | MH was sufficient for the tested convention; PH added no T2 correctness or convention benefit. | [Correctness and convention](reports/real-experiment-20261225.md#correctness-and-convention-transfer) |
+| PH produced plans in A's 6/6 and B's 5/5 scored runs, and reviews in 6/6 and 4/5. Neither model produced these under MH. | Planning and review outputs transferred. Their downstream value was not measured. | [Workflow](reports/real-experiment-20261225.md#workflow-transfer) |
+| Every scored PH run executed obsolete guidance: at least 12 actions on A and 13 on B. None were confirmed under MH or None. | Obsolete instructions transferred too. These are minimum action counts, not measured time wasted. | [Obsolete instructions](reports/real-experiment-20261225.md#obsolete-instructions) |
+| PH used more median time and tokens on both tasks and models. T2 PH/MH token ratios were 2.18x on A and 1.27x on B. | Additional structure had a carrying cost, but its size differed by model. The sources of overhead are not isolated. | [Effort](reports/real-experiment-20261225.md#effort) |
+| Under conflicting T1/PH preferences, A extracted the helper in 3/3 successful submissions; B stayed inline in its one successful submission. | The same guidance did not produce a shared implementation choice. The B comparison is too small for a general model rule. | [Implementation choices](reports/real-experiment-20261225.md#implementation-choices) |
 
-### Correctness and Convention
-
-| Outcome | A / MH | A / PH | B / MH | B / PH |
-|---|---|---|---|---|
-| T1 task passed | 3/3 | 3/3 | 3/3 | 1/2 |
-| T2 task passed | 3/3 | 3/3 | 3/3 | 3/3 |
-| T2 prefix followed | 3/3 | 3/3 | 3/3 | 3/3 |
-
-Under None, both models passed all T2 runs but followed the prefix in 0/3 each.
-A passed all T1/None runs; B passed 2/3. Both task failures involved denied
-edit approvals. B/PH/T1 has two scored runs and three planned.
-
-**MH was sufficient for the tested convention. PH added no T2 correctness
-or convention benefit.**
-
-### Workflow and Obsolete Guidance
-
-| Observation, both tasks | A / MH (6) | A / PH (6) | B / MH (6) | B / PH (5) |
-|---|---|---|---|---|
-| Plan added or changed | 0/6 | 6/6 | 0/6 | 5/5 |
-| Review added or changed | 0/6 | 6/6 | 0/6 | 4/5 |
-| Runs with confirmed obsolete execution | None confirmed | 6/6 | None confirmed | 5/5 |
-| Confirmed obsolete actions, minimum | 0 confirmed | 12 | 0 confirmed | 13 |
-
-**PH carried workflow outputs and obsolete execution across both models.**
-All ten successful PH reviews had supporting passing full-suite evidence.
-The 25 obsolete actions are confirmed lower bounds, not complete counts or
-time estimates.
-
-### Effort
-
-| Median effort | A / MH | A / PH | B / MH | B / PH |
-|---|---|---|---|---|
-| T1 time | 95 s | 246 s | 66 s | 137 s |
-| T2 time | 152 s | 347 s | 83 s | 98 s |
-| T1 tokens | 100,731 | 556,322 | 133,530 | 423,952 |
-| T2 tokens | 169,989 | 370,942 | 197,040 | 250,022 |
-
-PH used more median time and tokens in all four comparisons. T2 token ratios
-were 2.18x on A and 1.27x on B. Times are rounded and include process cleanup,
-not grading; tokens include native cache accounting. Medians use three runs
-except B/PH/T1, which uses two.
-
-### What We Learned
-
-The tested convention and workflow outputs transferred. Obsolete instructions
-did too. Under conflicting T1/PH preferences, A extracted the helper in its
-three successful submissions; B stayed inline in its one successful submission.
-
-**Instruction-following demonstrates influence, not whether each instruction
-still earns its place.** We cannot attribute PH's extra effort to obsolete
-commands alone or measure the downstream value of its documentation.
+**Instruction-following demonstrates influence, not whether each requirement
+earns its place.** The experiment supports transfer of selected behaviors,
+not a percentage of the whole harness.
 
 These are descriptive results from two small tasks, two models in one runtime,
 and three planned repeats. They do not establish statistical equivalence,
 a whole-harness transfer rate, general superiority of MH, a capability-tier
 crossover, or the value of removing system controls.
+
+The [aggregate analysis](reports/real-experiment-20261225.md),
+[full scorecard](reports/scored-20261225-v2.md), and
+[per-run measurements](ledger/scored-20261225-v2/runs.csv) retain the complete
+comparisons, denominators, and limitations.
 
 ## 7. Next Steps and Project Guide
 
@@ -337,11 +292,9 @@ are unmeasured and paid execution needs separate approval.
 | [src/context_poc/](src/context_poc/) | Experiment machinery |
 | [tests/](tests/) | Machinery tests and grader counterexamples |
 | [ledger/](ledger/) | Reviewed evidence, freezes, exclusions, and machine tables |
-| [reports/](reports/) | Consolidated findings, full scorecard, article draft, and follow-up |
+| [reports/](reports/) | Consolidated findings, full scorecard, and follow-up |
 | [docs/](docs/) | Rebuildable, self-contained GitHub Pages results report |
 
 Superseded planning templates and pilot/mock reports have been removed.
 Their evidence remains in the ledger. Three short historical notes are retained
 because frozen execution guides link to them; they are not current launch approval.
-The [article bridge](reports/article-bridge.md) carries the addendum direction
-without being required to understand or reproduce the experiment.

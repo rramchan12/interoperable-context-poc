@@ -14,7 +14,6 @@ harness that transfers.
 - [Published HTML report](https://rramchan12.github.io/interoperable-context-poc/)
 - [Per-run machine measurements](../ledger/scored-20261225-v2/runs.csv)
 - [Full 12-cell scorecard](scored-20261225-v2.md)
-- [Article direction](article-bridge.md)
 
 ## Experiment
 

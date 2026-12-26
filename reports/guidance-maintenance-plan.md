@@ -3,7 +3,6 @@
 **Planned, not started. This plan does not authorize paid runs.**
 The [completed experiment](real-experiment-20261225.md) showed convention and
 workflow transfer alongside obsolete execution and higher PH effort.
-The [article bridge](article-bridge.md) explains the motivation.
 
 ## Question
 

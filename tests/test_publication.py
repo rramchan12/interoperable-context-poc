@@ -30,7 +30,7 @@ def test_publication_retains_invalid_attempt_without_including_its_effort(monkey
     ]
     tokens = median(float(row["total_tokens"]) for row in successful_capture)
     assert f"<td>{tokens:,.0f}</td>" in report
-    assert "<td>Not scored</td>" in report
+    assert '<td class="unscored">Not scored</td>' in report
     assert "<td>999,999,999</td>" in report
     assert "<strong>999999999 s</strong>" not in report
 
