@@ -2,6 +2,8 @@
 
 **[Result site](https://rramchan12.github.io/interoperable-context-poc/)**: Has detailed results documented
 
+Accompanying Article, published on **[LinkedIn](https://www.linkedin.com/pulse/systems-can-act-issue-6-ravi-ramchandran-exihc)**
+
 ## 1. Overview and Overall Goal
 
 A **harness** is the software layer around a model that prepares context,
